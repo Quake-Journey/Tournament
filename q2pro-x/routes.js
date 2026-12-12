@@ -62,13 +62,7 @@ function pickLangFromRequest(req) {
   var q = req.query && req.query.lang;
   if (q) return content.resolveLang(q);
 
-  // 2. Accept-Language header — naive match, just looks for 'ru' prefix
-  var al = String(req.headers['accept-language'] || '').toLowerCase();
-  if (/\bru\b/.test(al) || al.startsWith('ru')) return 'ru';
-  if (/\ben\b/.test(al) || al.startsWith('en')) return 'en';
-
-  // 3. fallback
-  return content.defaultLang;
+  return req.acceptsLanguages(content.supportedLangs) || content.defaultLang;
 }
 
 function pickThemeFromRequest(req) {
@@ -83,6 +77,10 @@ function pickThemeFromRequest(req) {
 
 function attachQ2proxRoutes(app) {
   console.log('[q2pro-x] attachQ2proxRoutes called');
+  app.get('/q2pro-x/changes', function (req, res) {
+    res.setHeader('Cache-Control', 'no-cache');
+    res.type('html').send(require('./changes-render')(pickThemeFromRequest(req), pickLangFromRequest(req)));
+  });
 
   // ── Static media (in-tree, maintained by site module) ───────────────
   // Served from O:\Claude\q2pro-x\media\<section>\<file>. Missing files are
@@ -121,6 +119,7 @@ function attachQ2proxRoutes(app) {
   // Produced by q2pro-x/tools/install-release-1-5-docs.py from the accepted
   // source .docx files, then loaded into an iframe modal on the page.
   var docsPreviewDir = path.resolve(__dirname, '..', 'public', 'q2pro-x', 'docs-preview');
+  require('./guide-preview').attachGuidePreviewRoutes(app, docsPreviewDir, pickThemeFromRequest);
   app.use('/q2pro-x/docs-preview', express.static(docsPreviewDir, {
     fallthrough: true,
     maxAge: '1d',

@@ -1,0 +1,92 @@
+[
+  {
+    "section": "server-rate",
+    "file": "161-smoothing.jpg",
+    "ru": "Предел задержки сглаживания удалённых игроков и подсказка о его действии на серверах с частотой выше 10 Гц.",
+    "en": "The remote-player smoothing delay limit and its tooltip for servers running above 10 Hz."
+  },
+  {
+    "section": "network-play",
+    "file": "161-mod-profiles.jpg",
+    "ru": "Масштаб HUD и таблицы счёта задаётся отдельно от масштаба меню мода.",
+    "en": "The HUD and scoreboard share a scale setting. The mod menu has its own scale."
+  },
+  {
+    "section": "network-play",
+    "file": "161-mod-score.jpg",
+    "ru": "Таблица счёта дуэли показывает готовность и пинг игроков. Зрители перечислены отдельно.",
+    "en": "The duel scoreboard shows player readiness and ping, with spectators listed separately."
+  },
+  {
+    "section": "overlays",
+    "file": "161-mod-hud.jpg",
+    "ru": "Над открытым меню дуэли OpenTDM виден таймер рейлгана с обозначением RG.",
+    "en": "The railgun timer marked RG remains visible above the open OpenTDM duel menu."
+  },
+  {
+    "section": "interface",
+    "file": "161-menu-search.jpg",
+    "ru": "Поиск по слову mouse показывает подходящие настройки и разделы, в которых они находятся.",
+    "en": "A search for “mouse” lists matching settings and the menus that contain them."
+  },
+  {
+    "section": "interface",
+    "file": "161-menu-favorites.jpg",
+    "ru": "Ярлыки избранного справа от меню. Команда Delete открыта у ярлыка Animated themes.",
+    "en": "Favorites to the right of the menu. The Delete action is open for the Animated themes shortcut."
+  },
+  {
+    "section": "visual-highlights",
+    "file": "161-pick-model.jpg",
+    "ru": "В режиме выбора по игровому кадру метка Player указывает на модель, а Crosshair — на прицел.",
+    "en": "In the on-screen picker, Player marks the model and Crosshair marks the aiming reticle."
+  },
+  {
+    "section": "visual-highlights",
+    "file": "161-compare.jpg",
+    "ru": "Вертикальный разделитель позволяет сравнить исходный и изменённый прицел на одном игровом кадре.",
+    "en": "Move the vertical divider to compare the original and adjusted crosshairs in the same game view."
+  },
+  {
+    "section": "network-play",
+    "file": "161-esports.jpg",
+    "ru": "Раскрытый список киберспортивных профилей мода с вариантами Off, Balanced и Maximum responsiveness.",
+    "en": "The mod’s competitive profile selector offers Off, Balanced and Maximum responsiveness."
+  },
+  {
+    "section": "overlays",
+    "file": "161-latency.jpg",
+    "ru": "Индикатор задержки виден справа от меню, пока игрок настраивает его положение и прозрачность.",
+    "en": "The latency meter stays visible to the right of the menu while the player adjusts its position and opacity."
+  },
+  {
+    "section": "cvars",
+    "file": "161-faq.jpg",
+    "ru": "Ответ о браузере Cvar содержит консольные команды, быструю команду /cvars и ссылки на страницы меню.",
+    "en": "The Cvar Browser FAQ lists console commands, the /cvars shortcut and links to the relevant menus."
+  },
+  {
+    "section": "interface-style",
+    "file": "161-weather-controls.jpg",
+    "ru": "Сцена Snow. Прозрачность фона и эффектов настраивается раздельно, ниже расположены выключатель звука и громкость.",
+    "en": "The Snow scene has separate background and effect opacity controls, followed by the sound switch and volume."
+  },
+  {
+    "section": "interface-style",
+    "file": "161-holiday.jpg",
+    "ru": "Сцена Q2 – Yule arena с гирляндами над ареной и праздничным венком на стене.",
+    "en": "The Q2 – Yule arena scene, with strings of lights above the arena and a wreath on the wall."
+  },
+  {
+    "section": "interface-style",
+    "file": "161-moon.jpg",
+    "ru": "Лунная сцена во время орбитального пролёта. На освещённой поверхности различимы кратеры.",
+    "en": "The Moon during an orbital flyby, with craters visible across its sunlit surface."
+  },
+  {
+    "section": "interface",
+    "file": "161-list.jpg",
+    "ru": "Раскрытый список цветов меню. Полоса прокрутки справа помогает найти оттенок в длинной палитре.",
+    "en": "The menu colour selector is open. Its scrollbar lets you browse the full palette."
+  }
+]

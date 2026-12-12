@@ -268,9 +268,9 @@ def preview_html(source: Path, lang: str, wordmark_uri: str) -> str:
             chunks.append(rendered)
 
     lead = (
-        "Полная локальная HTML-версия принятого документа. Оригинал DOCX доступен в карточке документации."
+        "Руководство можно читать здесь или скачать в формате DOCX."
         if lang == "ru"
-        else "Complete local HTML rendering of the accepted document. The original DOCX is available from its documentation card."
+        else "Read the guide here or download the DOCX version."
     )
     return f"""<!doctype html>
 <html lang="{lang}">
@@ -291,8 +291,8 @@ def preview_html(source: Path, lang: str, wordmark_uri: str) -> str:
   </style>
 </head>
 <body><div class="wrap"><article class="card"><header>
-  <img src="{wordmark_uri}" alt="Q2PRO-X">
-  <h1>{escape(title)}</h1><p>{escape(lead)}</p>
+  <a href="/q2pro-x?lang={lang}#docs" target="_top">{'Все руководства' if lang == 'ru' else 'All guides'}</a>
+  &nbsp; · &nbsp; <a href="/q2pro-x/docs/{lang}/{escape(source.name, quote=True)}" download>{'Скачать DOCX' if lang == 'ru' else 'Download DOCX'}</a>
 </header><main>{''.join(chunks)}</main></article></div></body></html>"""
 
 

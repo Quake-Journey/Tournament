@@ -1,0 +1,17 @@
+/* Adapt the generated DOCX previews without changing their text or images. */
+:root {
+  --bg:var(--qpx-bg-top); --panel:var(--tour-panel-bg);
+  --text:var(--qpx-text); --muted:var(--qpx-text-muted);
+  --line:var(--qpx-border-mid); --accent:var(--qpx-link);
+  color-scheme:dark;
+}
+html[data-qpx-theme="light"] { color-scheme:light; }
+.card { background:var(--panel); box-shadow:0 24px 70px var(--qpx-shadow); }
+h1,h2,h3,h4,h5,h6 { color:var(--qpx-text-strong); }
+a:hover { color:var(--qpx-link-hover); }
+th { background:var(--qpx-surface-2); color:var(--qpx-text-strong); }
+code { background:var(--qpx-surface-2); color:var(--qpx-text-strong); }
+blockquote { border-left:3px solid var(--qpx-accent); color:var(--muted); }
+header, main { overflow-wrap:anywhere; }
+pre { max-width:100%; overflow:auto; }
+::selection { background:var(--qpx-accent-alt); color:#fff1d9; }

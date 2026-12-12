@@ -1,0 +1,254 @@
+[
+  {
+    "file": "FINAL-WORLD-01.jpg",
+    "section": "world-style",
+    "guide": "Visual_Simplification_Guide",
+    "ru": "Карта с выключенным визуальным упрощением.",
+    "en": "The map with visual simplification disabled."
+  },
+  {
+    "file": "FINAL-WORLD-02.jpg",
+    "section": "world-style",
+    "guide": "Visual_Simplification_Guide",
+    "ru": "Упрощённая архитектура карты; игроки и предметы сохраняют свою внешность.",
+    "en": "Simplified map architecture; players and items retain their own appearance."
+  },
+  {
+    "file": "FINAL-WORLD-03.jpg",
+    "section": "world-style",
+    "guide": "Visual_Simplification_Guide",
+    "ru": "Раздельный выбор цвета пола, стен и потолка.",
+    "en": "Separate colour controls for floors, walls and ceilings."
+  },
+  {
+    "file": "FINAL-NET-01.jpg",
+    "section": "server-rate",
+    "guide": "Network_Play_Guide",
+    "ru": "Консоль показывает фактическую частоту соединения — 60 Гц.",
+    "en": "The console reports the actual connection rate: 60 Hz."
+  },
+  {
+    "file": "FINAL-MENU-01.jpg",
+    "section": "personal-menus",
+    "guide": "Personal_Menus_Guide",
+    "ru": "Собственный раздел с выбранными настройками, редактирование выключено.",
+    "en": "A personal section with selected settings and editing disabled."
+  },
+  {
+    "file": "FINAL-MENU-02.jpg",
+    "section": "personal-menus",
+    "guide": "Personal_Menus_Guide",
+    "ru": "Редактирование собственного меню.",
+    "en": "Editing a personal menu."
+  },
+  {
+    "file": "FINAL-BOTS-01.jpg",
+    "section": "bots",
+    "guide": "OpenTDM_X_Guide",
+    "ru": "Меню установленного пакета OpenTDM-X.",
+    "en": "The menu supplied by the installed OpenTDM-X package."
+  },
+  {
+    "file": "FINAL-COLORS-01.jpg",
+    "section": "interface-style",
+    "guide": "Interface_Menu_Console_Guide",
+    "ru": "Цвета меню: свой режим, видны выбранные цвета текста, секций и выделения.",
+    "en": "Custom menu text, section and selection colours."
+  },
+  {
+    "file": "FINAL-LOGO-01.jpg",
+    "section": "interface-style",
+    "guide": "Interface_Menu_Console_Guide",
+    "ru": "Цвета логотипа: свои цвета логотипа, свечения и молний, виден предпросмотр.",
+    "en": "Logo, glow and lightning colours with a live preview."
+  },
+  {
+    "file": "FINAL-VERSION-01.jpg",
+    "section": "interface-style",
+    "guide": "Interface_Menu_Console_Guide",
+    "ru": "Цвет и эффекты подписи версии; дата сборки остаётся видна.",
+    "en": "Version label colours and effects; the build date remains visible."
+  },
+  {
+    "file": "FINAL-BUTTONS-01.jpg",
+    "section": "interface-style",
+    "guide": "Interface_Menu_Console_Guide",
+    "ru": "Цвета кнопок интро и музыки: свои цвета и образцы включённых и выключенных кнопок.",
+    "en": "Custom intro and music button colours with on/off samples."
+  },
+  {
+    "file": "FINAL-MUSIC-01.jpg",
+    "section": "interface-style",
+    "guide": "Interface_Menu_Console_Guide",
+    "ru": "Цвета визуализации музыки: спектр, волна и радиальный спектр.",
+    "en": "Music visualisation colours for spectrum, waveform and radial spectrum."
+  },
+  {
+    "file": "FINAL-SHADOWS-01.jpg",
+    "section": "interface-style",
+    "guide": "Interface_Menu_Console_Guide",
+    "ru": "Включены тени, видны цвет, плотность, смещение и мягкость.",
+    "en": "Menu text shadows."
+  },
+  {
+    "file": "FINAL-SIZES-01.jpg",
+    "section": "interface-style",
+    "guide": "Interface_Menu_Console_Guide",
+    "ru": "Выключен мастер «По умолчанию», видны четыре ползунка размеров.",
+    "en": "Menu element sizes."
+  },
+  {
+    "file": "FINAL-SELECTION-01.jpg",
+    "section": "interface-style",
+    "guide": "Interface_Menu_Console_Guide",
+    "ru": "Выбраны «Дуги по краям», видна форма выделения пункта.",
+    "en": "Selection shape."
+  },
+  {
+    "file": "FINAL-CONSOLE-COLORS-01.jpg",
+    "section": "interface-style",
+    "guide": "Interface_Menu_Console_Guide",
+    "ru": "Выключен мастер «По умолчанию», видны выбранные цвета кнопок и ссылка на цвета категорий.",
+    "en": "Console button colours."
+  },
+  {
+    "file": "FINAL-PRESETS-01.jpg",
+    "section": "interface-style",
+    "guide": "Interface_Menu_Console_Guide",
+    "ru": "Заводские темы общего цветового оформления игры.",
+    "en": "Factory themes for the game interface, console, logo and music visualisation."
+  },
+  {
+    "file": "FINAL-PRESETS-02.jpg",
+    "section": "interface-style",
+    "guide": "Interface_Menu_Console_Guide",
+    "ru": "Шесть пользовательских тем общего цветового оформления игры.",
+    "en": "Six user slots for the shared game colour appearance."
+  },
+  {
+    "file": "FINAL-CHAT-01.jpg",
+    "section": "interface",
+    "guide": "Console_Chat_Translator_Guide",
+    "ru": "Перевод видимого чата с сохранением исходных ников.",
+    "en": "Visible chat translation preserving original player nicknames."
+  },
+  {
+    "file": "FINAL-CONSOLE-01.jpg",
+    "section": "interface",
+    "guide": "Interface_Menu_Console_Guide",
+    "ru": "Категории сообщений консоли.",
+    "en": "Console message categories."
+  },
+  {
+    "file": "FINAL-KEYS-01.jpg",
+    "section": "system-keys",
+    "guide": "Controls_Mouse_Zoom_Guide",
+    "ru": "Отдельные блокировки системных клавиш. На снимке показаны пользовательские настройки; по умолчанию блокировки выключены.",
+    "en": "Individual system-key blocks. The screenshot shows custom settings; all blocks are off by default."
+  },
+  {
+    "file": "FINAL-DIALOG-COLORS-01.jpg",
+    "section": "interface-style",
+    "guide": "Interface_Menu_Console_Guide",
+    "ru": "Цвета диалоговых окон.",
+    "en": "Dialog window colours."
+  },
+  {
+    "file": "FINAL-DIALOG-FONTS-01.jpg",
+    "section": "interface-style",
+    "guide": "Interface_Menu_Console_Guide",
+    "ru": "Отдельные размеры шрифта заголовка, текста и кнопок диалога.",
+    "en": "Separate font sizes for dialog titles, text and buttons."
+  },
+  {
+    "file": "FINAL-DIALOG-PREVIEW-01.jpg",
+    "section": "interface-style",
+    "guide": "Interface_Menu_Console_Guide",
+    "ru": "Пример диалога в выбранной цветовой теме.",
+    "en": "A dialog preview using the selected colour theme."
+  },
+  {
+    "file": "V16-SOUND-01.jpg",
+    "section": "sound",
+    "guide": "Sound_Guide",
+    "ru": "Звуковой движок, драйвер и переход к настройкам OpenAL.",
+    "en": "Sound engine, driver and OpenAL settings."
+  },
+  {
+    "file": "V16-SOUND-02.jpg",
+    "section": "sound",
+    "guide": "Sound_Guide",
+    "ru": "Настройки необязательного 32-битного звукового моста.",
+    "en": "Settings for the optional 32-bit audio bridge."
+  },
+  {
+    "file": "V16-FONT-MENU-01.jpg",
+    "section": "interface-style",
+    "guide": "Interface_Fonts_Guide",
+    "ru": "Выбор источника шрифта меню.",
+    "en": "Menu font-source selection."
+  },
+  {
+    "file": "V16-FONT-PICKER-01.jpg",
+    "section": "interface-style",
+    "guide": "Interface_Fonts_Guide",
+    "ru": "Список шрифтов Windows с пометками EN/RU.",
+    "en": "Windows font list with EN/RU labels."
+  },
+  {
+    "file": "V16-FONT-CONSOLE-01.jpg",
+    "section": "interface-style",
+    "guide": "Interface_Fonts_Guide",
+    "ru": "Независимый выбор шрифта консоли.",
+    "en": "Independent console-font settings."
+  },
+  {
+    "file": "V16-FONT-BROWSER-01.jpg",
+    "section": "interface-style",
+    "guide": "Interface_Fonts_Guide",
+    "ru": "Настройка шрифта браузеров с таблицей символов для просмотра.",
+    "en": "Browser-font settings with a character-grid preview."
+  },
+  {
+    "file": "V16-FONT-HUD-01.jpg",
+    "section": "interface-style",
+    "guide": "Interface_Fonts_Guide",
+    "ru": "Отдельный выбор шрифта локального HUD.",
+    "en": "Separate font settings for the local HUD."
+  },
+  {
+    "file": "V16-WINDOW-COLORS-01.jpg",
+    "section": "interface-style",
+    "guide": "Interface_Menu_Console_Guide",
+    "ru": "Цвета кнопок и списков браузеров и оверлеев.",
+    "en": "Browser and overlay button and list colours."
+  },
+  {
+    "file": "V16-CVAR-BROWSER-01.jpg",
+    "section": "cvars",
+    "guide": "Cvars_Cvar_Browser_Guide",
+    "ru": "Справка по толщине контуров с диапазоном 0.01..4 и ограничениями сетевой игры.",
+    "en": "Outline-thickness help with the 0.01..4 range and live multiplayer limits."
+  },
+  {
+    "file": "V16-RANGE-HINT-01.jpg",
+    "section": "cvars",
+    "guide": "Cvars_Cvar_Browser_Guide",
+    "ru": "Подсказка предупреждает о расширенных значениях через консоль.",
+    "en": "The tooltip explains extended console values."
+  },
+  {
+    "file": "V16-BOTS-UPDATE-01.jpg",
+    "section": "bots",
+    "guide": "OpenTDM_X_Guide",
+    "ru": "Проверка обновлений и расписание OpenTDM-X.",
+    "en": "OpenTDM-X update checks and schedule."
+  },
+  {
+    "file": "V16-SCREENCOOR-01.jpg",
+    "section": "screenshots",
+    "guide": "Video_Visuals_Guide",
+    "ru": "Сообщение консоли с именем снимка, содержащим координаты.",
+    "en": "Console output showing a screenshot filename with coordinates."
+  }
+]

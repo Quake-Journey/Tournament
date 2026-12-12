@@ -9,6 +9,7 @@
 
 const CSS = `
 /* ─────────── RESET / BASE ─────────── */
+[data-qpx-sources][hidden] { display:none !important; }
 
 :root {
   --qpx-bg-top: #05070d;
@@ -430,7 +431,7 @@ html[data-qpx-theme="light"] .qpx-hero__logo--light {
 }
 .qpx-hero__pillars {
   display: grid; gap: 14px;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
 }
 .qpx-pillar {
   padding: 16px 18px; border: 1px solid var(--qpx-border-soft);
@@ -653,7 +654,7 @@ html[data-qpx-theme="light"] .qpx-hero__logo--light {
 .qpx-release__quickstart-grid {
   display: grid;
   gap: 14px;
-  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 280px), 1fr));
 }
 .qpx-release__quickstart-card {
   padding: 18px;
@@ -786,6 +787,22 @@ html[data-qpx-theme="light"] .qpx-hero__logo--light {
   -webkit-backdrop-filter: blur(4px);
 }
 .qpx-modal.is-open { display: flex; }
+.qpx-modal:is(:fullscreen, :-webkit-full-screen) {
+  padding: 8px; background: var(--qpx-modal-bg);
+}
+.qpx-modal:is(:fullscreen, :-webkit-full-screen) .qpx-modal__inner {
+  width: 100%; height: 100%; max-width: none; max-height: none;
+}
+.qpx-modal:is(:fullscreen, :-webkit-full-screen) :is(.qpx-modal__frame, .qpx-doc-modal__frame) {
+  flex: 1; min-height: 0; max-height: none; height: auto;
+}
+.qpx-modal:is(:fullscreen, :-webkit-full-screen) .qpx-modal__toolbar {
+  position: static; align-self: flex-end;
+}
+.qpx-modal:is(:fullscreen, :-webkit-full-screen) .qpx-modal__img {
+  width: 100%; height: 100%; max-height: 100%;
+}
+.qpx-modal:is(:fullscreen, :-webkit-full-screen) .qpx-modal__caption { margin: 0; }
 body.qpx-modal-locked { overflow: hidden; }
 
 .qpx-modal__inner {

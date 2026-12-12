@@ -9,17 +9,27 @@ const { CSS } = require('../styles');
 
 const SITE_ROOT = path.resolve(__dirname, '..');
 const expectedSectionIds = [
-  'overview', 'avfx', 'hdr', 'avfx-presets', 'laghax', 'weapon-predict',
-  'movement-physics', 'sound', 'visuals', 'visual-highlights', 'overlays',
-  'interface', 'startup-intro', 'cvars', 'network-play', 'voice', 'demos',
-  'single-player-mods',
+  'about', 'world-style', 'server-rate', 'personal-menus', 'interface-style',
+  'bots', 'interface', 'system-keys', 'avfx', 'hdr', 'avfx-presets', 'laghax',
+  'weapon-predict', 'movement-physics', 'sound', 'visuals', 'item-animation',
+  'visual-highlights', 'overlays', 'startup-intro', 'cvars', 'network-play',
+  'voice', 'demos', 'screenshots', 'single-player-mods', 'new-in-16',
 ];
 
 const expectedDocKeys = [
-  'index', 'release', 'networkGod', 'network', 'avfxAdvanced',
-  'avfxGenerator', 'avfxPresets', 'avfx', 'gameStatistics', 'startupIntro',
-  'liveTimers', 'hdr', 'highlights', 'singleplayerMods', 'interface',
-  'cvarReference', 'video', 'cvars', 'voice', 'controls', 'demos', 'sound',
+  'Documentation_Index', 'Release_Notes', 'Interface_Menu_Console_Guide',
+  'Interface_Fonts_Guide', 'Cvar_Command_Reference', 'Cvars_Cvar_Browser_Guide',
+  'Video_Visuals_Guide', 'HDR_Guide', 'Sound_Guide', 'Voice_Chat_Guide',
+  'Controls_Mouse_Zoom_Guide', 'Network_Play_Guide', 'Network_God',
+  'Demo_Browser_Player_Guide', 'Game_Statistics_Demo_Auto_Statistics_Guide',
+  'Live_Item_Timers_Guide', 'Startup_Intro_Settings_Guide', 'AVFX_Settings_Guide',
+  'AVFX_Presets_Guide', 'AVFX_Advanced_Features_Guide', 'AVFX_Preset_Generator_Guide',
+  'Visual_Highlights_Guide', 'Single_Player_Mods_Guide', 'AVFX_Contact_Effects_Guide',
+  'Particle_Families_Enable_RGB_Guide', 'Server_History_Reconnect_Guide',
+  'Surface_Objects_Guide', 'Lighting_Visibility_Presets_Guide',
+  'Health_Armor_Ambient_Guide', 'Audio_Assets_Guide', 'Hit_Feedback_Guide',
+  'Console_Chat_Translator_Guide', 'Console_Categories_Guide', 'Personal_Menus_Guide',
+  'OpenTDM_X_Guide', 'Visual_Simplification_Guide', 'Item_Animation_Guide',
 ];
 
 function visibleText(html) {
@@ -36,33 +46,23 @@ function renderedMediaUrls(html) {
     .filter((url) => url.startsWith('/q2pro-x/media/'));
 }
 
-test('1.5 keeps every established section and adds Startup Intro', () => {
+test('1.6.1 navigation includes both related projects in RU and EN', () => {
   assert.deepEqual(content.sections.map((section) => section.id), expectedSectionIds);
-  assert.equal(content.navItems.length, 8, 'desktop header must stay compact');
-
-  const ru = visibleText(renderPage({ lang: 'ru', theme: 'dark' }));
-  const en = visibleText(renderPage({ lang: 'en', theme: 'light' }));
-
-  for (const token of [
-    'Бог сети', 'Ping Adaptation', 'библиотека пресетов',
-    'Статистика игры', 'Startup Intro', 'Живые таймеры', 'Performance HUD',
-    'Свободный мир',
-  ]) {
-    assert.ok(ru.includes(token), `missing RU release token: ${token}`);
+  assert.equal(content.navItems.length, 12);
+  for (const lang of ['ru', 'en']) {
+    const html = renderPage({ lang, theme: lang === 'ru' ? 'dark' : 'light' });
+    assert.match(visibleText(html), /Q2PRO-X 1\.6\.1\b/);
+    const menu = html.split('id="qpx-tour-nav"')[1].split('</nav>')[0];
+    assert.ok(menu.includes(lang === 'ru' ? 'О проекте' : 'About the project'));
+    for (const [repo, label] of [['DisplayRest', 'PC Rest'], ['FileLens', 'FileLens']]) {
+      const url = 'https://github.com/Quake-Journey/' + repo;
+      const link = menu.split('href="' + url + '"');
+      assert.equal(link.length, 2, url);
+      assert.ok(visibleText(link[1].split('</a>')[0]).includes(label));
+    }
   }
-  for (const token of [
-    'Network God', 'Ping Adaptation', 'preset library',
-    'Game Statistics', 'Startup Intro', 'live item timers', 'Performance HUD',
-    'Free World',
-  ]) {
-    assert.ok(en.includes(token), `missing EN release token: ${token}`);
-  }
-
-  assert.doesNotMatch(ru, /\b1\.[0-4]\b/, 'visible RU page contains pre-1.5 version ownership');
-  assert.doesNotMatch(en, /\b1\.[0-4]\b/, 'visible EN page contains pre-1.5 version ownership');
-  assert.match(content.meta.ogImage, /Q2PRO-X_1_5_release_cover\.png\?v=/);
-  assert.ok(content.publicAssetExists(content.meta.ogImage), '1.5 social preview is missing');
-  assert.equal(content.meta.ogImage.includes('logo_master_site'), false, 'stale release poster is still used');
+  assert.equal(content.meta.ogImage, '/q2pro-x/history/assets/cover-project-photo.jpg');
+  assert.ok(content.publicAssetExists(content.meta.ogImage));
 });
 
 test('visible copy describes extensible inventories without freezing their sizes', () => {
@@ -130,54 +130,33 @@ test('AVFX preset copy never freezes preset names or category inventories', () =
   }
 });
 
-test('generator copy exposes independent surface-material and wildlife masters', () => {
+test('both languages cover AVFX materials and creatures', () => {
   const ru = visibleText(renderPage({ lang: 'ru', theme: 'dark' }));
   const en = visibleText(renderPage({ lang: 'en', theme: 'light' }));
+  assert.match(ru, /Материалы меняют вид стен и пола/);
+  assert.match(ru, /живность AVFX/);
+  assert.match(en, /Surface materials add relief/);
+  assert.match(en, /AVFX creatures/);
+});
 
-  for (const token of [
-    'Материалы поверхностей', 'живность',
-    'Рандом / Всегда / Выключено', 'зона покрытия',
-  ]) {
-    assert.ok(ru.includes(token), `missing RU generator contract: ${token}`);
-  }
-  for (const token of [
-    'Surface Materials', 'Wildlife',
-    'Random / Always / Off', 'coverage zone',
-  ]) {
-    assert.ok(en.includes(token), `missing EN generator contract: ${token}`);
+test('the page explains timer permission and both guides document the administrator setting', () => {
+  for (const lang of ['ru', 'en']) {
+    const text = visibleText(renderPage({ lang, theme: 'dark' }));
+    assert.ok(text.includes(lang === 'ru'
+      ? 'Автоматический отсчёт работает на серверах, где он разрешён'
+      : 'Automatic timing is available on servers that permit it'));
+    const guide = content.docs.Live_Item_Timers_Guide[lang].preview.split('?')[0];
+    const body = visibleText(fs.readFileSync(path.join(SITE_ROOT, '../public', guide), 'utf8'));
+    assert.match(body, /sv_allow_timers 1/);
   }
 });
 
-test('timer copy explains the anti-cheat default and server-admin opt-in plainly', () => {
-  const ru = visibleText(renderPage({ lang: 'ru', theme: 'dark' }));
-  const en = visibleText(renderPage({ lang: 'en', theme: 'light' }));
-
-  assert.ok(ru.includes('автоматические таймеры по умолчанию запрещены на всех онлайн-серверах'));
-  assert.ok(ru.includes('администраторы серверов могут самостоятельно разрешить'));
-  assert.ok(ru.includes('Руководстве по живым таймерам'));
-  assert.doesNotMatch(ru, /явного или подписанного разрешения/);
-
-  assert.ok(en.includes('automatic timers are disabled by default on every online server'));
-  assert.ok(en.includes('server administrators can enable them'));
-  assert.ok(en.includes('Live Item Timers Guide'));
-  assert.doesNotMatch(en, /explicit or signed authorization/);
-});
-
-test('interface copy exposes only the current Guided and multiplayer menus', () => {
-  const section = content.sections.find((item) => item.id === 'interface');
-  const copy = JSON.stringify({
-    summary: section.summary,
-    body: section.body,
-    bullets: section.bullets,
-    callout: section.callout,
-    images: section.images.map((item) => ({ alt: item.alt, caption: item.caption })),
-  });
-
-  assert.match(copy, /Guided-меню/);
-  assert.match(copy, /меню для мультиплеерных игроков/);
-  assert.match(copy, /Guided menu/);
-  assert.match(copy, /menu for multiplayer players/);
-  assert.doesNotMatch(copy, /classic|классическ|guided\s*\/\s*modern|modern menu/i);
+test('both languages offer personal menus and chat translation', () => {
+  for (const lang of ['ru', 'en']) {
+    const text = visibleText(renderPage({ lang, theme: 'light' }));
+    assert.ok(text.includes(lang === 'ru' ? 'Собственные меню' : 'Personal menus'));
+    assert.match(text, lang === 'ru' ? /перевод чата|перевод сообщений|перевод видимого чата/i : /chat translation/i);
+  }
 });
 
 test('the complete visible page never presents Classic or modern as a selectable menu mode', () => {
@@ -189,36 +168,25 @@ test('the complete visible page never presents Classic or modern as a selectable
   assert.doesNotMatch(en, retiredMenuMode);
 });
 
-test('documentation is exactly 22 RU plus 22 EN and can never appear partially', () => {
+test('all 37 documents have RU and EN downloads and working previews', () => {
   assert.deepEqual(Object.keys(content.docs).sort(), [...expectedDocKeys].sort());
   assert.deepEqual(content.docsSection.items.map((item) => item.key).sort(), [...expectedDocKeys].sort());
-
-  for (const key of expectedDocKeys) {
-    for (const lang of ['ru', 'en']) {
-      const links = content.docs[key][lang];
-      assert.match(links.preview, /Q2PRO-X_1\.5_.*\.html\?v=/);
-      assert.match(links.download, /Q2PRO-X_1\.5_.*\.docx\?v=/);
-    }
-  }
-
   for (const lang of ['ru', 'en']) {
-    const available = expectedDocKeys.filter((key) => {
+    for (const key of expectedDocKeys) {
       const links = content.docs[key][lang];
-      return content.publicAssetExists(links.preview)
-        && content.publicAssetExists(links.download);
-    });
-    assert.ok(
-      available.length === 0 || available.length === expectedDocKeys.length,
-      `${lang} docs are partially installed: ${available.length}/${expectedDocKeys.length}`,
-    );
-
+      if (key === 'Release_Notes') {
+        assert.equal(links.dynamicPreview, true);
+        assert.equal(links.preview, '/q2pro-x/changes?lang=' + lang);
+      } else {
+        assert.match(links.preview, /Q2PRO-X_1\.6\.1_.*\.html\?v=/);
+        assert.ok(content.publicAssetExists(links.preview), links.preview);
+      }
+      assert.match(links.download, /Q2PRO-X_1\.6\.1_.*\.docx\?v=/);
+      assert.ok(content.publicAssetExists(links.download), links.download);
+    }
     const html = renderPage({ lang, theme: 'dark' });
-    const cards = (html.match(/class="qpx-doc-card"/g) || []).length;
-    assert.equal(cards, available.length);
-    assert.equal(
-      html.includes('<p class="qpx-docs__pending">'),
-      available.length === 0,
-    );
+    assert.equal((html.match(/class="qpx-doc-card"/g) || []).length, 37);
+    assert.ok(!html.includes('<p class="qpx-docs__pending">'));
   }
 });
 
@@ -285,13 +253,13 @@ test('release action resolves to a real archive or a safe status modal', () => {
     assert.equal(html.includes('href="" download'), false);
     if (content.release.available) {
       const archiveUrl = content.release.downloadHref;
-      assert.equal(archiveUrl.split('?')[0], '/q2pro-x/downloads/q2pro-x-1.5.rar');
+      assert.equal(archiveUrl.split('?')[0], '/q2pro-x/downloads/q2pro-x-1.6.1.zip');
       assert.match(archiveUrl, /\?v=[^&]+$/, 'release URL must invalidate stale same-name archives');
-      assert.ok(content.publicAssetExists(archiveUrl), `release archive is missing: ${archiveUrl}`);
+      // Download archives are hosted separately from the public source tree.
       assert.ok(html.includes(`href="${archiveUrl}" download`), 'release CTA does not point to the archive');
     } else {
       assert.ok(html.includes('data-qpx-release-open'));
-      assert.ok(visibleText(html).includes('1.5'));
+      assert.ok(visibleText(html).includes('1.6.1'));
     }
   }
 });

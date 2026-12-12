@@ -18,25 +18,27 @@ function screenshot(file, caption, lang, eager) {
   return '<figure class="mg-screen"><button type="button" class="qpx-shot" data-qpx-shot'
     + ' data-src="' + src + '" data-alt="' + esc(caption) + '" data-caption="' + esc(caption) + '"'
     + ' aria-label="' + esc(caption) + '"><div class="qpx-shot__frame">'
-    + '<img src="' + src + '" alt="' + esc(caption) + '" width="1600" height="900"'
+    + '<img src="' + src + '" alt="' + esc(caption) + '" width="2560" height="1440"'
     + (eager ? ' fetchpriority="high"' : ' loading="lazy"') + '></div>'
     + '<div class="qpx-shot__caption">' + esc(caption) + '</div></button></figure>';
 }
 function header(lang, theme, c) {
   const ui = site.ui;
   const pick = v => site.pick(v, lang);
-  const select = ['auto', 'dark', 'light'].map(value => '<option value="' + value + '"'
+  const themeLabels = {winter: lang === 'ru' ? 'Новый год' : 'New Year',
+    auto: pick(ui.themeAuto), dark: pick(ui.themeDark), light: pick(ui.themeLight)};
+  const select = site.supportedThemes.map(value => '<option value="' + value + '"'
     + (value === theme ? ' selected' : '') + '>'
-    + esc(pick(ui[{auto: 'themeAuto', dark: 'themeDark', light: 'themeLight'}[value]])) + '</option>').join('');
+    + esc(themeLabels[value]) + '</option>').join('');
   const nav = [['features',c.overview],['workflow',c.steps],['requirements',c.requirements],['community',c.community]];
   return '<a class="qpx-skip" href="#qpx-main">' + esc(pick(ui.skip)) + '</a>'
     + '<header class="qpx-header mg-header"><div class="qpx-wrap qpx-header__inner"><div class="qpx-header__top">'
-    + '<a class="qpx-brand" href="/mapgen?lang=' + lang + '&amp;theme=' + theme + '" aria-label="MAPGEN Studio">'
+    + '<a class="qpx-brand" href="/mapgen?lang=' + lang + '" aria-label="MAPGEN Studio">'
     + '<img class="mg-wordmark mg-wordmark--dark" src="' + assetRoot + '/mapgen-logo-dark.svg" alt="MAPGEN Studio" width="246" height="54">'
     + '<img class="mg-wordmark mg-wordmark--light" src="' + assetRoot + '/mapgen-logo-light.svg" alt="MAPGEN Studio" width="246" height="54"></a>'
     + '<button class="qpx-nav-toggle" data-qpx-nav-toggle aria-controls="qpx-nav" aria-expanded="false" aria-label="'
     + esc(pick(ui.navToggle)) + '">☰</button><div class="qpx-header__right">'
-    + '<a class="qpx-docs-cta" href="/q2pro-x?lang=' + lang + '&amp;theme=' + theme + '">' + c.back + ' ↗</a>'
+    + '<a class="qpx-docs-cta" href="/q2pro-x?lang=' + lang + '">' + c.back + ' ↗</a>'
     + '<label class="qpx-theme"><span class="qpx-theme__label">' + esc(pick(ui.themeLabel)) + '</span>'
     + '<select class="qpx-theme__select" data-qpx-theme-select aria-label="' + esc(pick(ui.themeLabel)) + '">' + select + '</select></label>'
     + '<div class="qpx-lang" role="group" aria-label="' + esc(pick(ui.langLabel)) + '">'
@@ -71,14 +73,14 @@ function renderMapgen(opts) {
     + '<p class="mg-kicker">' + esc(c.project) + '</p><h1>' + esc(c.heading) + '</h1><p class="mg-intro">' + esc(c.intro)
     + '</p><p class="mg-base">' + esc(c.base) + '</p><div class="mg-actions">' + download + guide
     + '</div><p class="mg-download-note">' + esc(c.downloadNote) + '</p></div><div>'
-    + screenshot('generate',c.heroCaption,lang,true) + '<p class="mg-hint">' + esc(c.enlarge) + '</p></div></div></section>'
+    + screenshot('generate_scratch',c.heroCaption,lang,true) + '<p class="mg-hint">' + esc(c.enlarge) + '</p></div></div></section>'
     + '<section class="mg-section" id="features"><div class="qpx-wrap"><h2>' + esc(c.featuresTitle) + '</h2>'
     + '<p class="mg-section-intro">' + esc(c.featuresIntro) + '</p><div class="mg-feature-grid"><dl class="mg-feature-list">'
     + c.features.map(([title,text]) => '<div><dt>' + esc(title) + '</dt><dd>' + esc(text) + '</dd></div>').join('')
     + '</dl>' + screenshot('run_full',c.planCaption,lang,false) + '</div></div></section>'
     + '<section class="mg-section" id="studio"><div class="qpx-wrap"><h2>' + esc(c.galleryTitle) + '</h2>'
     + '<p class="mg-section-intro">' + esc(c.galleryIntro) + '</p><div class="qpx-images mg-gallery">'
-    + screenshot('generate_options',c.optionsCaption,lang,false) + screenshot('map',c.mapCaption,lang,false) + '</div></div></section>'
+    + c.gallery.map(([file,caption]) => screenshot(file,caption,lang,false)).join('') + '</div></div></section>'
     + '<section class="mg-section" id="workflow"><div class="qpx-wrap"><h2>' + esc(c.stepsTitle) + '</h2><ol class="mg-steps">'
     + c.stepItems.map(([title,text]) => '<li><h3>' + esc(title) + '</h3><p>' + esc(text) + '</p></li>').join('') + '</ol></div></section>'
     + '<section class="mg-section" id="requirements"><div class="qpx-wrap"><h2>' + esc(c.requirementsTitle) + '</h2>'

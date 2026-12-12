@@ -23,6 +23,8 @@
 const content = require('./content');
 const { CSS } = require('./styles');
 const { JS }  = require('./client');
+const introductionCss = ['appearance-palette.css', 'introduction.css', 'site-effects.css', 'winter.css'].map(file => require('fs').readFileSync(require('path').join(__dirname, file), 'utf8')).join('\n');
+const introductionJs = require('./introduction-client') + require('./site-effects') + require('./winter');
 
 /* ── tiny HTML helpers ── */
 
@@ -65,162 +67,11 @@ function renderReleaseAction(lang, className) {
 /* ── component renderers ── */
 
 function renderHeader(lang, themeMode) {
-  var ui = content.ui;
-  var theme = content.resolveTheme(themeMode);
-  var release = content.release;
-  var showBeta = !!(content.beta && content.beta.visible);
-
-  function opt(value, label) {
-    return '<option value="' + esc(value) + '"' + (theme === value ? ' selected' : '') + '>'
-         + esc(label) + '</option>';
-  }
-
-  var themeSelect = ''
-    + '<label class="qpx-theme" aria-label="' + esc(content.pick(ui.themeLabel, lang)) + '">'
-    +   '<span class="qpx-theme__label">' + esc(content.pick(ui.themeLabel, lang)) + '</span>'
-    +   '<select class="qpx-theme__select" data-qpx-theme-select title="' + esc(content.pick(ui.themeLabel, lang)) + '">'
-    +     opt('auto', content.pick(ui.themeAuto, lang))
-    +     opt('dark', content.pick(ui.themeDark, lang))
-    +     opt('light', content.pick(ui.themeLight, lang))
-    +   '</select>'
-    + '</label>';
-
-  var navItems = content.navItems.map(function (item) {
-    return '<a class="qpx-nav__item" href="' + esc(item.href ? item.href + '?lang=' + lang : '#' + item.id) + '">'
-         +   '<span class="qpx-nav__icon">' + (item.iconSrc
-               ? '<img src="' + esc(item.iconSrc) + '" width="18" height="18" alt="" aria-hidden="true" style="display:inline-block;vertical-align:middle">'
-               : esc(item.icon)) + '</span>'
-         +   esc(content.pick(item.label, lang))
-         + '</a>';
-  }).join('');
-
-  var navActions = ''
-    + (showBeta
-        ? '<a class="qpx-nav__item qpx-nav__item--aux" href="#beta">'
-          + '<span class="qpx-nav__icon">β</span>'
-          + esc(content.pick(ui.betaCta, lang))
-          + '</a>'
-        : '')
-    + '<a class="qpx-nav__item qpx-nav__item--aux" href="#' + esc(content.docsSection.id) + '">'
-    +   '<span class="qpx-nav__icon">§</span>'
-    +   esc(content.pick(ui.docsCta, lang))
-    + '</a>'
-    + '<button type="button" class="qpx-nav__item qpx-nav__item--aux qpx-nav__item--button" data-qpx-release-open '
-    +         'data-qpx-release-title="' + esc(content.pick(release.sourcesPopupTitle, lang)) + '" '
-    +         'data-qpx-release-message="' + esc(content.pick(release.sourcesPopupMessage, lang)) + '">'
-    +   '<span class="qpx-nav__icon">⌘</span>'
-    +   esc(content.pick(ui.sourcesCta, lang))
-    + '</button>'
-    + renderReleaseAction(lang, 'qpx-nav__item qpx-nav__item--aux qpx-nav__item--release');
-
-  return ''
-    + '<a class="qpx-skip" href="#qpx-main">' + esc(content.pick(ui.skip, lang)) + '</a>'
-    + '<header class="qpx-header">'
-    +   '<div class="qpx-wrap qpx-header__inner">'
-    +     '<div class="qpx-header__top">'
-    +       '<a class="qpx-brand" href="#overview" aria-label="Q2PRO-X">'
-    +         '<span class="qpx-brand__mark">QX</span>'
-    +         '<span>' + esc(content.pick(ui.brand, lang)) + '</span>'
-    +         '<span class="qpx-brand__tag">' + esc(content.pick(ui.tagline, lang)) + '</span>'
-    +       '</a>'
-    +       '<button class="qpx-nav-toggle" data-qpx-nav-toggle '
-    +               'aria-controls="qpx-nav" aria-expanded="false" '
-    +               'aria-label="' + esc(content.pick(ui.navToggle, lang)) + '">☰</button>'
-    +       '<div class="qpx-header__right">'
-    +         '<a class="qpx-social" href="' + esc(content.links.telegram) + '" target="_blank" rel="noopener noreferrer" '
-    +              'aria-label="' + esc(content.pick(ui.telegramCta, lang)) + '">'
-    +           '<span class="qpx-social__icon" aria-hidden="true">'
-    +             '<svg viewBox="0 0 24 24" focusable="false"><path d="M21.4 4.2 3.7 11.1c-1.2.5-1.2 1.2-.2 1.5l4.5 1.4 1.8 5.6c.2.6.1.8.8.8.5 0 .8-.2 1.1-.5l2.5-2.4 5.1 3.8c.9.5 1.5.2 1.7-.8l3-14.1c.3-1.2-.4-1.8-1.4-1.2ZM9 13.5l9.6-6.1c.5-.3.9-.1.5.2l-7.9 7.2-.3 3.2Z"/></svg>'
-    +           '</span>'
-    +           '<span class="qpx-social__label">' + esc(content.pick(ui.telegramCta, lang)) + '</span>'
-    +         '</a>'
-    +         themeSelect
-    +         '<div class="qpx-lang" role="group" aria-label="'
-    +              esc(content.pick(ui.langLabel, lang)) + '">'
-    +           '<button class="qpx-lang__btn" data-qpx-lang="ru" '
-    +                   'aria-pressed="' + (lang === 'ru' ? 'true' : 'false') + '">RU</button>'
-    +           '<button class="qpx-lang__btn" data-qpx-lang="en" '
-    +                   'aria-pressed="' + (lang === 'en' ? 'true' : 'false') + '">EN</button>'
-    +         '</div>'
-    +         '<a class="qpx-docs-cta" href="#' + esc(content.docsSection.id) + '">'
-    +           esc(content.pick(ui.docsCta, lang))
-    +         '</a>'
-    +         (showBeta
-                ? '<a class="qpx-docs-cta" href="#beta">'
-                  + esc(content.pick(ui.betaCta, lang))
-                  + '</a>'
-                : '')
-    +         '<button type="button" class="qpx-docs-cta" data-qpx-release-open '
-    +                 'data-qpx-release-title="' + esc(content.pick(release.sourcesPopupTitle, lang)) + '" '
-    +                 'data-qpx-release-message="' + esc(content.pick(release.sourcesPopupMessage, lang)) + '">'
-    +           esc(content.pick(ui.sourcesCta, lang))
-    +         '</button>'
-    +         renderReleaseAction(lang, 'qpx-docs-cta qpx-docs-cta--release')
-    +       '</div>'
-    +     '</div>'
-    +     '<nav class="qpx-nav" id="qpx-nav" data-qpx-nav '
-    +          'aria-label="' + esc(content.pick(ui.navToggle, lang)) + '">'
-    +       navItems
-    +       navActions
-    +     '</nav>'
-    +     '</div>'
-    +   '</div>'
-    + '</header>';
+  return require('./introduction-render')(content, esc, lang).header(content.resolveTheme(themeMode));
 }
 
 function renderHero(lang) {
-  var hero = content.hero;
-  var branding = content.branding || {};
-  var release = content.release;
-  var birthday = hero.birthday
-    ? '<div class="qpx-hero__birth">'
-      + '<span class="qpx-hero__birth-icon" aria-hidden="true">' + esc(hero.birthday.icon || '✦') + '</span>'
-      + '<span class="qpx-hero__birth-label">' + esc(content.pick(hero.birthday.label, lang)) + '</span>'
-      + '<span class="qpx-hero__birth-value">' + esc(content.pick(hero.birthday.value, lang)) + '</span>'
-      + '</div>'
-    : '';
-  var pillars = content.pick(hero.pillars, lang)
-    .map(function (p) {
-      return '<div class="qpx-pillar">'
-           +   '<p class="qpx-pillar__title">' + esc(p.title) + '</p>'
-           +   '<p class="qpx-pillar__desc">'  + esc(p.desc)  + '</p>'
-           + '</div>';
-    }).join('');
-
-  return ''
-    + '<section class="qpx-hero" id="overview">'
-    +   '<div class="qpx-wrap qpx-hero__inner">'
-    +     (branding.logoMain
-            ? '<div class="qpx-hero__logo-wrap">'
-            +   '<img class="qpx-hero__logo qpx-hero__logo--dark" src="' + esc(branding.logoMain) + '" alt="'
-            +     esc(content.pick(branding.logoAlt || {}, lang) || 'Q2PRO-X') + '">'
-            +   (branding.logoLight
-                  ? '<img class="qpx-hero__logo qpx-hero__logo--light" src="' + esc(branding.logoLight) + '" alt="'
-                  +     esc(content.pick(branding.logoAlt || {}, lang) || 'Q2PRO-X') + '">'
-                  : '')
-            + '</div>'
-            : '')
-    +     '<div class="qpx-hero__meta-row">'
-    +       '<p class="qpx-hero__eyebrow">' + esc(content.pick(hero.eyebrow, lang)) + '</p>'
-    +       birthday
-    +     '</div>'
-    +     '<h1 class="qpx-hero__title">'  + esc(content.pick(hero.title, lang))   + '</h1>'
-    +     '<p class="qpx-hero__subtitle">' + esc(content.pick(hero.subtitle, lang)) + '</p>'
-    +     '<p class="qpx-hero__release-note">' + esc(content.pick(hero.releaseNote, lang)) + '</p>'
-    +     '<div class="qpx-hero__actions">'
-    +       '<a class="qpx-docs-cta" href="#' + esc(content.docsSection.id) + '">'
-    +         esc(content.pick(content.ui.docsCta, lang))
-    +       '</a>'
-    +       '<button type="button" class="qpx-docs-cta" data-qpx-release-open '
-    +               'data-qpx-release-title="' + esc(content.pick(release.sourcesPopupTitle, lang)) + '" '
-    +               'data-qpx-release-message="' + esc(content.pick(release.sourcesPopupMessage, lang)) + '">'
-    +         esc(content.pick(content.ui.sourcesCta, lang))
-    +       '</button>'
-    +       renderReleaseAction(lang, 'qpx-docs-cta qpx-docs-cta--release')
-    +     '</div>'
-    +     '<div class="qpx-hero__pillars">' + pillars + '</div>'
-    +   '</div>'
-    + '</section>';
+  return require('./introduction-render')(content, esc, lang).hero();
 }
 
 function renderShotTile(section, img, lang) {
@@ -271,18 +122,29 @@ function renderSection(section, lang) {
     ? '<div class="' + imageClass + '">' + images + '</div>'
     : '';
 
+  var changesHtml = (section.changeGroups || []).map(function (group) {
+    return '<details class="qpx-callout"><summary style="cursor:pointer;font-weight:700">'
+      + esc(group[lang] || group.en) + '</summary><ul class="qpx-bullets">'
+      + group.items.map(function (row) { return '<li>' + renderInline(row[lang === 'ru' ? 0 : 1]) + '</li>'; }).join('')
+      + '</ul></details>';
+  }).join('');
+  var guide = section.guide && content.docs[section.guide] && content.docs[section.guide][lang];
+  var guideHtml = guide ? '<p><a class="qpx-button" href="' + esc(guide.preview) + '">'
+      + (lang === 'ru' ? 'Открыть руководство' : 'Read the guide') + '</a></p>' : '';
+
   return ''
     + '<section class="qpx-section" id="' + esc(section.id) + '">'
     +   '<div class="qpx-wrap">'
     +     '<div class="qpx-section__head">'
-    +       '<span class="qpx-section__id">' + esc(section.icon) + ' · '
-    +                                          esc(section.id.toUpperCase()) + '</span>'
+    +       (section.chapter ? '<p class="qpx-chapter">' + esc(section.chapter) + '</p>' : '')
     +       '<h2 class="qpx-section__title">' + esc(content.pick(section.title, lang)) + '</h2>'
-    +       '<p class="qpx-section__summary">' + esc(content.pick(section.summary, lang)) + '</p>'
+    +       (content.pick(section.summary, lang) ? '<p class="qpx-section__summary">' + esc(content.pick(section.summary, lang)) + '</p>' : '')
     +     '</div>'
     +     '<div class="qpx-section__body">' + bodyParas + '</div>'
     +     bulletsHtml
     +     callout
+    +     changesHtml
+    +     guideHtml
     +     imagesHtml
     +   '</div>'
     + '</section>';
@@ -293,7 +155,7 @@ function renderDocs(lang) {
   var availableItems = ds.items.filter(function (item) {
     var links = (content.docs[item.key] && (content.docs[item.key][lang] || content.docs[item.key][content.defaultLang])) || {};
     return links.preview && links.download
-      && content.publicAssetExists(links.preview)
+      && (links.dynamicPreview || content.publicAssetExists(links.preview))
       && content.publicAssetExists(links.download);
   });
   var cards = availableItems.map(function (item) {
@@ -316,7 +178,6 @@ function renderDocs(lang) {
     + '<section class="qpx-section" id="' + esc(ds.id) + '">'
     +   '<div class="qpx-wrap">'
     +     '<div class="qpx-section__head">'
-    +       '<span class="qpx-section__id">§ · DOCS</span>'
     +       '<h2 class="qpx-section__title">' + esc(content.pick(ds.title, lang)) + '</h2>'
     +       '<p class="qpx-section__summary">' + esc(content.pick(ds.summary, lang)) + '</p>'
     +     '</div>'
@@ -358,14 +219,13 @@ function renderReleaseSection(lang) {
     + '<section class="qpx-section qpx-release" id="download">'
     +   '<div class="qpx-wrap">'
     +     '<div class="qpx-section__head">'
-    +       '<span class="qpx-section__id">↓ · RELEASE</span>'
     +       '<h2 class="qpx-section__title">' + esc(content.pick(r.sectionTitle, lang)) + '</h2>'
     +       '<p class="qpx-section__summary">' + esc(content.pick(r.sectionSummary, lang)) + '</p>'
     +     '</div>'
     +     '<div class="qpx-section__body">' + body + '</div>'
     +     '<div class="qpx-release__actions">'
     +       renderReleaseAction(lang, 'qpx-docs-cta qpx-docs-cta--release qpx-release__button')
-    +       '<button type="button" class="qpx-docs-cta qpx-release__button" data-qpx-release-open '
+    +       '<button type="button" class="qpx-docs-cta qpx-release__button" data-qpx-sources hidden data-qpx-release-open '
     +               'data-qpx-release-title="' + esc(content.pick(r.sourcesPopupTitle, lang)) + '" '
     +               'data-qpx-release-message="' + esc(content.pick(r.sourcesPopupMessage, lang)) + '">'
     +         esc(content.pick(content.ui.sourcesCta, lang))
@@ -567,9 +427,9 @@ function renderPreferenceBootstrap() {
     +   '<script>(function(){try{'
     +     'var root=document.documentElement;'
     +     'var mode=root.getAttribute("data-qpx-theme-mode")||"auto";'
-    +     'function resolveMode(v){return(v==="dark"||v==="light"||v==="auto")?v:"auto";}'
+    +     'function resolveMode(v){return(v==="dark"||v==="light"||v==="auto"||v==="winter")?v:"winter";}'
     +     'function resolved(v){'
-    +       'if(v==="dark"||v==="light")return v;'
+    +       'if(v==="winter")return "dark";if(v==="dark"||v==="light")return v;'
     +       'var mq=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)");'
     +       'return mq&&mq.matches?"dark":"light";'
     +     '}'
@@ -600,14 +460,14 @@ function renderPage(opts) {
   var favicon = (content.branding && (content.branding.favicon || content.branding.logoMain)) || ogImg || '';
   var initialTheme = themeMode === 'dark' ? 'dark' : themeMode === 'light' ? 'light' : 'dark';
 
-  var sectionsHtml = content.sections
+  var sectionsHtml = (lang === 'ru' ? content.ruSections : content.enSections)
     .filter(function (s) { return s.id !== 'overview'; }) // overview is the hero
     .map(function (s) { return renderSection(s, lang); })
     .join('');
 
   return ''
     + '<!DOCTYPE html>'
-    + '<html lang="' + esc(lang) + '" data-qpx-theme-mode="' + esc(themeMode) + '" data-qpx-theme="' + esc(initialTheme) + '">'
+    + '<html lang="' + esc(lang) + '" data-qpx-page="client" data-qpx-theme-mode="' + esc(themeMode) + '" data-qpx-theme="' + esc(initialTheme) + '">'
     + '<head>'
     +   '<meta charset="utf-8">'
     +   '<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">'
@@ -638,7 +498,7 @@ function renderPage(opts) {
      * Wrapped in try/catch so private-mode / sandboxed localStorage
      * never breaks the page. */
     +   renderPreferenceBootstrap()
-    +   '<style>' + CSS + '</style>'
+    +   '<style>' + CSS + introductionCss + '</style>'
     + '</head>'
     + '<body>'
     +   renderHeader(lang, themeMode)
@@ -653,7 +513,7 @@ function renderPage(opts) {
     +   renderModal(lang)
     +   renderDocsModal(lang)
     +   renderReleaseModal(lang)
-    +   '<script>' + JS + '</script>'
+    +   '<script>' + JS + introductionJs + '</script>'
     + '</body>'
     + '</html>';
 }

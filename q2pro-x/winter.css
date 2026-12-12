@@ -1,0 +1,67 @@
+/* One winter palette from the navigation bar through the last chapter. */
+html[data-qpx-theme-mode="winter"] {
+  --qpx-bg-top:#080f13; --qpx-bg-mid:#090f12; --qpx-bg-bottom:#050b0e;
+  --qpx-bg-spot-a:#223f391c; --qpx-bg-spot-b:#8c66311a;
+  --qpx-header-bg:#090f12f5; --qpx-header-border:#81988c38;
+  --qpx-text:#d2ddd6; --qpx-text-strong:#fff1d2; --qpx-text-muted:#bfcdc5; --qpx-text-soft:#afc2b9; --qpx-text-faint:#a2b6ae;
+  --qpx-link:#f0d093; --qpx-link-hover:#fff2ce; --qpx-accent:#e9c380; --qpx-accent-strong:#f4d294;
+  --qpx-accent-alt:#8e4444; --qpx-border-soft:#98b6a330; --qpx-border-mid:#a4bcaa49; --qpx-border-strong:#bdc09b66;
+  --qpx-surface-0:#b3dec008; --qpx-surface-1:#aacbb211; --qpx-surface-2:#b4d7bf20; --qpx-surface-accent:#dac59012;
+  --qpx-theme-select-bg:#131e20; --qpx-modal-bg:#0a1114fa; --qpx-modal-utility-bg:#0f191bfa; --qpx-shot-bg:#080e10;
+  --tour-panel-bg:#111c1f; --tour-hero-glow:#72966b14; --tour-title-low:#bea16c;
+}
+[data-qpx-theme-mode="winter"] body {
+  background:radial-gradient(ellipse at 82% 18%,#22382d52,transparent 54%),linear-gradient(125deg,#0b1418,#060c10 58%,#0b1416);
+  background-attachment:fixed;
+}
+.qpx-winter-scene,.qpx-bells{display:none}
+[data-qpx-theme-mode="winter"] .qpx-intro {padding:clamp(22px,3vw,54px) 0 0;background:transparent;border:0}
+[data-qpx-theme-mode="winter"] .qpx-intro > .qpx-wrap {
+  display:grid;grid-template-columns:minmax(0,1.55fr) minmax(0,.82fr);align-items:center;gap:12px clamp(24px,4vw,82px)
+}
+[data-qpx-theme-mode="winter"] .qpx-intro-copy{grid-column:1;grid-row:1;text-align:left;margin:0}
+[data-qpx-theme-mode="winter"] .qpx-intro-copy > p:not(.qpx-intro-label):not(.qpx-intro-final){line-height:1.55;margin:14px 0}
+[data-qpx-theme-mode="winter"] .qpx-intro-label{color:var(--qpx-text-soft)}
+[data-qpx-theme-mode="winter"] .qpx-intro-final {text-transform:none;letter-spacing:0;font-size:clamp(23px,2.1vw,38px);margin:10px 0 20px}
+[data-qpx-theme-mode="winter"] .qpx-intro h1{font-size:clamp(56px,6.6vw,112px);background-image:linear-gradient(165deg,#fff1bc 4%,#eac88a 50%,#b89563 88%)}
+[data-qpx-theme-mode="winter"] .qpx-intro-actions{justify-content:flex-start}
+[data-qpx-theme-mode="winter"] .qpx-winter-scene{
+  display:block;position:relative;grid-column:2;grid-row:1;justify-self:center;width:min(100%,clamp(246px,22vw,360px));aspect-ratio:2/3;
+  background: url('/q2pro-x/branding/winter-spruce.png') center / contain no-repeat;
+}
+[data-qpx-theme-mode="winter"] .qpx-winter-scene::after{
+  content:"";position:absolute;inset:0;pointer-events:none;
+  background:radial-gradient(circle at 48.8% 6.2%,#fff5c3 0px,#fbd27b80 2px,transparent 11px),
+    radial-gradient(circle at 43.3% 38.9%,#ffe8b5a0,transparent 5px),
+    radial-gradient(circle at 62.8% 64.3%,#ffe8b590,transparent 4px);
+  animation:qpx-fir-lights 4.5s ease-in-out infinite alternate;
+}
+@keyframes qpx-fir-lights{from{opacity:.18}to{opacity:.84}}
+@media(prefers-reduced-motion:reduce){[data-qpx-theme-mode="winter"] .qpx-winter-scene::after{animation:none;opacity:.34}}
+[data-qpx-theme-mode="winter"] .qpx-intro-paths{grid-column:1/-1;margin:8px 0 0;padding:0 0 18px;border-color:var(--qpx-border-mid)}
+[data-qpx-theme-mode="winter"] .qpx-intro-paths a{background:transparent}
+[data-qpx-theme-mode="winter"] .qpx-docs-cta--release{background:#713e3e;border-color:#a66b5f;color:#fff4d8}
+[data-qpx-theme-mode="winter"] .qpx-docs-cta--release:hover{background:#8c4c46}
+[data-qpx-theme-mode="winter"] .qpx-header{background:var(--qpx-header-bg);border-color:var(--qpx-header-border)}
+[data-qpx-theme-mode="winter"] .qpx-support{--qj-bg:#121c1e;--qj-border:#99a58d55;margin-top:12px}
+[data-qpx-theme-mode="winter"] .qpx-bells{display:inline-flex;align-items:center;gap:.3em;padding:.43em .65em;border:1px solid var(--qpx-border-mid);border-radius:4px;font:inherit;color:var(--qpx-text);background:var(--qpx-theme-select-bg);cursor:pointer}
+[data-qpx-theme-mode="winter"] .qpx-bells[aria-pressed="true"]{color:#ffe0a6;border-color:#d6b77b88}
+[data-qpx-theme-mode="winter"] .qpx-site-energy{display:none}
+.qpx-snow{pointer-events:none;position:fixed;inset:0;width:100%;height:100%;z-index:15}
+@media(min-width:2100px){
+  [data-qpx-theme-mode="winter"] .qpx-wrap{max-width:clamp(1380px,57vw,1780px)}
+  [data-qpx-theme-mode="winter"] .qpx-intro-copy > p:not(.qpx-intro-label):not(.qpx-intro-final){font-size:21px}
+}
+@media(max-width:720px){
+  .qpx-bells span{display:none}
+  [data-qpx-theme-mode="winter"] .qpx-intro>.qpx-wrap{grid-template-columns:minmax(0,1fr) minmax(92px,29%);gap:0 6px}
+  [data-qpx-theme-mode="winter"] .qpx-intro-copy{display:contents}
+  [data-qpx-theme-mode="winter"] .qpx-winter-scene{grid-row:1/4;grid-column:2;width:min(100%,clamp(90px,27vw,157px))}
+  [data-qpx-theme-mode="winter"] .qpx-intro-label{grid-column:1;grid-row:1;align-self:end;margin:0 0 5px}
+  [data-qpx-theme-mode="winter"] .qpx-logo-stage{grid-column:1;grid-row:2}
+  [data-qpx-theme-mode="winter"] .qpx-intro h1{font-size:clamp(32px,8.5vw,62px)}
+  [data-qpx-theme-mode="winter"] .qpx-intro-final{grid-column:1;grid-row:3;align-self:start;margin:3px 0 10px;font-size:clamp(18px,4.6vw,26px)}
+  [data-qpx-theme-mode="winter"] .qpx-intro-copy > p:not(.qpx-intro-label):not(.qpx-intro-final),[data-qpx-theme-mode="winter"] .qpx-intro-actions{grid-column:1/-1;margin:10px 0}
+  [data-qpx-theme-mode="winter"] .qpx-intro-paths{margin-top:20px}
+}
+

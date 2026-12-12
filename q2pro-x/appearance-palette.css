@@ -1,0 +1,36 @@
+/* Shared Russian Q2PRO-X site, history and guide palette. */
+:root {
+  --qpx-bg-top: #100807; --qpx-bg-mid: #120c09; --qpx-bg-bottom: #080605;
+  --qpx-bg-spot-a: #5e17152b; --qpx-bg-spot-b: #b86b2420;
+  --qpx-text: #e6d8c7; --qpx-text-strong: #ffe2aa;
+  --qpx-text-muted: #cebaa2; --qpx-text-soft: #bfae99; --qpx-text-faint: #c1a88a;
+  --qpx-link: #efbb70; --qpx-link-hover: #ffe6b8;
+  --qpx-accent: #e6b065; --qpx-accent-strong: #efbd70; --qpx-accent-alt: #9d3325;
+  --qpx-header-bg: #110b08f7; --qpx-header-border: #d6a36638;
+  --qpx-border-soft: #c5985c29; --qpx-border-mid: #d9a26340;
+  --qpx-border-strong: #d9a26366; --qpx-border-accent: #e7ae6899;
+  --qpx-surface-0: #c99b6010; --qpx-surface-1: #c99b6015;
+  --qpx-surface-2: #c99b6026; --qpx-surface-inset: #0005; --qpx-surface-accent: #d9a26312;
+  --qpx-shot-bg: #0a0806; --qpx-modal-bg: #180e09f7; --qpx-modal-utility-bg: #180e09f5;
+  --qpx-shadow: #0006; --qpx-theme-select-bg: #241810;
+  --tour-panel-bg: #1b110b; --tour-hero-glow: #8c211c55; --tour-title-low: #bc682d;
+}
+body {
+  background:linear-gradient(180deg,var(--qpx-bg-top) 0%,var(--qpx-bg-mid) 50%,var(--qpx-bg-bottom) 100%);
+}
+html[data-qpx-theme="light"] {
+  --qpx-bg-top: #fcf4e6; --qpx-bg-mid: #f5ead7; --qpx-bg-bottom: #fff7eb;
+  --qpx-bg-spot-a: #a3492020; --qpx-bg-spot-b: #d09a3820;
+  --qpx-text: #402c1c; --qpx-text-strong: #511e13; --qpx-text-muted: #624733;
+  --qpx-text-soft: #694d36; --qpx-text-faint: #78502e;
+  --qpx-link: #853020; --qpx-link-hover: #50170d;
+  --qpx-accent: #923b23; --qpx-accent-strong: #efbd70; --qpx-accent-alt: #9d3325;
+  --qpx-header-bg: #fcf4e6f7; --qpx-header-border: #8f5e3d40;
+  --qpx-border-soft: #8f5e3d29; --qpx-border-mid: #8f5e3d50;
+  --qpx-border-strong: #8f5e3d70; --qpx-border-accent: #923b2390;
+  --qpx-surface-0: #fff8; --qpx-surface-1: #fffc; --qpx-surface-2: #ead6b7;
+  --qpx-surface-inset: #dfc7a84d; --qpx-surface-accent: #9c542110;
+  --qpx-shot-bg: #f6e9d4; --qpx-modal-bg: #fcf3e6fa; --qpx-modal-utility-bg: #fff7eb;
+  --qpx-shadow: #48301c25; --qpx-theme-select-bg: #fff8ee;
+  --tour-panel-bg: #fff8ee; --tour-hero-glow: #bf59271a; --tour-title-low: #852b1b;
+}

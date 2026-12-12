@@ -1,0 +1,265 @@
+{
+  "hero": {
+    "title": "Final release",
+    "subtitle": "Q2PRO-X is ly’s Quake II client, built on Q2PRO. You can adjust map and model lighting separately, give a particular opponent a distinct skin by nickname, and enable weapon prediction so shots produce sound and visual effects without waiting for the server to respond.",
+    "text": "In 1.6.1 you can pin favorite menu tabs, choose a competitive preset for each mod and monitor input and render latency while playing.",
+    "links": [
+      {
+        "title": "Weapon response and networking",
+        "desc": "Prediction, LAGHAX and support for servers running above 10 Hz.",
+        "href": "#weapon-predict"
+      },
+      {
+        "title": "Visibility during a match",
+        "desc": "Separate lighting controls, nickname-based skins and simpler map textures.",
+        "href": "#visuals"
+      },
+      {
+        "title": "Personal menus and chat translation",
+        "desc": "Search settings, build your own menus and translate player messages.",
+        "href": "#interface"
+      }
+    ]
+  },
+  "sections": [
+    {
+      "id": "about",
+      "title": "What Q2PRO-X adds",
+      "body": [
+        "If you are moving from Q2PRO or R1Q2, you can select familiar mouse and movement behaviour before trying the settings that brought you here. For example, keep living players bright, darken bodies and assign a distinct skin to one opponent by nickname so you can pick them out in FFA.",
+        "Most settings are available through menus with English and Russian descriptions. Lighting, visibility, effects and interface appearance have factory presets and slots for your own choices; frequently used settings can also go into a personal section placed directly in the main menu.",
+        "AVFX graphics are optional: rain, materials, reflections and celestial objects are there for players who want to change the look of a map. Networking tools, chat translation, personal menus and demo features work independently of those effects.",
+        "For your own network game, open Join online → Create server to choose a map, deathmatch or co-op, limits and server rules. The page is available in both menu profiles."
+      ]
+    },
+    {
+      "id": "weapon-predict",
+      "title": "Weapon prediction",
+      "chapter": "01 · Response and connection",
+      "body": [
+        "At high ping, the pause between pressing fire and seeing a shot becomes particularly noticeable. Weapon prediction plays the sound and visual effect immediately on your client, then reconciles them with the server’s response; the server still decides whether a shot hits and how much damage it deals.",
+        "Prediction can be adjusted for connection latency. On OpenTDM and OpenTDM-X servers it also respects pauses and the countdown before a match, preventing local firing effects while shooting is disabled."
+      ]
+    },
+    {
+      "id": "server-rate",
+      "title": "Support for higher server update rates",
+      "body": [
+        "Q2PRO-X can receive game-state updates more often than the standard ten times per second when the server supports it. On a 60 Hz server, for example, the client negotiates that rate when connecting and reports it in the console; on a standard server it continues at 10 Hz.",
+        "Enable server-rate adaptation in the online-game settings. Prediction, network smoothing and demo playback account for the selected rate. Connection updates and rendering FPS are separate settings, so enabling adaptation does not itself limit the frame rate you see on screen.",
+        "The player smoothing limit is set in milliseconds. If one player sends infrequent position updates, the client adjusts that player’s buffer independently."
+      ]
+    },
+    {
+      "id": "laghax",
+      "title": "Smoothing network corrections with LAGHAX",
+      "body": [
+        "When the server corrects a player’s position, a difference from the client’s prediction can cause a visible jump. LAGHAX smooths these corrections, with controls for adjusting the response to your connection and preferred movement feel.",
+        "LAGHAX settings are separate from weapon prediction and server-rate adaptation. An indicator and diagnostic view show the corrections being made, so you can see how changes affect the smoothing."
+      ]
+    },
+    {
+      "id": "network-play",
+      "title": "Connection diagnostics with Network God",
+      "body": [
+        "Network God shows what happens to your connection during a match: changes in latency, packet loss and how regularly updates arrive. Its detailed window includes events, explanations of the readings and setting recommendations, giving you more to work with than the ping number alone when investigating stutter.",
+        "Ping adaptation and the other client networking settings are nearby. You can adjust the diagnostic window and indicator’s position, size and opacity; live connection diagnostics are disabled during demo playback.",
+        "Open Competitive play in the mod settings or enter /esports. Select Maximum responsiveness, Balanced or Off. The profile follows the connected server across map changes. Disconnecting restores your normal graphics settings."
+      ]
+    },
+    {
+      "id": "movement-physics",
+      "title": "Mouse and movement modes",
+      "body": [
+        "Mouse and movement profiles can follow R1Q2 or Q2PRO behaviour. FixedMove separates movement and button sampling from rendering on its own 10 ms clock, so a cl_maxfps limit does not change input timing even at low rendering rates.",
+        "FixedMove also handles short-step rounding that can block movement onto static map ledges, preserving elapsed time and jump strength. Sensitivity, zoom, step and lift smoothing remain separate settings, and the server still confirms the player position."
+      ]
+    },
+    {
+      "id": "system-keys",
+      "title": "Blocking system shortcuts",
+      "body": [
+        "An accidental press of Win or Alt+Tab can cost several seconds during a match. Q2PRO-X lets you block these and other system shortcuts individually while its window is active; all blocks are off by default."
+      ]
+    },
+    {
+      "id": "visuals",
+      "title": "Separate lighting for the map and models",
+      "chapter": "02 · Match visibility",
+      "body": [
+        "Map brightness and model-group lighting can be adjusted separately: keep living players well lit, make bodies darker and set your own intensity for weapons, armour and power-ups. Improving an opponent’s visibility no longer requires brightening the entire environment along with them.",
+        "Visual settings also cover saturation, glow, view-weapon transparency and the colour flash when you take damage. Lighting and visibility presets combine related settings, and user slots let you save your own combination."
+      ]
+    },
+    {
+      "id": "visual-highlights",
+      "title": "Model highlights and nickname-based skins",
+      "body": [
+        "Players and items can have custom colours, outlines and bloom, with separate controls for a model’s head, torso, arms, legs and weapon. This lets you emphasise particular parts and adjust model visibility to the map’s lighting.",
+        "Nickname presets help identify opponents in FFA: assign a model, skin and colour to one or more player names. You could make a particular rival red while forcing everyone else to use the same model; their personal preset takes priority over the general colour settings."
+      ]
+    },
+    {
+      "id": "world-style",
+      "title": "Simplifying the map’s appearance",
+      "body": [
+        "Detailed walls and floors can make models harder to distinguish in a competitive match. Q2PRO-X can replace the architecture’s textures with solid colours, checks, a grid or another pattern. Floors, walls and ceilings have separate colours, with controls for effect strength and lighting.",
+        "The effect applies to level architecture while preserving your appearance settings for players, weapons, armour and other items. The screenshots show the same map before and after enabling it; the controls are accessible from both online-game and renderer settings."
+      ]
+    },
+    {
+      "id": "item-animation",
+      "title": "Item animation",
+      "body": [
+        "Items on the map can make small jumps with a jelly-like squash and stretch. Armour, health, weapons and power-ups are configured by group and keep their usual rotation; shadows, highlights and reflections follow the animation.",
+        "Jump height is limited to a small displacement from the spawn position. The effect is off by default and never applies to players or weapons held in their hands."
+      ]
+    },
+    {
+      "id": "overlays",
+      "title": "Item timers and server history",
+      "body": [
+        "Armour, megahealth and power-up timers appear in a window whose position, size and opacity you can adjust to suit your HUD. Automatic timing is available on servers that permit it.",
+        "The server browser keeps favourites and connection history, and caches the server address list locally. If the list provider is temporarily unavailable, the client loads the cached addresses and checks the servers’ current status rather than leaving the browser empty.",
+        "Each mod can display Input and Render latency as numbers and history graphs. The meter stays visible in the menu while you set its position, opacity, font, colours and refresh interval from 0.1 to 5 seconds."
+      ]
+    },
+    {
+      "id": "interface",
+      "title": "Chat translation and console categories",
+      "chapter": "03 · Chat and personal settings",
+      "body": [
+        "The translator lets you read foreign-language chat without leaving the game. It takes the player messages currently visible in the console, detects their language and displays a translation alongside the original nicknames. System messages are excluded, and you can select and copy translated text with the mouse.",
+        "Press Translate again to read newer messages; if the text has not changed, the client reuses the previous result. The window can be moved or maximised, its font size and opacity are adjustable, and you choose the shortcut used to open it.",
+        "Console categories keep chat separate from command replies and system messages, with tabs across the top or down the left. In this mode, translation works in the chat tab; the usual combined console view remains available too.",
+        "Double-click a choice field to open its full list. Drag a tab into an empty part of the screen to pin it as a favorite. A pinned tab opens its page even when the tab strip is hidden."
+      ]
+    },
+    {
+      "id": "voice",
+      "title": "Built-in voice chat",
+      "body": [
+        "Voice chat connects players to a room for their current server, so you can talk without switching away from Quake II to another application. Select your microphone and choose push-to-talk or voice activation in the settings; you can also switch rooms manually.",
+        "Volume and connection options are controlled in the client. Waiting for the voice server happens in the background and does not freeze the game interface."
+      ]
+    },
+    {
+      "id": "personal-menus",
+      "title": "Build your own menus",
+      "body": [
+        "Bring frequently used options into a personal section: map brightness, opponent colours and sound controls can sit together even when they are far apart in the factory menus. In edit mode, add entries from existing menus or find variables and commands through search.",
+        "For a variable, choose its label, value range and control type: slider, switch or text field. Give the section a name, place it in the main menu or a submenu and choose which existing entry it should appear before. Names can also contain Cyrillic text.",
+        "Personal sections are stored separately from factory menus. When editing is off, management buttons disappear and your section works like any other menu, including hints for its entries."
+      ]
+    },
+    {
+      "id": "cvars",
+      "title": "Find variables and commands",
+      "body": [
+        "Cvar Browser searches variables and commands by name or description, shows current values and keeps favourites. If an English name was accidentally typed on a Russian keyboard layout, search also tries the corresponding English spelling.",
+        "Descriptions and ranges match the values accepted by the client. When a menu deliberately exposes a narrower scale, its tooltip explains whether extended console settings are available at your own risk. Live multiplayer limits still apply.",
+        "Enter /faq to open the settings FAQ. Follow a link from an answer to a variable or a menu page and return to the same question."
+      ]
+    },
+    {
+      "id": "demos",
+      "title": "Demo review and match statistics",
+      "chapter": "04 · Demos and statistics",
+      "body": [
+        "The DM2 and MVD2 player supports seeking, jumping to frags and selecting a player to follow. MVD recordings also have an automatic director; movement paths, heatmaps and item timers help you review how a match unfolded.",
+        "The browser finds demos across mods, subfolders and archives, with favourites and a playback queue. You can open a recording by its full Windows path without first copying it into the game folder.",
+        "Local demos can be used to collect personal match statistics covering results, frags, maps and opponents. Demo viewing has a separate visual profile that applies to recordings from different mods."
+      ]
+    },
+    {
+      "id": "bots",
+      "title": "OpenTDM-X bots with configurable tactics",
+      "chapter": "05 · Practice and single-player",
+      "body": [
+        "OpenTDM-X is included with the client for local bot games. Choose a supported map and a gameplay preset or tune the parameters yourself. Factory and user presets cover training, Hardcore and more aggressive or defensive play.",
+        "The mod, bot data, menu and settings catalogue update together, independently of the client. Manual downloads show progress and allow cancellation or retry. A prepared update waits for restart instead of replacing a running server mid-match; background downloads report their results in the console."
+      ]
+    },
+    {
+      "id": "single-player-mods",
+      "title": "Mutators and monster behaviour",
+      "body": [
+        "Single-player options let you shuffle monsters and items, change enemy appearance and play DM maps with monsters and score tracking. Experimental settings can also alter surface shapes or swap water and lava, including their gameplay behaviour.",
+        "Free World changes how monsters behave: they react to sounds, join nearby fights and look for routes around obstacles. AVFX creatures can take part too, such as snakes that interact with the environment and attack players or monsters.",
+        "Installed modifications are selected from their own menu, including supported older mods with 32-bit game libraries."
+      ]
+    },
+    {
+      "id": "hdr",
+      "title": "HDR and tone mapping",
+      "chapter": "06 · Rendering and AVFX",
+      "body": [
+        "Internal HDR rendering and output to an HDR monitor are enabled separately. White level and highlight brightness can be adjusted to your display, while tone mapping lets you balance bright flashes against lit surfaces and see the result directly in the game.",
+        "HDR output requires support from the monitor, Windows and the selected renderer. Lighting and post-processing controls remain available on a standard display."
+      ]
+    },
+    {
+      "id": "avfx",
+      "title": "AVFX weather, materials and reflections",
+      "body": [
+        "AVFX adds weather and environmental detail to Quake II maps: rain collects in puddles and runs down surfaces, snow settles on the ground and lightning flashes illuminate the level. Shots make splashes in water and leave marks in snow; fog, clouds, ash and steam above lava have their own controls.",
+        "Surface materials add relief, cracks, brickwork and streaks to walls and floors. Grass, moss, mould, stones, leaves, markings and small creatures can be placed over them, while water, puddles and mirror surfaces reflect the environment and models.",
+        "The WGL renderer supports tessellation of architecture and liquids, adding geometric relief to walls, floors, water and lava. Object density and reflection quality are adjustable independently of the other effects.",
+        "Sky effects include stars and constellations, the Sun, Moon, Earth and other planets, as well as meteors, comets, spacecraft and a black hole that bends light. Celestial bodies and moving objects can be enabled separately to build the scene you want.",
+        "AVFX has an overall switch, and its settings can be saved in presets. Weather and environmental effects can change the appearance of a map without changing your networking settings."
+      ]
+    },
+    {
+      "id": "contact-effects",
+      "title": "Blood and impact marks",
+      "body": [
+        "AVFX contact effects connect weapon impacts with damage to models and surfaces: blood sprays and pools, bullet marks, explosion craters and debris. Each weapon has its own effect strength and composition, so a shotgun pellet and a rocket explosion leave different results.",
+        "Blood colour and mark lifetime are adjustable, and pools have reflection and quality settings. Energy weapons can produce both blood and vaporisation because those effects have independent controls.",
+        "Separate switches determine whose actions create effects: your player, other players or monsters. Demo playback is supported too. Contact effects have their own presets, independent of AVFX weather and scenery."
+      ]
+    },
+    {
+      "id": "particle-colours",
+      "title": "Particle colours",
+      "body": [
+        "Standard Quake II particles have enable switches and RGB controls by family. Change the colour of a projectile trail or blood, or turn off one distracting effect while keeping the rest. These settings apply globally across the game.",
+        "AVFX particles are configured independently, including falling and flying meteors, comets, lightning and impacts on water or snow. Their colours are saved in AVFX presets, so changing standard particles does not recolour your selected scene."
+      ]
+    },
+    {
+      "id": "avfx-presets",
+      "title": "AVFX presets and generator",
+      "body": [
+        "Factory presets combine weather, material and scenery settings into scenes you can adjust and save under your own name. Music has a separate set of presets.",
+        "The generator creates combinations of effects within the restrictions you choose, and Full Chaos mode also varies particle colours. Blood and impact settings stay in their independent contact-effect presets and are excluded from this generation."
+      ]
+    },
+    {
+      "id": "sound",
+      "title": "Spatial audio and music",
+      "chapter": "07 · Sound and appearance",
+      "body": [
+        "Q2PRO-X supports bundled OpenAL Soft and system OpenAL, including sound-card hardware drivers. A separate optional bridge handles older drivers available only in 32-bit form, while ordinary 64-bit audio remains the default.",
+        "Reverb and binaural effects depend on the running driver. Unsupported options are greyed out, and the menu updates as soon as the driver changes. Weapon, sound-category and AVFX levels can be adjusted separately.",
+        "Online music, the intro and player-state ambience have their own controls. Buttons beside the logo mute music without changing game sounds, and changing the driver does not turn muted music back on. Online music can also drive a synchronised visualisation behind the menu."
+      ]
+    },
+    {
+      "id": "interface-style",
+      "title": "Colour themes, fonts and dialogs",
+      "body": [
+        "Presets → Colour appearance presets contains 20 factory themes and six user slots. A theme covers menus, dialogs, the console, browsers and overlays, logo lightning, the version label and music-visualisation colours. Backgrounds, text, buttons, selection and input fields can be adjusted individually, with immediate results.",
+        "Menus, the console, browsers and local HUD labels can each use a bundled font, an installed Windows family or your own TTF/OTF file. Font names are previewed in their own faces, while EN and RU labels identify alphabet support. Missing characters use a fallback.",
+        "Text size, shadows, opacity and highlight shape have separate controls. Colour presets store window styling together with the rest of the interface; fonts remain independent of the theme and apply across mods.",
+        "Choose from 61 animated menu scenes, including 15 holiday themes. The background and moving effects have separate opacity sliders. Scene sound has its own switch and volume. Closing the menu stops the animation and sound."
+      ]
+    },
+    {
+      "id": "startup-intro",
+      "title": "Startup intro and logo",
+      "body": [
+        "The startup scene uses the logo, lightning, glow and music configured with the client’s appearance settings. The intro and its sound have separate switches, and the scene is skipped when launching directly into a map or connecting to a server."
+      ]
+    }
+  ]
+}

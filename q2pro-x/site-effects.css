@@ -1,0 +1,73 @@
+/* Product-page effects. Geometry stays unchanged; links retain their hit area. */
+:root { --fx-fire:#ef783c; --fx-gold:#ffd18b; --fx-core:#fff2cc; }
+html[data-qpx-theme="light"] { --fx-fire:#a63f20; --fx-gold:#b46c29; --fx-core:#6e2814; }
+.qpx-logo-stage { position:relative; perspective:1000px; }
+.qpx-logo-stage h1 { display:inline-block; transform-origin:50% 50%; filter:drop-shadow(0 0 6px #ec7c3238) drop-shadow(0 6px 15px #0006); transition:filter .7s ease; }
+.qpx-logo-stage h1.is-turning { animation:qpx-logo-turn 2.3s cubic-bezier(.4,0,.15,1) both; }
+.qpx-logo-stage h1.is-charged, .qpx-logo-stage h1.is-electrified { filter:drop-shadow(0 0 5px #ffc16b88) drop-shadow(0 0 18px #e64c2b55); }
+.qpx-tour-brand { text-shadow:0 0 18px #d77e3333; transition:text-shadow .3s ease; }
+.qpx-tour-brand:hover { text-shadow:0 0 8px #f6bd6c99,0 0 26px #e6663f88; }
+@keyframes qpx-logo-turn {
+  0% { transform:rotateY(0deg); }
+  35% { transform:rotateY(110deg) translateZ(10px); }
+  100% { transform:rotateY(360deg); }
+}
+.qpx-intro-final { perspective:1000px; }
+.qpx-final-word { display:inline-block; color:#fff5de; transform-origin:50% 50%; animation:qpx-final-glow 5s ease-in-out infinite alternate; }
+.qpx-final-word + .qpx-final-word { animation-delay:-2s; }
+.qpx-final-word.is-turning { animation:qpx-final-glow 5s ease-in-out infinite alternate,qpx-final-turn 2.3s cubic-bezier(.4,0,.15,1) both; }
+@keyframes qpx-final-glow {
+  from { text-shadow:0 0 2px #e4f5ff99,0 0 8px #8dd2ff66,0 0 19px #469bff33; }
+  to { text-shadow:0 0 3px #e4f5ffcc,0 0 12px #8dd2ff99,0 0 28px #469bff66; }
+}
+@keyframes qpx-final-turn { from { transform:rotateX(0deg); } to { transform:rotateX(360deg); } }
+html[data-qpx-theme="light"] .qpx-final-word { color:#382c26; }
+.qpx-site-energy { position:fixed; inset:0; width:100%; height:100%; z-index:60; pointer-events:none; overflow:hidden; }
+.qpx-site-energy path { fill:none; stroke-linecap:round; stroke-linejoin:round; }
+.qpx-energy-burst { animation:qpx-energy-fade .85s ease-out both; }
+.qpx-energy-halo { stroke:var(--fx-fire); stroke-width:7; opacity:.14; }
+.qpx-energy-line { stroke:var(--fx-gold); stroke-width:1.8; filter:drop-shadow(0 0 5px var(--fx-fire)); }
+.qpx-energy-core { stroke:var(--fx-core); stroke-width:.65; }
+.qpx-logo-energy .qpx-energy-halo { stroke-width:9; opacity:.12; filter:blur(3px); }
+.qpx-logo-energy .qpx-energy-line { stroke-width:1.35; filter:drop-shadow(0 0 3px var(--fx-fire)); }
+.qpx-logo-energy .qpx-energy-core { stroke-width:.55; }
+@keyframes qpx-energy-fade { 0%{opacity:0} 12%{opacity:1} 40%{opacity:.8} 100%{opacity:0} }
+.qpx-modal-locked .qpx-site-energy { visibility:hidden; }
+.qpx-shot { overflow:visible; }
+.qpx-shot__frame { border-radius:5px 5px 0 0; }
+.qpx-shot__caption { border-radius:0 0 5px 5px; }
+.qpx-intro-paths { padding-top:18px; padding-bottom:8px; }
+.qpx-intro-paths > a { padding:14px 12px; border:1px solid transparent; border-radius:8px; }
+.qpx-intro-paths > a:last-child { padding-bottom:14px; }
+@media (max-width:540px) { .qpx-intro-paths { gap:14px; } }
+.qpx-section { position:relative; isolation:isolate; }
+.qpx-section > .qpx-wrap { position:relative; isolation:isolate; display:flow-root; }
+.qpx-section > .qpx-wrap::before { content:''; position:absolute; inset:-18px 4px; border:1px solid transparent; border-radius:14px; pointer-events:none; z-index:-1; transition:background .3s,border-color .3s,box-shadow .3s; }
+:is(.qpx-docs-cta,.qpx-tour-download,.qpx-button,.qpx-tour-toggle,.qpx-tour-panel a,.qpx-tour-panel button) { position:relative; transition:transform .23s ease,box-shadow .23s ease,border-color .23s ease,background .23s ease; }
+:is(.qpx-docs-cta--release,.qpx-tour-download)::before {
+  content:''; position:absolute; inset:0; border-radius:inherit; pointer-events:none;
+  background:linear-gradient(110deg,transparent 25%,#ffdc9e40 45%,#fff1ce66 49%,transparent 65%);
+  background-size:250% 100%; background-position:180% 0; opacity:0;
+}
+@keyframes qpx-button-sheen { 0%{background-position:180% 0;opacity:0} 20%{opacity:1} 100%{background-position:-90% 0;opacity:0} }
+@media (hover:hover) and (pointer:fine) {
+  .qpx-section:hover > .qpx-wrap::before { background:var(--qpx-surface-0); border-color:var(--qpx-border-mid); box-shadow:0 12px 32px -16px var(--qpx-shadow); }
+  .qpx-section__head { transition:transform .28s ease; }
+  .qpx-section:hover .qpx-section__head { transform:translateY(-3px); }
+  :is(.qpx-shot,.qpx-doc-card,.qpx-intro-paths > a,.qpx-release__quickstart-card) { position:relative; transition:transform .28s cubic-bezier(.2,.75,.25,1),box-shadow .28s,border-color .28s; }
+  :is(.qpx-shot,.qpx-doc-card,.qpx-intro-paths > a,.qpx-release__quickstart-card):hover { z-index:1; transform:perspective(900px) translateY(-6px) rotateX(1deg); box-shadow:0 18px 30px -12px var(--qpx-shadow),0 0 0 1px var(--qpx-border-strong); border-color:var(--qpx-accent); }
+  /* Bridge the original bottom edge so raising a target never breaks hover. */
+  :is(.qpx-shot,.qpx-doc-card,.qpx-intro-paths > a,.qpx-release__quickstart-card):hover::after { content:''; position:absolute; top:100%; left:0; right:0; height:9px; }
+  :is(.qpx-docs-cta,.qpx-tour-download,.qpx-button,.qpx-tour-toggle):hover { transform:translateY(-3px); box-shadow:0 7px 18px -5px var(--qpx-shadow),0 0 18px #e88b3324; border-color:var(--qpx-accent); }
+  :is(.qpx-docs-cta,.qpx-tour-download,.qpx-button,.qpx-tour-toggle):hover::after { content:''; position:absolute; top:100%; left:0; right:0; height:5px; }
+  :is(.qpx-docs-cta--release,.qpx-tour-download):hover::before { animation:qpx-button-sheen .8s ease-out; }
+  :is(.qpx-tour-panel a,.qpx-tour-panel button):hover { transform:translateX(3px); }
+}
+:is(.qpx-docs-cta--release,.qpx-tour-download):focus-visible::before { animation:qpx-button-sheen .8s ease-out; }
+html[data-qpx-effects-paused] :is(.qpx-logo-stage h1,.qpx-energy-burst,.qpx-final-word) { animation-play-state:paused; }
+@media (prefers-reduced-motion:reduce) {
+  .qpx-site-energy { display:none; }
+  .qpx-logo-stage h1,.qpx-energy-burst,.qpx-final-word { animation:none !important; transform:none !important; }
+  :is(.qpx-shot,.qpx-doc-card,.qpx-intro-paths > a,.qpx-release__quickstart-card,.qpx-section__head,.qpx-docs-cta,.qpx-tour-download,.qpx-button,.qpx-tour-toggle,.qpx-tour-panel a,.qpx-tour-panel button) { transition:none !important; transform:none !important; }
+  :is(.qpx-docs-cta--release,.qpx-tour-download)::before { animation:none !important; }
+}
