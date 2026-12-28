@@ -55,7 +55,7 @@ module.exports = function introduceEnglish(c) {
     Lighting_Visibility_Presets_Guide: ['Lighting and visibility','Choose presets and save your own lighting settings.'],
     Health_Armor_Ambient_Guide: ['Health and armour ambience','Choose background audio for different player states.'],
     Audio_Assets_Guide: ['Custom sounds','Replace sounds and prepare audio files for the game.'],
-    Hit_Feedback_Guide: ['Hit sounds','Configure the sound played when you hit an opponent.'],
+    Hit_Feedback_Guide: ['Arena HUD and hit sounds','Track fight accuracy, set railgun and low ammo warnings, and choose a hit sound.'],
     Console_Chat_Translator_Guide: ['Chat translation','Select a language, translate visible messages and copy text.'],
     Console_Categories_Guide: ['Console categories','Horizontal and vertical tabs for different message types.'],
     Personal_Menus_Guide: ['Personal menus','Create sections, add settings and choose where they appear.'],

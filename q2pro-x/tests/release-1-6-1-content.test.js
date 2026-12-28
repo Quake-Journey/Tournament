@@ -12,7 +12,7 @@ const expectedSectionIds = [
   'about', 'world-style', 'server-rate', 'personal-menus', 'interface-style',
   'bots', 'interface', 'system-keys', 'avfx', 'hdr', 'avfx-presets', 'laghax',
   'weapon-predict', 'movement-physics', 'sound', 'visuals', 'item-animation',
-  'visual-highlights', 'overlays', 'startup-intro', 'cvars', 'network-play',
+  'visual-highlights', 'overlays', 'arena-hud', 'crosshair-distance', 'startup-intro', 'cvars', 'network-play',
   'voice', 'demos', 'screenshots', 'single-player-mods', 'new-in-16',
 ];
 
@@ -46,12 +46,14 @@ function renderedMediaUrls(html) {
     .filter((url) => url.startsWith('/q2pro-x/media/'));
 }
 
-test('1.6.1 navigation includes both related projects in RU and EN', () => {
+test('1.6.2 HF1 navigation includes both related projects in RU and EN', () => {
   assert.deepEqual(content.sections.map((section) => section.id), expectedSectionIds);
   assert.equal(content.navItems.length, 12);
   for (const lang of ['ru', 'en']) {
     const html = renderPage({ lang, theme: lang === 'ru' ? 'dark' : 'light' });
-    assert.match(visibleText(html), /Q2PRO-X 1\.6\.1\b/);
+    assert.ok(html.includes('<title>Q2PRO-X 1.6.2 HF1 — '));
+    assert.ok(html.includes('Q2PRO-X <small>1.6.2 HF1</small>'));
+    assert.ok(html.includes((lang === 'ru' ? 'Скачать' : 'Download') + ' Q2PRO-X 1.6.2 HF1</h2>'));
     const menu = html.split('id="qpx-tour-nav"')[1].split('</nav>')[0];
     assert.ok(menu.includes(lang === 'ru' ? 'О проекте' : 'About the project'));
     for (const [repo, label] of [['DisplayRest', 'PC Rest'], ['FileLens', 'FileLens']]) {
@@ -178,10 +180,10 @@ test('all 37 documents have RU and EN downloads and working previews', () => {
         assert.equal(links.dynamicPreview, true);
         assert.equal(links.preview, '/q2pro-x/changes?lang=' + lang);
       } else {
-        assert.match(links.preview, /Q2PRO-X_1\.6\.1_.*\.html\?v=/);
+        assert.match(links.preview, /Q2PRO-X_1\.6\.2_.*\.html\?v=/);
         assert.ok(content.publicAssetExists(links.preview), links.preview);
       }
-      assert.match(links.download, /Q2PRO-X_1\.6\.1_.*\.docx\?v=/);
+      assert.match(links.download, /Q2PRO-X_1\.6\.2_.*\.docx\?v=/);
       assert.ok(content.publicAssetExists(links.download), links.download);
     }
     const html = renderPage({ lang, theme: 'dark' });
@@ -253,13 +255,23 @@ test('release action resolves to a real archive or a safe status modal', () => {
     assert.equal(html.includes('href="" download'), false);
     if (content.release.available) {
       const archiveUrl = content.release.downloadHref;
-      assert.equal(archiveUrl.split('?')[0], '/q2pro-x/downloads/q2pro-x-1.6.1.zip');
-      assert.match(archiveUrl, /\?v=[^&]+$/, 'release URL must invalidate stale same-name archives');
-      // Download archives are hosted separately from the public source tree.
-      assert.ok(html.includes(`href="${archiveUrl}" download`), 'release CTA does not point to the archive');
+      assert.equal(archiveUrl, 'https://github.com/Quake-Journey/Q2PRO-X-Updates/releases/download/v1.6.2-hf1/q2pro-x-1.6.2-hf1.zip');
+      assert.ok(html.includes('href="https://github.com/Quake-Journey/Q2PRO-X-Updates/releases"'));
+      assert.ok(html.includes('href="https://github.com/Quake-Journey/Q2PRO-X-Source"'));
+      assert.match(html, /id="linux"><h3>Linux<\/h3>[^]*?>TBA<\/span>/);
+      assert.ok(!html.includes('data-qpx-sources hidden'));
+      assert.doesNotMatch(visibleText(html), /\b(?:NaN|undefined)\b/);
+      for (const shot of require('../screenshots-162.json')) {
+        assert.equal(renderedMediaUrls(html).filter(u => path.basename(u) === shot.file).length, 1, shot.file);
+        assert.ok(html.includes(shot[lang]), shot.file);
+      }
+      const windows = html.split('<article id="windows">')[1].split('</article>')[0];
+      assert.deepEqual([...windows.matchAll(/href="([^"]+)" download/g)].map(m => m[1]), [archiveUrl]);
+      assert.doesNotMatch(html, /q2pro-x-1\.6\.2\.zip|Номер версии остался прежним|version number is unchanged/);
+      assert.ok(html.includes(lang === 'ru' ? 'После возрождения игрока' : 'When a player respawns'));
     } else {
       assert.ok(html.includes('data-qpx-release-open'));
-      assert.ok(visibleText(html).includes('1.6.1'));
+      assert.ok(visibleText(html).includes('1.6.2 HF1'));
     }
   }
 });

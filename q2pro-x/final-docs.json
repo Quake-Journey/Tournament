@@ -5,8 +5,8 @@
     "en": "Getting started",
     "purpose_ru": "Навигатор по руководствам: от установки до подробных настроек.",
     "purpose_en": "Find the right guide, from installation to detailed settings.",
-    "file_ru": "Q2PRO-X_1.6.1_Documentation_Index_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_Documentation_Index_EN.docx"
+    "file_ru": "Q2PRO-X_1.6.2_Documentation_Index_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_Documentation_Index_EN.docx"
   },
   {
     "stem": "Release_Notes",
@@ -14,8 +14,8 @@
     "en": "Change history",
     "purpose_ru": "Возможности и исправления, вошедшие в клиент после выпуска 1.5.",
     "purpose_en": "Features and fixes added since the 1.5 release.",
-    "file_ru": "Q2PRO-X_1.6.1_Release_Notes_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_Release_Notes_EN.docx"
+    "file_ru": "Q2PRO-X_1.6.2_Release_Notes_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_Release_Notes_EN.docx"
   },
   {
     "stem": "Interface_Menu_Console_Guide",
@@ -23,8 +23,8 @@
     "en": "Menus, console and appearance",
     "purpose_ru": "Цвета, размеры текста, диалоги, прозрачность и сохранение своих тем.",
     "purpose_en": "Colours, text sizes, dialogs, opacity and saving your own themes.",
-    "file_ru": "Q2PRO-X_1.6.1_Interface_Menu_Console_Guide_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_Interface_Menu_Console_Guide_EN.docx"
+    "file_ru": "Q2PRO-X_1.6.2_Interface_Menu_Console_Guide_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_Interface_Menu_Console_Guide_EN.docx"
   },
   {
     "stem": "Interface_Fonts_Guide",
@@ -32,8 +32,8 @@
     "en": "Interface fonts",
     "purpose_ru": "Шрифты Windows и TTF/OTF для меню, консоли, браузеров и HUD; английские и русские буквы.",
     "purpose_en": "Windows and TTF/OTF fonts for menus, console, browsers and HUD; English and Russian letters.",
-    "file_ru": "Q2PRO-X_1.6.1_Interface_Fonts_Guide_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_Interface_Fonts_Guide_EN.docx"
+    "file_ru": "Q2PRO-X_1.6.2_Interface_Fonts_Guide_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_Interface_Fonts_Guide_EN.docx"
   },
   {
     "stem": "Cvar_Command_Reference",
@@ -41,8 +41,8 @@
     "en": "Variable and command reference",
     "purpose_ru": "Назначение настроек, допустимые значения и команды консоли.",
     "purpose_en": "What settings do, which values they accept and how to use console commands.",
-    "file_ru": "Q2PRO-X_1.6.1_Cvar_Command_Reference_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_Cvar_Command_Reference_EN.docx"
+    "file_ru": "Q2PRO-X_1.6.2_Cvar_Command_Reference_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_Cvar_Command_Reference_EN.docx"
   },
   {
     "stem": "Cvars_Cvar_Browser_Guide",
@@ -50,8 +50,8 @@
     "en": "Finding settings",
     "purpose_ru": "Как пользоваться браузером переменных и команд.",
     "purpose_en": "Using the variable and command browser.",
-    "file_ru": "Q2PRO-X_1.6.1_Cvars_Cvar_Browser_Guide_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_Cvars_Cvar_Browser_Guide_EN.docx"
+    "file_ru": "Q2PRO-X_1.6.2_Cvars_Cvar_Browser_Guide_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_Cvars_Cvar_Browser_Guide_EN.docx"
   },
   {
     "stem": "Video_Visuals_Guide",
@@ -59,8 +59,8 @@
     "en": "Video and rendering",
     "purpose_ru": "Экран, освещение, тени, постобработка и качество изображения.",
     "purpose_en": "Display, lighting, shadows, post-processing and image quality.",
-    "file_ru": "Q2PRO-X_1.6.1_Video_Visuals_Guide_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_Video_Visuals_Guide_EN.docx"
+    "file_ru": "Q2PRO-X_1.6.2_Video_Visuals_Guide_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_Video_Visuals_Guide_EN.docx"
   },
   {
     "stem": "HDR_Guide",
@@ -68,8 +68,8 @@
     "en": "HDR",
     "purpose_ru": "Настройка яркости и вывода на HDR-монитор.",
     "purpose_en": "Brightness settings and output to an HDR monitor.",
-    "file_ru": "Q2PRO-X_1.6.1_HDR_Guide_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_HDR_Guide_EN.docx"
+    "file_ru": "Q2PRO-X_1.6.2_HDR_Guide_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_HDR_Guide_EN.docx"
   },
   {
     "stem": "Sound_Guide",
@@ -77,8 +77,8 @@
     "en": "Audio and music",
     "purpose_ru": "Пространственный звук, реверберация и музыкальные настройки.",
     "purpose_en": "Spatial audio, reverberation and music settings.",
-    "file_ru": "Q2PRO-X_1.6.1_Sound_Guide_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_Sound_Guide_EN.docx"
+    "file_ru": "Q2PRO-X_1.6.2_Sound_Guide_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_Sound_Guide_EN.docx"
   },
   {
     "stem": "Voice_Chat_Guide",
@@ -86,8 +86,8 @@
     "en": "Voice chat",
     "purpose_ru": "Выбор микрофона, комнаты и способа передачи голоса.",
     "purpose_en": "Choose a microphone, room and voice transmission mode.",
-    "file_ru": "Q2PRO-X_1.6.1_Voice_Chat_Guide_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_Voice_Chat_Guide_EN.docx"
+    "file_ru": "Q2PRO-X_1.6.2_Voice_Chat_Guide_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_Voice_Chat_Guide_EN.docx"
   },
   {
     "stem": "Controls_Mouse_Zoom_Guide",
@@ -95,8 +95,8 @@
     "en": "Mouse and controls",
     "purpose_ru": "Режимы ввода, чувствительность, приближение и системные клавиши.",
     "purpose_en": "Input modes, sensitivity, zoom and system shortcuts.",
-    "file_ru": "Q2PRO-X_1.6.1_Controls_Mouse_Zoom_Guide_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_Controls_Mouse_Zoom_Guide_EN.docx"
+    "file_ru": "Q2PRO-X_1.6.2_Controls_Mouse_Zoom_Guide_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_Controls_Mouse_Zoom_Guide_EN.docx"
   },
   {
     "stem": "Network_Play_Guide",
@@ -104,8 +104,8 @@
     "en": "Network play",
     "purpose_ru": "Частота сервера, пинг, предсказание и сглаживание движения.",
     "purpose_en": "Server rate, ping, prediction and movement smoothing.",
-    "file_ru": "Q2PRO-X_1.6.1_Network_Play_Guide_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_Network_Play_Guide_EN.docx"
+    "file_ru": "Q2PRO-X_1.6.2_Network_Play_Guide_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_Network_Play_Guide_EN.docx"
   },
   {
     "stem": "Network_God",
@@ -113,8 +113,8 @@
     "en": "Network God",
     "purpose_ru": "Как читать индикаторы соединения и пользоваться диагностикой.",
     "purpose_en": "Read connection indicators and investigate networking problems.",
-    "file_ru": "Q2PRO-X_1.6.1_Network_God_Руководство_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_Network_God_Guide_EN.docx"
+    "file_ru": "Q2PRO-X_1.6.2_Network_God_Руководство_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_Network_God_Guide_EN.docx"
   },
   {
     "stem": "Demo_Browser_Player_Guide",
@@ -122,8 +122,8 @@
     "en": "Demo browser and player",
     "purpose_ru": "Поиск записей, перемотка, выбор игрока и работа режиссёра.",
     "purpose_en": "Find recordings, seek through them, choose a player and use the director.",
-    "file_ru": "Q2PRO-X_1.6.1_Demo_Browser_Player_Guide_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_Demo_Browser_Player_Guide_EN.docx"
+    "file_ru": "Q2PRO-X_1.6.2_Demo_Browser_Player_Guide_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_Demo_Browser_Player_Guide_EN.docx"
   },
   {
     "stem": "Game_Statistics_Demo_Auto_Statistics_Guide",
@@ -131,8 +131,8 @@
     "en": "Match statistics",
     "purpose_ru": "Сбор результатов из записей, карты, соперники и история игр.",
     "purpose_en": "Collect results from demos and review maps, opponents and match history.",
-    "file_ru": "Q2PRO-X_1.6.1_Game_Statistics_Demo_Auto_Statistics_Guide_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_Game_Statistics_Demo_Auto_Statistics_Guide_EN.docx"
+    "file_ru": "Q2PRO-X_1.6.2_Game_Statistics_Demo_Auto_Statistics_Guide_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_Game_Statistics_Demo_Auto_Statistics_Guide_EN.docx"
   },
   {
     "stem": "Live_Item_Timers_Guide",
@@ -140,8 +140,8 @@
     "en": "Item timers",
     "purpose_ru": "Отсчёт появления предметов и настройка окна таймеров.",
     "purpose_en": "Respawn countdowns and timer window settings.",
-    "file_ru": "Q2PRO-X_1.6.1_Live_Item_Timers_Guide_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_Live_Item_Timers_Guide_EN.docx"
+    "file_ru": "Q2PRO-X_1.6.2_Live_Item_Timers_Guide_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_Live_Item_Timers_Guide_EN.docx"
   },
   {
     "stem": "Startup_Intro_Settings_Guide",
@@ -149,8 +149,8 @@
     "en": "Startup intro",
     "purpose_ru": "Сцена интро, логотип, музыка и способы их отключения.",
     "purpose_en": "Intro scene, logo, music and how to turn them off.",
-    "file_ru": "Q2PRO-X_1.6.1_Startup_Intro_Settings_Guide_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_Startup_Intro_Settings_Guide_EN.docx"
+    "file_ru": "Q2PRO-X_1.6.2_Startup_Intro_Settings_Guide_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_Startup_Intro_Settings_Guide_EN.docx"
   },
   {
     "stem": "AVFX_Settings_Guide",
@@ -158,8 +158,8 @@
     "en": "AVFX weather and scenery",
     "purpose_ru": "Настройки дождя, снега, воды, тумана и других эффектов.",
     "purpose_en": "Rain, snow, water, fog and other environmental effects.",
-    "file_ru": "Q2PRO-X_1.6.1_AVFX_Settings_Guide_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_AVFX_Settings_Guide_EN.docx"
+    "file_ru": "Q2PRO-X_1.6.2_AVFX_Settings_Guide_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_AVFX_Settings_Guide_EN.docx"
   },
   {
     "stem": "AVFX_Presets_Guide",
@@ -167,8 +167,8 @@
     "en": "AVFX presets",
     "purpose_ru": "Выбор готовой сцены, сохранение и переименование своих вариантов.",
     "purpose_en": "Choose a scene, save your own settings and rename presets.",
-    "file_ru": "Q2PRO-X_1.6.1_AVFX_Presets_Guide_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_AVFX_Presets_Guide_EN.docx"
+    "file_ru": "Q2PRO-X_1.6.2_AVFX_Presets_Guide_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_AVFX_Presets_Guide_EN.docx"
   },
   {
     "stem": "AVFX_Advanced_Features_Guide",
@@ -176,8 +176,8 @@
     "en": "Materials, sky and creatures",
     "purpose_ru": "Подробные настройки окружения, отражений и космических объектов.",
     "purpose_en": "Environment, reflections and celestial object settings.",
-    "file_ru": "Q2PRO-X_1.6.1_AVFX_Advanced_Features_Guide_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_AVFX_Advanced_Features_Guide_EN.docx"
+    "file_ru": "Q2PRO-X_1.6.2_AVFX_Advanced_Features_Guide_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_AVFX_Advanced_Features_Guide_EN.docx"
   },
   {
     "stem": "AVFX_Preset_Generator_Guide",
@@ -185,8 +185,8 @@
     "en": "AVFX preset generator",
     "purpose_ru": "Как задать ограничения и получить новые сочетания эффектов.",
     "purpose_en": "Set limits and generate new combinations of effects.",
-    "file_ru": "Q2PRO-X_1.6.1_AVFX_Preset_Generator_Guide_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_AVFX_Preset_Generator_Guide_EN.docx"
+    "file_ru": "Q2PRO-X_1.6.2_AVFX_Preset_Generator_Guide_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_AVFX_Preset_Generator_Guide_EN.docx"
   },
   {
     "stem": "Visual_Highlights_Guide",
@@ -194,8 +194,8 @@
     "en": "Model highlights and appearance",
     "purpose_ru": "Цвета, контуры, Bloom, части моделей и пресеты игроков по нику.",
     "purpose_en": "Colours, outlines, bloom, model parts and nickname presets.",
-    "file_ru": "Q2PRO-X_1.6.1_Visual_Highlights_Guide_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_Visual_Highlights_Guide_EN.docx"
+    "file_ru": "Q2PRO-X_1.6.2_Visual_Highlights_Guide_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_Visual_Highlights_Guide_EN.docx"
   },
   {
     "stem": "Single_Player_Mods_Guide",
@@ -203,8 +203,8 @@
     "en": "Single-player and mods",
     "purpose_ru": "Кампания, мутаторы, тренировки и запуск установленных модов.",
     "purpose_en": "Campaign, mutators, practice and launching installed mods.",
-    "file_ru": "Q2PRO-X_1.6.1_Single_Player_Mods_Guide_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_Single_Player_Mods_Guide_EN.docx"
+    "file_ru": "Q2PRO-X_1.6.2_Single_Player_Mods_Guide_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_Single_Player_Mods_Guide_EN.docx"
   },
   {
     "stem": "AVFX_Contact_Effects_Guide",
@@ -212,8 +212,8 @@
     "en": "Blood and impact marks",
     "purpose_ru": "Настройки оружия, луж, кратеров, осколков и контактных пресетов.",
     "purpose_en": "Weapon effects, blood pools, craters, debris and contact presets.",
-    "file_ru": "Q2PRO-X_1.6.1_AVFX_Contact_Effects_Guide_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_AVFX_Contact_Effects_Guide_EN.docx"
+    "file_ru": "Q2PRO-X_1.6.2_AVFX_Contact_Effects_Guide_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_AVFX_Contact_Effects_Guide_EN.docx"
   },
   {
     "stem": "Particle_Families_Enable_RGB_Guide",
@@ -221,8 +221,8 @@
     "en": "Particles and their colours",
     "purpose_ru": "Включение семейств частиц и выбор цветов в игре и AVFX.",
     "purpose_en": "Enable particle families and choose colours for standard effects and AVFX.",
-    "file_ru": "Q2PRO-X_1.6.1_Particle_Families_Enable_RGB_Guide_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_Particle_Families_Enable_RGB_Guide_EN.docx"
+    "file_ru": "Q2PRO-X_1.6.2_Particle_Families_Enable_RGB_Guide_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_Particle_Families_Enable_RGB_Guide_EN.docx"
   },
   {
     "stem": "Server_History_Reconnect_Guide",
@@ -230,8 +230,8 @@
     "en": "Connecting to servers",
     "purpose_ru": "История посещений, повторный вход и команды подключения.",
     "purpose_en": "Connection history, reconnecting and console commands.",
-    "file_ru": "Q2PRO-X_1.6.1_Server_History_Reconnect_Guide_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_Server_History_Reconnect_Guide_EN.docx"
+    "file_ru": "Q2PRO-X_1.6.2_Server_History_Reconnect_Guide_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_Server_History_Reconnect_Guide_EN.docx"
   },
   {
     "stem": "Surface_Objects_Guide",
@@ -239,8 +239,8 @@
     "en": "Surface objects",
     "purpose_ru": "Размещение и настройка дополнительных деталей окружения.",
     "purpose_en": "Place and adjust environmental details.",
-    "file_ru": "Q2PRO-X_1.6.1_Surface_Objects_Guide_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_Surface_Objects_Guide_EN.docx"
+    "file_ru": "Q2PRO-X_1.6.2_Surface_Objects_Guide_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_Surface_Objects_Guide_EN.docx"
   },
   {
     "stem": "Lighting_Visibility_Presets_Guide",
@@ -248,8 +248,8 @@
     "en": "Lighting and visibility",
     "purpose_ru": "Готовые пресеты и сохранение своих настроек освещения.",
     "purpose_en": "Choose presets and save your own lighting settings.",
-    "file_ru": "Q2PRO-X_1.6.1_Lighting_Visibility_Presets_Guide_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_Lighting_Visibility_Presets_Guide_EN.docx"
+    "file_ru": "Q2PRO-X_1.6.2_Lighting_Visibility_Presets_Guide_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_Lighting_Visibility_Presets_Guide_EN.docx"
   },
   {
     "stem": "Health_Armor_Ambient_Guide",
@@ -257,8 +257,8 @@
     "en": "Health and armour ambience",
     "purpose_ru": "Выбор звукового фона для разных состояний игрока.",
     "purpose_en": "Choose background audio for different player states.",
-    "file_ru": "Q2PRO-X_1.6.1_Health_Armor_Ambient_Guide_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_Health_Armor_Ambient_Guide_EN.docx"
+    "file_ru": "Q2PRO-X_1.6.2_Health_Armor_Ambient_Guide_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_Health_Armor_Ambient_Guide_EN.docx"
   },
   {
     "stem": "Audio_Assets_Guide",
@@ -266,17 +266,17 @@
     "en": "Custom sounds",
     "purpose_ru": "Подмена звуков и подготовка файлов для игры.",
     "purpose_en": "Replace sounds and prepare audio files for the game.",
-    "file_ru": "Q2PRO-X_1.6.1_Audio_Assets_Guide_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_Audio_Assets_Guide_EN.docx"
+    "file_ru": "Q2PRO-X_1.6.2_Audio_Assets_Guide_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_Audio_Assets_Guide_EN.docx"
   },
   {
     "stem": "Hit_Feedback_Guide",
-    "ru": "Звуки попаданий",
-    "en": "Hit sounds",
-    "purpose_ru": "Настройка звукового отклика при попадании по сопернику.",
-    "purpose_en": "Configure the sound played when you hit an opponent.",
-    "file_ru": "Q2PRO-X_1.6.1_Hit_Feedback_Guide_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_Hit_Feedback_Guide_EN.docx"
+    "ru": "HUD арены и звуки попаданий",
+    "en": "Arena HUD and hit sounds",
+    "purpose_ru": "Точность перестрелки, предупреждения об опасности рейла и нехватке патронов, звуки попаданий.",
+    "purpose_en": "Track fight accuracy, set railgun and low ammo warnings, and choose a hit sound.",
+    "file_ru": "Q2PRO-X_1.6.2_Hit_Feedback_Guide_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_Hit_Feedback_Guide_EN.docx"
   },
   {
     "stem": "Console_Chat_Translator_Guide",
@@ -284,8 +284,8 @@
     "en": "Chat translation",
     "purpose_ru": "Выбор языка, перевод видимых сообщений и копирование текста.",
     "purpose_en": "Select a language, translate visible messages and copy text.",
-    "file_ru": "Q2PRO-X_1.6.1_Console_Chat_Translator_Guide_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_Console_Chat_Translator_Guide_EN.docx"
+    "file_ru": "Q2PRO-X_1.6.2_Console_Chat_Translator_Guide_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_Console_Chat_Translator_Guide_EN.docx"
   },
   {
     "stem": "Console_Categories_Guide",
@@ -293,8 +293,8 @@
     "en": "Console categories",
     "purpose_ru": "Горизонтальные и вертикальные вкладки для разных сообщений.",
     "purpose_en": "Horizontal and vertical tabs for different message types.",
-    "file_ru": "Q2PRO-X_1.6.1_Console_Categories_Guide_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_Console_Categories_Guide_EN.docx"
+    "file_ru": "Q2PRO-X_1.6.2_Console_Categories_Guide_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_Console_Categories_Guide_EN.docx"
   },
   {
     "stem": "Personal_Menus_Guide",
@@ -302,8 +302,8 @@
     "en": "Personal menus",
     "purpose_ru": "Создание разделов, добавление параметров и выбор их расположения.",
     "purpose_en": "Create sections, add settings and choose where they appear.",
-    "file_ru": "Q2PRO-X_1.6.1_Personal_Menus_Guide_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_Personal_Menus_Guide_EN.docx"
+    "file_ru": "Q2PRO-X_1.6.2_Personal_Menus_Guide_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_Personal_Menus_Guide_EN.docx"
   },
   {
     "stem": "OpenTDM_X_Guide",
@@ -311,8 +311,8 @@
     "en": "OpenTDM-X bots",
     "purpose_ru": "Карты, соперники, пресеты поведения и обновление ботов.",
     "purpose_en": "Maps, opponents, behaviour presets and bot updates.",
-    "file_ru": "Q2PRO-X_1.6.1_OpenTDM_X_Guide_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_OpenTDM_X_Guide_EN.docx"
+    "file_ru": "Q2PRO-X_1.6.2_OpenTDM_X_Guide_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_OpenTDM_X_Guide_EN.docx"
   },
   {
     "stem": "Visual_Simplification_Guide",
@@ -320,8 +320,8 @@
     "en": "Simplifying map visuals",
     "purpose_ru": "Узоры, цвета и яркость стен, пола и потолка.",
     "purpose_en": "Patterns, colours and brightness for walls, floors and ceilings.",
-    "file_ru": "Q2PRO-X_1.6.1_Visual_Simplification_Guide_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_Visual_Simplification_Guide_EN.docx"
+    "file_ru": "Q2PRO-X_1.6.2_Visual_Simplification_Guide_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_Visual_Simplification_Guide_EN.docx"
   },
   {
     "stem": "Item_Animation_Guide",
@@ -329,7 +329,7 @@
     "en": "Item animation",
     "purpose_ru": "Прыжки, сжатие и растяжение моделей по группам предметов.",
     "purpose_en": "Jumps, squash and stretch by item group.",
-    "file_ru": "Q2PRO-X_1.6.1_Item_Animation_Guide_RU.docx",
-    "file_en": "Q2PRO-X_1.6.1_Item_Animation_Guide_EN.docx"
+    "file_ru": "Q2PRO-X_1.6.2_Item_Animation_Guide_RU.docx",
+    "file_en": "Q2PRO-X_1.6.2_Item_Animation_Guide_EN.docx"
   }
 ]

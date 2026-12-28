@@ -2,7 +2,7 @@
   "hero": {
     "title": "Final release",
     "subtitle": "Q2PRO-X is ly’s Quake II client, built on Q2PRO. You can adjust map and model lighting separately, give a particular opponent a distinct skin by nickname, and enable weapon prediction so shots produce sound and visual effects without waiting for the server to respond.",
-    "text": "In 1.6.1 you can pin favorite menu tabs, choose a competitive preset for each mod and monitor input and render latency while playing.",
+    "text": "In 1.6.2 you can check your accuracy after a fight, get a low ammo warning, shrink your crosshair at long range, wait for a server slot and find a console command after typing three letters.",
     "links": [
       {
         "title": "Weapon response and networking",
@@ -117,8 +117,10 @@
     },
     {
       "id": "overlays",
-      "title": "Item timers and server history",
+      "title": "Timers, server history and free slots",
       "body": [
+        "Turn on Wait for a free slot in the server browser settings and set the polling interval. Select a full server. When a slot opens, press F8 in the browser to join. Press F9 or select that server again to stop waiting.",
+        "A slot is not reserved for you. With auto-join enabled, the client checks again after five seconds. Leave the main menu open and keep the game window in focus to connect automatically. A match or demo already in progress will continue.",
         "Armour, megahealth and power-up timers appear in a window whose position, size and opacity you can adjust to suit your HUD. Automatic timing is available on servers that permit it.",
         "The server browser keeps favourites and connection history, and caches the server address list locally. If the list provider is temporarily unavailable, the client loads the cached addresses and checks the servers’ current status rather than leaving the browser empty.",
         "Each mod can display Input and Render latency as numbers and history graphs. The meter stays visible in the menu while you set its position, opacity, font, colours and refresh interval from 0.1 to 5 seconds."
@@ -126,9 +128,14 @@
     },
     {
       "id": "interface",
-      "title": "Chat translation and console categories",
+      "title": "Console suggestions, copying and chat translation",
       "chapter": "03 · Chat and personal settings",
       "body": [
+        "Open the console and type rail. Suggestions start after three characters by default. Search covers command and variable names and their English and Russian descriptions. You can also try рейл or рельс. AVFX matches come last unless you search for AVFX directly.",
+        "The panel adapts to the available space. Scroll through the results with the mouse wheel or Page Up and Page Down. Hold Ctrl to scroll the console history instead.",
+        "Tab selects the next match and Shift+Tab goes back. Press Enter to insert the selected name. F1 opens the corresponding settings page when available. Esc hides the list and keeps what you typed.",
+        "In Console suggestions, turn off the panel or set the search threshold to three, four or five characters. Open Suggestion style to choose a font, text size and colors for the panel. The rest of the console keeps its own font.",
+        "Drag over the part of the console history you want and press Ctrl+C or Ctrl+Insert. Lines wrapped to fit the window are joined when copied. Separate messages keep their line breaks, and both Cyrillic and Latin letters are preserved.",
         "The translator lets you read foreign-language chat without leaving the game. It takes the player messages currently visible in the console, detects their language and displays a translation alongside the original nicknames. System messages are excluded, and you can select and copy translated text with the mouse.",
         "Press Translate again to read newer messages; if the text has not changed, the client reuses the previous result. The window can be moved or maximised, its font size and opacity are adjustable, and you choose the shortcut used to open it.",
         "Console categories keep chat separate from command replies and system messages, with tabs across the top or down the left. In this mode, translation works in the chat tab; the usual combined console view remains available too.",
@@ -173,9 +180,11 @@
     },
     {
       "id": "bots",
-      "title": "OpenTDM-X bots with configurable tactics",
+      "title": "OpenTDM-X bots in duels and TDM",
       "chapter": "05 · Practice and single-player",
       "body": [
+        "On an OpenTDM-X Beta 19 server running team deathmatch, open the modern mod menu and select Bots and teams in TDM. Choose your teammate or either opponent to open the bot list. Right-click to return to the team lineup.",
+        "Skill and training settings apply to all bots in TDM. Voting options are also available in Russian.",
         "OpenTDM-X is included with the client for local bot games. Choose a supported map and a gameplay preset or tune the parameters yourself. Factory and user presets cover training, Hardcore and more aggressive or defensive play.",
         "The mod, bot data, menu and settings catalogue update together, independently of the client. Manual downloads show progress and allow cancellation or retry. A prepared update waits for restart instead of replacing a running server mid-match; background downloads report their results in the console."
       ]
@@ -202,6 +211,7 @@
       "id": "avfx",
       "title": "AVFX weather, materials and reflections",
       "body": [
+        "If shots leave no marks, open Presets or the contact effects settings. Look for “AVFX is off in competitive mode. Settings...” and select it to open the game mode settings for the current mod. To restore the effects, turn off competitive mode. Opening the link leaves your settings unchanged.",
         "AVFX adds weather and environmental detail to Quake II maps: rain collects in puddles and runs down surfaces, snow settles on the ground and lightning flashes illuminate the level. Shots make splashes in water and leave marks in snow; fog, clouds, ash and steam above lava have their own controls.",
         "Surface materials add relief, cracks, brickwork and streaks to walls and floors. Grass, moss, mould, stones, leaves, markings and small creatures can be placed over them, while water, puddles and mirror surfaces reflect the environment and models.",
         "The WGL renderer supports tessellation of architecture and liquids, adding geometric relief to walls, floors, water and lava. Object density and reflection quality are adjustable independently of the other effects.",
@@ -230,6 +240,7 @@
       "id": "avfx-presets",
       "title": "AVFX presets and generator",
       "body": [
+        "If shots leave no marks, open Presets or the contact effects settings. Look for “AVFX is off in competitive mode. Settings...” and select it to open the game mode settings for the current mod. To restore the effects, turn off competitive mode. Opening the link leaves your settings unchanged.",
         "Factory presets combine weather, material and scenery settings into scenes you can adjust and save under your own name. Music has a separate set of presets.",
         "The generator creates combinations of effects within the restrictions you choose, and Full Chaos mode also varies particle colours. Blood and impact settings stay in their independent contact-effect presets and are excluded from this generation."
       ]

@@ -29,14 +29,16 @@ module.exports = function renderer(c, esc, lang = 'ru') {
       + link('/mapgen?lang=' + lang,label('Редактор карт MAPGEN Studio','MAPGEN Studio map editor')) + link('https://q2pro-x.com/botstats/',label('Статистика ботов','Bot statistics'))
       + link('https://github.com/Quake-Journey/DisplayRest','PC Rest')
       + link('https://github.com/Quake-Journey/FileLens','FileLens')
-      + '<button type="button" data-qpx-sources hidden data-qpx-release-open data-qpx-release-title="' + label('Исходники Q2PRO-X','Q2PRO-X source code') + '" data-qpx-release-message="' + esc(c.release.sourcesPopupMessage[lang]) + '">' + label('Исходный код','Source code') + '</button>'
+      + link(c.release.sourcesHref, label('Исходный код Q2PRO-X','Q2PRO-X source code'))
+      + link(c.release.betasHref, label('Бета-версии','Beta releases'))
+      + link('#linux', label('Версия для Linux','Linux version'))
       + '</div></details></nav></div></header>';
   }
   function hero() {
     const h = (ru ? c.introductionRu : c.introductionEn).hero;
     return '<section id="overview" class="qpx-intro"><div class="qpx-wrap">'
       + '<div class="qpx-intro-copy"><p class="qpx-intro-label">' + label('Quake II · Клиент для Windows','Quake II · Windows client') + '</p>'
-      + '<div class="qpx-logo-stage"><h1 data-qpx-electric-logo>Q2PRO-X <small>1.6.1</small></h1></div><p class="qpx-intro-final"><span class="qpx-final-word">' + label('Финальный','Final') + '</span> <span class="qpx-final-word">' + label('выпуск','release') + '</span></p>'
+      + '<div class="qpx-logo-stage"><h1 data-qpx-electric-logo>Q2PRO-X <small>' + esc(c.release.displayVersion) + '</small></h1></div><p class="qpx-intro-final"><span class="qpx-final-word">' + label('Стабильный','Stable') + '</span> <span class="qpx-final-word">' + label('выпуск','release') + '</span></p>'
       + '<p class="qpx-intro-lead">' + esc(h.subtitle) + '</p><p>' + esc(h.text) + '</p>'
       + '<div class="qpx-intro-actions">' + link('#download',label('Скачать и установить','Download and install'),'qpx-docs-cta qpx-docs-cta--release') + link('#about',label('Возможности клиента','Explore the features'),'qpx-docs-cta') + '</div></div>'
       + '<div class="qpx-winter-scene" aria-hidden="true"></div><nav class="qpx-intro-paths" aria-label="' + label('С чего начать','Where to start') + '">' + h.links.map((l,i) => '<a href="' + esc(l.href) + '"><span class="qpx-intro-number">0' + (i+1) + '</span><span><strong>' + esc(l.title) + '</strong><span>' + esc(l.desc) + '</span></span><span aria-hidden="true">↗</span></a>').join('') + '</nav></div></section>';

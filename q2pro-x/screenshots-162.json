@@ -1,0 +1,50 @@
+[
+  {
+    "section": "arena-hud",
+    "file": "162-hud.jpg",
+    "ru": "В ракетнице осталось две ракеты. На панели оружия их число выделено красным.",
+    "en": "Two rockets left. The weapon bar highlights the low count in red."
+  },
+  {
+    "section": "arena-hud",
+    "file": "162-fight.jpg",
+    "ru": "RG 2/3 ~67% — два попадания из трёх выстрелов рейлгана за последнюю перестрелку.",
+    "en": "RG 2/3 ~67% means two railgun hits in three shots during the last exchange."
+  },
+  {
+    "section": "crosshair-distance",
+    "file": "162-sight.jpg",
+    "ru": "Обычный прицел уменьшается до 30% исходного размера на расстоянии 2200 игровых единиц.",
+    "en": "The regular crosshair shrinks to 30% of its original size at 2,200 game units."
+  },
+  {
+    "section": "crosshair-distance",
+    "file": "162-zoom.jpg",
+    "ru": "У зум-прицела те же границы дистанции, но размер вдали уменьшен до 20%.",
+    "en": "The zoom crosshair uses the same distance range with a smaller far size of 20%."
+  },
+  {
+    "section": "overlays",
+    "file": "162-slot.jpg",
+    "ru": "Браузер опрашивает заполненный сервер каждые пять секунд. В этом примере включён автовход.",
+    "en": "The browser checks for a free slot every five seconds. Auto-join is on in this example."
+  },
+  {
+    "section": "interface",
+    "file": "162-console-search.jpg",
+    "ru": "Поиск по слову rail. Вверху списка видны настройки луча и спирали рейлгана.",
+    "en": "Search results for rail. The railgun beam and spiral settings appear at the top."
+  },
+  {
+    "section": "interface",
+    "file": "162-console-copy.jpg",
+    "ru": "Мышью выделен ответ на команду echo. В буфер попадёт только выделенная строка.",
+    "en": "The mouse selection covers the output of echo. Only the highlighted text goes to the clipboard."
+  },
+  {
+    "section": "bots",
+    "file": "162-tdm.jpg",
+    "ru": "В составе команды выделен напарник god. В соседней команде играют david и purri.",
+    "en": "The selected teammate is god. The opposing team has david and purri."
+  }
+]

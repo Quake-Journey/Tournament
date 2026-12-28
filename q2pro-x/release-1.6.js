@@ -6,12 +6,15 @@ const pair=(ru,en)=>({ru,en});
 module.exports=function(c,docLinks,localizedDocLinks,url){
  const {ui,hero,navItems,sections,docs,docsSection,release,beta,meta}=c;
  ui.tagline=pair('Quake II под твои настройки','Quake II, set up your way');
- ui.releaseCta=pair('Скачать 1.6.1','Download 1.6.1');
+ const version='1.6.2 HF1';
+ const archive='q2pro-x-1.6.2-hf1.zip';
+ const title='Q2PRO-X '+version;
+ ui.releaseCta=pair('Скачать '+version,'Download '+version);
  ui.builtWith=pair('Руководства доступны на русском и английском.','Guides are available in Russian and English.');
  hero.eyebrow=pair('Q2PRO-X 1.6 FINAL BY LY','Q2PRO-X 1.6 FINAL BY LY');
  hero.title=pair('Больше настроек для Quake II','More ways to set up Quake II');
  hero.subtitle=pair('Клиент для сетевой и одиночной игры на базе Q2PRO. Можно оставить знакомую картинку, убрать лишние детали для матча или включить дождь, снег, материалы и отражения AVFX.','A Q2PRO-based client for multiplayer and single-player. Keep the familiar look, reduce visual detail for a match, or add AVFX rain, snow, materials and reflections.');
- hero.releaseNote=pair('В 1.6.1: визуальное упрощение карты, поддержка повышенной серверной частоты, собственные меню, контактные эффекты и встроенная игра с ботами OpenTDM-X.','New in 1.6.1: simplified level visuals, higher server update rates, personal menus, contact effects and integrated OpenTDM-X bot games.');
+ hero.releaseNote=pair('В 1.6.2: визуальное упрощение карты, поддержка повышенной серверной частоты, собственные меню, контактные эффекты и встроенная игра с ботами OpenTDM-X.','New in 1.6.2: simplified level visuals, higher server update rates, personal menus, contact effects and integrated OpenTDM-X bot games.');
  hero.pillars={ru:[
   {title:'Карта без лишних деталей',desc:'Упрощай стены и пол, выбирай узоры, цвета и освещение. Игроки и предметы сохраняют свой вид.'},
   {title:'Серверные 60 Гц',desc:'Включи адаптацию для серверов с повышенной частотой. Реальную частоту соединения покажет консоль.'},
@@ -73,7 +76,7 @@ module.exports=function(c,docLinks,localizedDocLinks,url){
  const item=data.changes.find(x=>x.id==='appearance').items[3];
  sections.splice(sections.findIndex(s=>s.id==='visuals')+1,0,{id:'item-animation',slug:'item-animation',icon:'◇',title:pair('Анимация предметов','Item animation'),summary:pair('Небольшие прыжки и движение формы — отдельно для групп предметов.','Small hops and squash-and-stretch motion, configured by item group.'),body:pair([item[0]],[item[1]]),images:[],guide:'Item_Animation_Guide'});
  const overview=sections.find(s=>s.id==='overview');if(overview)overview.id='about';
- sections.push({id:'new-in-16',slug:'new-in-16',icon:'✦',title:pair('Все изменения: 1.5 → 1.6.1','All changes: 1.5 → 1.6.1'),summary:pair('Новые возможности и исправления, сгруппированные по темам.','New features and fixes, grouped by topic.'),body:pair([],[]),images:[],changeGroups:data.changes,guide:'Release_Notes'});
+ sections.push({id:'new-in-16',slug:'new-in-16',icon:'✦',title:pair('Все изменения: 1.5 → 1.6.2','All changes: 1.5 → 1.6.2'),summary:pair('Новые возможности и исправления, сгруппированные по темам.','New features and fixes, grouped by topic.'),body:pair([],[]),images:[],changeGroups:data.changes,guide:'Release_Notes'});
  navItems.splice(0,navItems.length,...[
   {id:'world-style',icon:'▧',label:pair('Упрощение карты','Map appearance')},
   {id:'server-rate',icon:'↔',label:pair('Серверные 60 Гц','60 Hz servers')},
@@ -91,20 +94,21 @@ module.exports=function(c,docLinks,localizedDocLinks,url){
  for(const key of Object.keys(docs))delete docs[key];
  docsSection.items.length=0;
  for(const d of catalogue){docs[d.stem]={};for(const lang of ['ru','en'])docs[d.stem][lang]={preview:url('/q2pro-x/docs-preview/'+lang+'/'+d['file_'+lang].replace(/\.docx$/,'.html')),download:url('/q2pro-x/docs/'+lang+'/'+d['file_'+lang])};docsSection.items.push({key:d.stem,title:pair(d.ru,d.en),desc:pair(d.purpose_ru,d.purpose_en)});}
- docsSection.title=pair('Руководства 1.6.1','1.6.1 guides');
+ docsSection.title=pair('Руководства 1.6.2','1.6.2 guides');
  docsSection.summary=pair('37 руководств на каждом языке. Читай на сайте или скачивай DOCX.','37 guides in each language. Read online or download the DOCX files.');
- Object.assign(release,{version:'1.6.1',available:true,downloadHref:url('/q2pro-x/downloads/q2pro-x-1.6.1.zip'),popupMessage:pair('Q2PRO-X 1.6.1 by ly: клиент, боты OpenTDM-X и руководства RU/EN.','Q2PRO-X 1.6.1 by ly: the client, OpenTDM-X bots and RU/EN guides.'),sectionTitle:pair('Скачать Q2PRO-X 1.6.1','Download Q2PRO-X 1.6.1'),sectionSummary:pair('Полный комплект для Windows x64. Подходит для новой установки и обновления.','The complete Windows x64 package, for a new installation or an update.'),sectionBody:pair(['Для игры нужны данные оригинального Quake II. Распакуй весь архив в папку игры с заменой файлов клиента. Личные настройки, записи и сохранения в пакет не входят.','Боты OpenTDM-X входят в комплект и впоследствии обновляются отдельно. Руководства на русском и английском лежат в папке docs.'],['Original Quake II game data is required. Extract the entire archive into the game folder and replace the client files. The package does not contain personal settings, recordings or saves.','OpenTDM-X bots are included and can be updated independently. Russian and English guides are in the docs folder.']),quickStartSteps:pair([
+ Object.assign(release,{version,available:true,downloadHref:'https://github.com/Quake-Journey/Q2PRO-X-Updates/releases/download/v1.6.2-hf1/'+archive,popupMessage:pair(title+' by ly: клиент, боты OpenTDM-X и руководства RU/EN.',title+' by ly: the client, OpenTDM-X bots and RU/EN guides.'),sectionTitle:pair('Скачать '+title,'Download '+title),sectionSummary:pair('Полный комплект для Windows x64. Подходит для новой установки и обновления.','The complete Windows x64 package, for a new installation or an update.'),sectionBody:pair(['Для игры нужны данные оригинального Quake II. Распакуй весь архив в папку игры с заменой файлов клиента. Личные настройки, записи и сохранения в пакет не входят.','Боты OpenTDM-X входят в комплект и впоследствии обновляются отдельно. Руководства на русском и английском лежат в папке docs.'],['Original Quake II game data is required. Extract the entire archive into the game folder and replace the client files. The package does not contain personal settings, recordings or saves.','OpenTDM-X bots are included and can be updated independently. Russian and English guides are in the docs folder.']),quickStartSteps:pair([
   {title:'1. Подготовь папку игры',text:'Используй установленный Quake II с оригинальными игровыми данными. Перед обновлением сохрани копию своих настроек.'},
-  {title:'2. Распакуй архив',text:'Перенеси всё содержимое q2pro-x-1.6.1.zip в папку игры с заменой файлов клиента.'},
+  {title:'2. Распакуй архив',text:'Перенеси всё содержимое '+archive+' в папку игры с заменой файлов клиента.'},
   {title:'3. Запусти Q2PRO-X.exe',text:'Выбери сервер, одиночную игру или пункт «Боты OpenTDM-X». Дополнительные возможности включаются в настройках.'}
  ],[
   {title:'1. Prepare your game folder',text:'Use a Quake II installation with the original game data. Back up your settings before updating.'},
-  {title:'2. Extract the archive',text:'Extract all of q2pro-x-1.6.1.zip into the game folder, replacing client files.'},
+  {title:'2. Extract the archive',text:'Extract all of '+archive+' into the game folder, replacing client files.'},
   {title:'3. Run Q2PRO-X.exe',text:'Choose a server, single-player or OpenTDM-X Bots. Enable optional features in Settings.'}
  ])});
  beta.visible=false;beta.available=false;
- release.sourcesPopupMessage=pair('Исходный код клиента пока не опубликован.','The client source code has not been published.');
- meta.title=pair('Q2PRO-X 1.6.1 — клиент Quake II','Q2PRO-X 1.6.1 — Quake II client');
- meta.description=pair('Q2PRO-X 1.6.1: упрощение карты для мультиплеера, серверные 60 Гц, собственные меню, AVFX и боты OpenTDM-X. Скачать клиент и руководства.','Q2PRO-X 1.6.1: simplified map visuals, 60 Hz servers, personal menus, AVFX and OpenTDM-X bots. Download the client and guides.');
+ release.sourcesHref='https://github.com/Quake-Journey/Q2PRO-X-Source';
+ release.betasHref='https://github.com/Quake-Journey/Q2PRO-X-Updates/releases';
+ meta.title=pair(title+' — клиент Quake II',title+' — Quake II client');
+ meta.description=pair(title+': упрощение карты для мультиплеера, серверные 60 Гц, собственные меню, AVFX и боты OpenTDM-X. Скачать клиент и руководства.',title+': simplified map visuals, 60 Hz servers, personal menus, AVFX and OpenTDM-X bots. Download the client and guides.');
  meta.ogImage='/q2pro-x/history/assets/cover-project-photo.jpg';
 };

@@ -1,6 +1,304 @@
 {
   "changes": [
     {
+      "id": "v162-1",
+      "ru": "1.6.2 · HUD арены и прицел",
+      "en": "1.6.2 · Arena HUD and crosshair",
+      "items": [
+        [
+          "HUD учитывает тип брони и её остаток, когда предупреждает об опасности попадания из рейлгана. Урон рейла можно настроить под сервер.",
+          "The railgun warning now accounts for armor type and remaining armor. Rail damage can be set to match the server."
+        ],
+        [
+          "Порог малого боезапаса задаётся в выстрелах. Например, для супердробовика четыре патрона означают два выстрела.",
+          "The low ammo threshold counts shots. Four shells give the super shotgun two shots."
+        ],
+        [
+          "«Точность перестрелки» показывает, сколько выстрелов или очередей попало в цель за последнюю серию. Поддерживаются пулемёт, чейнган, рейлган и оба дробовика. Знак ~ обозначает оценку по событиям, которые получил клиент. Положение, размер, прозрачность, цвет и время серии настраиваются отдельно.",
+          "Fight accuracy estimates how many shots or bursts hit during the last exchange. It supports the machinegun, chaingun, railgun and both shotguns. The ~ symbol marks an estimate based on events received by the client. You can adjust position, size, opacity, color and the time between exchanges."
+        ],
+        [
+          "Обычный прицел и зум-прицел могут плавно уменьшаться вдали. Для каждого задаются свой минимальный размер, расстояние и сглаживание.",
+          "The regular and zoom crosshairs can shrink smoothly at a distance. Each has its own minimum size, distance range and smoothing."
+        ]
+      ]
+    },
+    {
+      "id": "v162-2",
+      "ru": "1.6.2 · Браузер серверов",
+      "en": "1.6.2 · Server browser",
+      "items": [
+        [
+          "На заполненном сервере можно дождаться свободного места. Повторный выбор сервера или F9 отменяет ожидание. Когда появится место, нажми F8 для подключения.",
+          "Select a full server to watch for a free slot. Select it again or press F9 to cancel. Press F8 to connect when a slot opens."
+        ],
+        [
+          "Автовход включается отдельно. Клиент проверит наличие места ещё раз и подключится, если главное меню активно и окно игры в фокусе.",
+          "Automatic connection is optional. The client checks the slot again and connects only while the main menu is active and the game window has focus."
+        ]
+      ]
+    },
+    {
+      "id": "v162-3",
+      "ru": "1.6.2 · Консоль",
+      "en": "1.6.2 · Console",
+      "items": [
+        [
+          "Набери в консоли три символа, чтобы найти команду или переменную по имени или описанию на русском и английском. Настройки AVFX идут в конце списка, если ты не ищешь их напрямую.",
+          "Type three characters in the console to search command names, variables and descriptions in English or Russian. AVFX results come last unless you search for AVFX directly."
+        ],
+        [
+          "Размер панели подсказок подстраивается под окно. Колесо мыши и PgUp/PgDn листают все совпадения. Зажми Ctrl, чтобы прокрутить историю консоли. Tab и Shift+Tab меняют выбор, Enter подставляет имя, F1 открывает связанную настройку, если она есть.",
+          "The suggestions panel uses the available space. Scroll through all matches with the mouse wheel or Page Up and Page Down. Hold Ctrl to scroll the console history instead. Tab and Shift+Tab select results, Enter inserts a name and F1 opens the linked setting when available."
+        ],
+        [
+          "В настройках интерфейса можно отключить подсказки или выбрать для панели отдельный шрифт, размер текста и цвета.",
+          "You can turn suggestions on or off in the interface settings and choose a separate font, size and colors for the panel."
+        ],
+        [
+          "Текст истории можно выделить мышью и скопировать через Ctrl+C или Ctrl+Insert. При копировании сохраняются русские и английские буквы и разрывы между сообщениями. Строки, перенесённые по ширине окна, соединяются.",
+          "Drag to select console history and press Ctrl+C or Ctrl+Insert to copy it. Mixed Cyrillic and Latin text and message breaks are preserved. Lines wrapped to fit the window are joined."
+        ]
+      ]
+    },
+    {
+      "id": "v162-4",
+      "ru": "1.6.2 · AVFX",
+      "en": "1.6.2 · AVFX",
+      "items": [
+        [
+          "Если киберспортивный режим отключил AVFX, в меню пресетов и контактных эффектов появится предупреждение. Нажми на него, чтобы открыть настройки режима игры для текущего мода.",
+          "When a competitive profile disables AVFX, the presets and contact effects menus show a warning. Select it to open the game mode settings for the current mod."
+        ]
+      ]
+    },
+    {
+      "id": "v162-5",
+      "ru": "1.6.2 · OpenTDM-X Beta 19",
+      "en": "1.6.2 · OpenTDM-X Beta 19",
+      "items": [
+        [
+          "В современном меню мода переведены экраны командной игры. На русском доступны выбор напарника и обоих соперников, сложность, тренировка и голосования. Правая кнопка мыши в списке ботов возвращает к составу команды.",
+          "The modern mod menu now includes Russian translations for team selection, both opponents, the teammate, difficulty, training and voting. Right-clicking in the bot list returns to the lineup."
+        ]
+      ]
+    },
+    {
+      "id": "v162-6",
+      "ru": "1.6.1 HF6 · Просмотр записей MVD2",
+      "en": "1.6.1 HF6 · MVD2 playback",
+      "items": [
+        [
+          "Таблица счёта доступна с начала матча, даже если сервер не сохранил её в записи. Сначала клиент показывает имена и текущий счёт, а при появлении полной таблицы автоматически переключается на неё. После перемотки назад счёт соответствует выбранному моменту.",
+          "You can open the scoreboard from the start of a match, even if the server saved no scoreboard in the recording. The client shows names and current scores until a full scoreboard becomes available. Seeking back restores the score at the selected point in the match."
+        ],
+        [
+          "В списке камер и при переключении между игроками больше не появляются зрители. В дуэли можно сразу перейти от одного участника к другому.",
+          "The camera list and player switching now skip spectators. In a duel, you can switch directly between the two players."
+        ],
+        [
+          "При открытой панели демоплеера и на паузе работают клавиши таблицы счёта и смены игрока, включая F, Alt и Ctrl при соответствующих привязках. Одно нажатие переключает камеру один раз. Пробел по-прежнему управляет паузой.",
+          "Scoreboard and player switching keys work with the demo controls open and while paused, including F, Alt and Ctrl when bound to these actions. Each press switches players once. Space still toggles pause."
+        ]
+      ]
+    },
+    {
+      "id": "v162-7",
+      "ru": "1.6.1 HF6 · HUD арены и таймеры",
+      "en": "1.6.1 HF6 · Arena HUD and item timers",
+      "items": [
+        [
+          "При просмотре MVD2 клиент отслеживает оружие и боезапас отдельно для каждого игрока. В OpenTDM и OpenTDM-X учитываются повторные подборы, общий запас патронов, возрождения и перемотка. Если количество патронов определить нельзя, HUD показывает прочерк.",
+          "MVD2 playback tracks each player's weapons and ammo separately. In OpenTDM and OpenTDM-X, the HUD accounts for repeated pickups, shared ammo, respawns and seeking. A dash indicates an unknown ammo count."
+        ],
+        [
+          "Имя игрока, счёт и время матча собраны в HUD арены. Убраны дублирующие надписи. Сообщения о подборе предметов больше не закрывают прицел.",
+          "The Arena HUD now groups the player name, score and match clock together. Duplicate labels have been removed, and pickup messages stay clear of the crosshair."
+        ],
+        [
+          "HUD арены, таблица счёта и таймеры учитывают положение открытой панели демоплеера. Таймеры при необходимости сдвигаются, сохраняя заданные координаты.",
+          "The Arena HUD, scoreboard and item timers make room for the demo controls. Timers move out of the way without changing their saved positions."
+        ],
+        [
+          "В MVD2 и DM2 перемотка в любую сторону сбрасывает ручные и автоматические таймеры предметов. Следующий подбор запускает новый отсчёт. Таймеры останавливаются на паузе и следуют за скоростью воспроизведения при изменении timescale.",
+          "Seeking in either direction in MVD2 and DM2 clears manual and automatic item timers. The next pickup starts a new countdown. Timers stop when playback is paused and follow playback speed when you change timescale."
+        ]
+      ]
+    },
+    {
+      "id": "v162-8",
+      "ru": "1.6.1 HF5 · HUD и интерфейс",
+      "en": "1.6.1 HF5 · HUD and interface",
+      "items": [
+        [
+          "В «Настройках онлайн-игры» появился раздел «HUD, оружие и управление». Здесь собраны панели, таймеры, прицел, мышь, эффекты и быстрые переходы к настройкам игры.",
+          "Online play setup now has a HUD, weapons & controls page with shortcuts to panels, timers, crosshairs, mouse settings and effects."
+        ],
+        [
+          "Новый HUD арены показывает здоровье, броню, доступное оружие и боеприпасы. Оружие можно расположить по порядку или по времени подбора. Бластер всегда первый. В OpenTDM и OpenTDM-X учитывается набор оружия на разминке.",
+          "The new Arena HUD shows health, armor, available weapons and ammo. Sort weapons by slot or pickup order, with the blaster always first. Warmup loadouts account for the weapons available in OpenTDM and OpenTDM-X."
+        ],
+        [
+          "У HUD арены регулируются ширина, масштаб, размеры значков и цифр, шрифты, цвета и прозрачность. Можно использовать текущую цветовую тему. Для строк draw доступны отдельные настройки шрифта с сохранением их цветов и координат.",
+          "Adjust the Arena HUD width, scale, icon and number sizes, fonts, colors and opacity, or use the current color theme. Custom draw lines have separate font settings and retain their colors and positions."
+        ],
+        [
+          "Добавлены график скорости с отметками прыжка и приземления, шкалы здоровья и брони, три профиля расположения панелей и редактор с перетаскиванием. Панели можно видеть и настраивать при открытом меню.",
+          "Added a speed graph with takeoff and landing markers, health and armor bars, three HUD layouts and a drag-and-drop editor. Panels stay visible while you adjust them in the menu."
+        ],
+        [
+          "В HUD арены отображаются время и состояние матча, имя игрока при наблюдении или «Свободная камера». Сообщения о подборе учитывают положение панелей. После смерти сохраняется выбранный HUD.",
+          "The Arena HUD shows the match clock and state, the player being followed or Free camera. Pickup messages adjust to the panels. The selected HUD stays on screen after death."
+        ],
+        [
+          "В режиме «Что настроить на экране?» можно выбрать новые панели, LagHax, индикатор задержки и счёт мода. Выбор модели или значка предмета открывает «Видимость и подсветка».",
+          "Pick a setting on screen now recognizes the new panels, LagHax, the latency display and mod scores. Selecting a model or pickup icon opens Visibility & highlights."
+        ],
+        [
+          "Для анимационных тем меню добавлена общая прозрачность фона и эффектов во время игры. Оформление главного меню можно оставить прежним.",
+          "Menu animations now have a separate combined opacity setting for backgrounds and effects while a map is loaded."
+        ]
+      ]
+    },
+    {
+      "id": "v162-9",
+      "ru": "1.6.1 HF5 · Графика и эффекты",
+      "en": "1.6.1 HF5 · Graphics and effects",
+      "items": [
+        [
+          "В «Визуальном упрощении» добавлены десять стилей поверхностей — карандаш, полигоны, чертёж, комикс, топография, белый макет, гравюра, витраж, тушь и акварель, кромки ступеней. Для сравнения с обычным видом можно назначить клавишу.",
+          "Added ten world styles — Pencil, Facets, Blueprint, Comic, Contours, Plaster, Engraving, Stained glass, Ink wash and Ledges. Bind a key to compare them with the original surfaces."
+        ],
+        [
+          "Добавлены контактные тени в стыках поверхностей и автоматическая адаптация экспозиции HDR при переходе из тёмных помещений в светлые и обратно. Сила теней и скорость адаптации регулируются.",
+          "Added contact shadows where surfaces meet and automatic HDR exposure adjustment when moving between bright and dark areas. Shadow strength and adaptation speed are adjustable."
+        ],
+        [
+          "Вместо моделей предметов можно показывать значки постоянно или с заданного расстояния. Настраиваются общий размер, размер каждой группы, прозрачность и сглаживание. Значки поддерживают подсветку и анимацию, учитывают пропорции предметов и видимость за препятствиями.",
+          "Pickups can appear as icons at all distances or beyond a chosen distance. Adjust overall and per-category size, opacity and smoothing. Icons support highlights and animations, preserve relative item sizes and respect map occlusion."
+        ],
+        [
+          "В разделе «Эффекты оружия» появились три варианта следа ракеты и шесть вариантов следа рейла с живым предпросмотром. Отдельно настраиваются дым, огонь, свечение, спирали, цвета и эффекты попадания. Сохранена совместимость с предиктом оружия.",
+          "Weapon effects adds three rocket trail styles and six rail trail styles with live previews. Customize smoke, fire, glow, spirals, colors and impact effects. The new visuals work with weapon prediction."
+        ],
+        [
+          "Дым от попаданий пуль и дроби можно отключить в «Стандартные частицы → Оружие и следы». У контактных эффектов появился отдельный выключатель. Очистка оставленных следов работает независимо.",
+          "Bullet and pellet impact smoke can be disabled under Standard particles → Weapons and trails. Contact effects now have a separate on/off switch. Clearing existing marks remains a separate action."
+        ]
+      ]
+    },
+    {
+      "id": "v162-10",
+      "ru": "1.6.1 HF5 · Тренировка, демо и исправления",
+      "en": "1.6.1 HF5 · Practice, demos and fixes",
+      "items": [
+        [
+          "В локальной тренировке можно разметить маршрут со стартом, финишем и восемью промежуточными точками. Клиент показывает время, отставание или выигрыш относительно личного рекорда и скорость выхода.",
+          "Local practice supports a start, finish and up to eight checkpoints. Track your time, gain or loss against your personal best and exit speed."
+        ],
+        [
+          "В подробностях записанной дуэли появилась сводка. Выбор серии из двух и более фрагов открывает запись за две секунды до её начала.",
+          "Recorded duels now have a match summary. Select a streak of two or more frags to start playback two seconds before it begins."
+        ],
+        [
+          "Исправлены вылет при смене мода, сбои ротации резервных копий конфигов и ошибки отрисовки прозрачных эффектов после переключения мода.",
+          "Fixed a crash when switching mods, configuration backup rotation failures and incorrect rendering of translucent effects after a mod change."
+        ],
+        [
+          "Настройки зума собраны в отдельном подменю. Убраны дублирующие переходы, обновлены подсказки, быстрые команды, справка в консоли и браузере Cvar на русском и английском языках.",
+          "Zoom settings are grouped in a dedicated submenu. Removed duplicate menu links and updated tooltips, shortcuts, console help and the Cvar Browser in English and Russian."
+        ],
+        [
+          "Новые режимы HUD и графические эффекты по умолчанию выключены.",
+          "The new HUD modes and visual effects are off by default."
+        ]
+      ]
+    },
+    {
+      "id": "v162-11",
+      "ru": "1.6.1 HF4",
+      "en": "1.6.1 HF4",
+      "items": [
+        [
+          "В разделе «Настройки → Управление и оружие → Мышь и зум» и в редакторе зум-прицела можно включить размытие краёв экрана при приближении. По умолчанию оно выключено.",
+          "Enable peripheral blur while zooming in Settings → Controls and weapons → Mouse and zoom, or in the zoom crosshair editor. The effect is off by default."
+        ],
+        [
+          "Радиус чёткой области и сила размытия настраиваются отдельно. Центр следует за прицелом и учитывает его размер и смещение. Модель соперника внутри круга, сам прицел и HUD остаются чёткими. При отпускании зума эффект плавно уходит. В режиме «Максимальная отзывчивость» размытие отключается.",
+          "Adjust the clear radius and blur strength independently. The clear area follows the crosshair and accounts for its size and offset. Opponents inside it, the reticle and the HUD stay sharp. The blur fades as you release zoom. Maximum responsiveness disables the effect."
+        ]
+      ]
+    },
+    {
+      "id": "v162-12",
+      "ru": "1.6.1 HF3",
+      "en": "1.6.1 HF3",
+      "items": [
+        [
+          "Обычный и зум-прицел получили отдельные редакторы. Можно оставить штатный прицел, выбрать один из шести пресетов или собрать свой из линий, точки и кольца. Настраиваются размер, толщина линий от 0,1 до 5 с шагом 0,1, длина, зазор, обводка и цвет. Из одного редактора можно сразу перейти в другой. Для рисунков и текстур прицела добавлено сглаживание.",
+          "The normal and zoom crosshairs now have separate editors. Keep the standard crosshair, choose one of six presets, or build your own from lines, a dot and a ring. Adjust the size, line width (0.1 to 5 in steps of 0.1), length, gap, outline and color. The editors link to each other. Both drawn and textured crosshairs have smoother edges."
+        ],
+        [
+          "В обоих редакторах появилась «Реакция на противника». Чем больше прицел накрывает видимый хитбокс противника, тем сильнее дрожит рисунок. Интенсивность задаётся от 0 до 8. Отдельно можно включить инверсию цвета. Каждый участок прицела принимает цвет, обратный видимому пикселю модели под ним, в том числе при раскраске по частям. Оба эффекта по умолчанию выключены.",
+          "Both editors now offer a reaction to opponents. The more of the crosshair overlaps a visible enemy hitbox, the more it shakes. Set the intensity from 0 to 8. Color inversion can be enabled separately. Each part of the crosshair inverts the visible model pixel beneath it, including on models with different colors for each body part. Both effects are off by default."
+        ],
+        [
+          "В настройках появилось «Обновление Q2PRO-X». Можно вручную проверить наличие новой версии и прочитать изменения на языке меню. Автообновление по умолчанию выключено. Если его включить, клиент проверит обновления при запуске, скачает новый пакет, проверит его контрольную сумму и установит после выхода из игры. Предусмотрено восстановление после прерванной установки.",
+          "Q2PRO-X updates are now available in Settings. You can check for a new version manually and read the changes in the menu language. Automatic updates are off by default. When enabled, the client checks at startup, downloads the update, verifies its checksum and installs it after you exit the game. An interrupted installation can be recovered."
+        ],
+        [
+          "Онлайн-музыка доигрывает до конца трека. В голосовом чате ограничена очередь звука при задержках воспроизведения. Запоздалый звуковой пакет от вышедшего участника больше не возвращает его в чат. Исправлено завершение клиента во время подключения к голосовому серверу.",
+          "Online music now plays through to the end of each track. Voice chat limits queued audio when playback stalls. A late audio packet from someone who has left no longer brings them back into the chat. The client now shuts down cleanly during a voice server connection attempt."
+        ],
+        [
+          "Исправлено восстановление состояния OpenGL после отрисовки дождя и переключения буферов моделей. Ошибки OpenGL при запуске обрабатываются и до загрузки настроек рендера.",
+          "Fixed OpenGL state restoration after rendering rain and when switching model buffers. OpenGL errors at startup are now handled even before the renderer settings have loaded."
+        ],
+        [
+          "В OpenTDM-X исправлены восстановление и откат установки, а также работа нескольких клиентов с общим каталогом и пресетами. Результат игровой сессии привязан к использованной версии пакета. Исправлены поиск карт в каталогах и архивах нужного мода и ожидание ответа локального сервера.",
+          "Fixed OpenTDM-X installation recovery and rollback, and issues with multiple clients sharing a directory and presets. Session results are linked to the package version used for that session. Fixed map lookup in the correct mod directories and archives, and how the client waits for the local server to respond."
+        ],
+        [
+          "В Windows при отключении ввода через in_enable 0 клиент отпускает зажатые кнопки мыши. Добавлена проверка диапазона чисел в параметрах геометрии, сетевых данных и ответах музыкального сервиса.",
+          "On Windows, disabling input with in_enable 0 now releases held mouse buttons. Geometry settings, network data and music service responses now have range checks for numeric values."
+        ],
+        [
+          "Команда sv writeip и диагностический журнал одиночной игры учитывают игровой каталог пользователя. При ошибке записи sv writeip сохраняет прежний список IP. OpenAL учитывает пользовательский каталог и путь к конфигурации, заданный через ALSOFT_CONF.",
+          "The sv writeip command and the single-player diagnostic log now use the player's game directory. If sv writeip cannot finish writing, the previous IP list is kept. OpenAL now respects the user directory and a configuration path set through ALSOFT_CONF."
+        ]
+      ]
+    },
+    {
+      "id": "v162-13",
+      "ru": "1.6.1 HF2",
+      "en": "1.6.1 HF2",
+      "items": [
+        [
+          "В меню «Игра с ботами» стартовая карта, ротация и стиль бота для каждой карты используют список и порядок из установленной версии OpenTDM-X.",
+          "The starting map, map rotation and per-map bot styles in Play with bots now follow the map list and order supplied by the installed version of OpenTDM-X."
+        ],
+        [
+          "OpenTDM-X может использовать карты из твоей установки Quake II, включая карты в PAK. В Beta 16 Preview 5 r2 так доступна q2dm1. При запуске и смене карты локальный сервер использует проверенную копию установленного BSP.",
+          "OpenTDM-X can use maps from your Quake II installation, including maps in PAK files. Beta 16 Preview 5 r2 uses this for q2dm1. The local server can start on the verified map or switch to it during play."
+        ],
+        [
+          "Если выбранная карта отсутствует, отличается от ожидаемой или больше не поддерживается модом, в меню появляется причина отказа. Из ротации текущей сессии исключаются карты, снятые модом, и карты из установки Quake II, для которых не найден подходящий BSP. Сохранённый список можно использовать снова, когда карта вернётся.",
+          "If the selected map is missing, differs from the expected BSP or is no longer supported by the mod, the menu explains why before starting the server. The session rotation skips maps retired by the mod and retail maps whose matching BSP is unavailable. Your saved rotation is kept for when a map becomes available again."
+        ]
+      ]
+    },
+    {
+      "id": "v162-14",
+      "ru": "1.6.1 HF1",
+      "en": "1.6.1 HF1",
+      "items": [
+        [
+          "В Windows цифры дополнительной клавиатуры при включённом Num Lock вводятся в выбранное поле, в том числе в «Лимит фрагов» при создании сервера. При выключенном Num Lock работают стрелки, Home, End и Delete. В браузерах и редакторах клиента цифровой блок учитывает режим Num Lock. Ввод в браузерах демозаписей, серверов и игровой статистике больше не меняет текст в меню под ними.",
+          "On Windows, with Num Lock on, keypad digits go into the selected field, including Frag limit when creating a server. With Num Lock off, the keypad arrows, Home, End and Delete work as navigation and editing keys. Client browsers and editors now respect Num Lock. Typing in the demo browser, server browser or game statistics no longer changes text in the menu underneath."
+        ]
+      ]
+    },
+    {
       "id": "v161-1",
       "ru": "1.6.1 · Сглаживание игроков",
       "en": "1.6.1 · Player smoothing",

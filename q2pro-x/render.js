@@ -193,10 +193,11 @@ function renderReleaseSection(lang) {
   var body = (content.pick(r.sectionBody, lang) || [])
     .map(function (p) { return '<p>' + renderInline(p) + '</p>'; })
     .join('');
-  if (r.latestBetas) {
-    body += '<p><a href="' + esc(r.latestBetas.href) + '" target="_blank" rel="noopener noreferrer">'
-      + esc(content.pick(r.latestBetas.label, lang)) + '</a>. '
-      + esc(content.pick(r.latestBetas.text, lang)) + '</p>';
+  const label = (ru, en) => lang === 'ru' ? ru : en;
+  function channel(id, title, action, detail, href) {
+    const link = href ? '<a href="' + esc(href) + '">' + esc(action) + ' <span aria-hidden="true">↗</span></a>'
+                      : '<span class="qpx-build-pending">' + esc(action) + '</span>';
+    return '<article id="' + id + '"><h3>' + esc(title) + '</h3><p>' + esc(detail) + '</p>' + link + '</article>';
   }
   var quickStartHtml = quickStart.length
     ? '<div class="qpx-release__quickstart-wrap">'
@@ -223,13 +224,14 @@ function renderReleaseSection(lang) {
     +       '<p class="qpx-section__summary">' + esc(content.pick(r.sectionSummary, lang)) + '</p>'
     +     '</div>'
     +     '<div class="qpx-section__body">' + body + '</div>'
-    +     '<div class="qpx-release__actions">'
-    +       renderReleaseAction(lang, 'qpx-docs-cta qpx-docs-cta--release qpx-release__button')
-    +       '<button type="button" class="qpx-docs-cta qpx-release__button" data-qpx-sources hidden data-qpx-release-open '
-    +               'data-qpx-release-title="' + esc(content.pick(r.sourcesPopupTitle, lang)) + '" '
-    +               'data-qpx-release-message="' + esc(content.pick(r.sourcesPopupMessage, lang)) + '">'
-    +         esc(content.pick(content.ui.sourcesCta, lang))
-    +       '</button>'
+    +     '<div class="qpx-builds">'
+    +       '<article id="windows"><h3>Windows x64</h3><p>' + label('В архиве клиент, боты OpenTDM-X и руководства на русском и английском.', 'The archive includes the client, OpenTDM-X bots and guides in English and Russian.') + '</p>'
+    +         renderReleaseAction(lang, 'qpx-docs-cta qpx-docs-cta--release qpx-release__button') + '</article>'
+    +       channel('linux', 'Linux', 'TBA', label('Сборка для Linux появится позже.', 'A Linux build is planned.'))
+    +       channel('betas', label('Бета-версии', 'Beta releases'), label('Все выпуски', 'All releases'),
+              label('Тестовые сборки и списки изменений на GitHub.', 'Test builds and release notes on GitHub.'), r.betasHref)
+    +       channel('source', label('Исходный код', 'Source code'), 'Q2PRO-X-Source',
+              label('Открытый репозиторий клиента и инструкции по сборке.', 'Public client repository and build instructions.'), r.sourcesHref)
     +     '</div>'
     +     quickStartHtml
     +   '</div>'
