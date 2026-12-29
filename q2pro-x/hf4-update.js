@@ -55,11 +55,13 @@ module.exports = function updateHF4(c) {
   c.release.sectionSummary={ru:'Для запуска понадобятся данные оригинальной Quake II.',en:'Requires the original Quake II game data.'};
   c.release.sectionBody={
     ru:[
+      'Если обновление уже скачивается в фоне, при ручной проверке ты увидишь номер версии и ход загрузки. Вторая загрузка не запустится.',
       'В режиме «Модель+части» настройка «Чистые цвета» теперь действует и на оружие в руках других игроков. Выбери белый для рейлгана, и он станет белым. Если хочешь сохранить рисунок текстуры, отключи «Чистые цвета».',
       'В меню ботов OpenTDM-X списки «Ротация карт» и «Стиль по картам» открываются с первого клика. Кнопка «Назад» возвращает в предыдущее меню и больше не открывает список заново.',
       'После возрождения игрока тело на месте гибели сохраняет цвета модели, включая цвета отдельных частей тела.'
     ],
     en:[
+      'If an update is already downloading in the background, opening the updater shows the version number and download progress. It won’t start a second download.',
       'In Model parts mode, Fullbright colors now applies to weapons held by other players. Set the railgun color to white and it will look white. Turn Fullbright colors off to keep the weapon texture visible.',
       'In the OpenTDM-X bot menu, Map rotation and Style per map now open with a single click. Back returns to the previous menu without reopening the list.',
       'When a player respawns, the body left behind keeps the model’s colors, including custom colors for individual body parts.'

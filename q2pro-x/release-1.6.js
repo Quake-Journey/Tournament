@@ -6,8 +6,8 @@ const pair=(ru,en)=>({ru,en});
 module.exports=function(c,docLinks,localizedDocLinks,url){
  const {ui,hero,navItems,sections,docs,docsSection,release,beta,meta}=c;
  ui.tagline=pair('Quake II под твои настройки','Quake II, set up your way');
- const version='1.6.2 HF2';
- const archive='q2pro-x-1.6.2-hf2.zip';
+ const version='1.6.2 HF3';
+ const archive='q2pro-x-1.6.2-hf3.zip';
  const title='Q2PRO-X '+version;
  ui.releaseCta=pair('Скачать '+version,'Download '+version);
  ui.builtWith=pair('Руководства доступны на русском и английском.','Guides are available in Russian and English.');
@@ -96,7 +96,7 @@ module.exports=function(c,docLinks,localizedDocLinks,url){
  for(const d of catalogue){docs[d.stem]={};for(const lang of ['ru','en'])docs[d.stem][lang]={preview:url('/q2pro-x/docs-preview/'+lang+'/'+d['file_'+lang].replace(/\.docx$/,'.html')),download:url('/q2pro-x/docs/'+lang+'/'+d['file_'+lang])};docsSection.items.push({key:d.stem,title:pair(d.ru,d.en),desc:pair(d.purpose_ru,d.purpose_en)});}
  docsSection.title=pair('Руководства 1.6.2','1.6.2 guides');
  docsSection.summary=pair('37 руководств на каждом языке. Читай на сайте или скачивай DOCX.','37 guides in each language. Read online or download the DOCX files.');
- Object.assign(release,{version,available:true,downloadHref:'https://github.com/Quake-Journey/Q2PRO-X-Updates/releases/download/v1.6.2-hf2/'+archive,popupMessage:pair(title+' by ly: клиент, боты OpenTDM-X и руководства RU/EN.',title+' by ly: the client, OpenTDM-X bots and RU/EN guides.'),sectionTitle:pair('Скачать '+title,'Download '+title),sectionSummary:pair('Полный комплект для Windows x64. Подходит для новой установки и обновления.','The complete Windows x64 package, for a new installation or an update.'),sectionBody:pair(['Для игры нужны данные оригинального Quake II. Распакуй весь архив в папку игры с заменой файлов клиента. Личные настройки, записи и сохранения в пакет не входят.','Боты OpenTDM-X входят в комплект и впоследствии обновляются отдельно. Руководства на русском и английском лежат в папке docs.'],['Original Quake II game data is required. Extract the entire archive into the game folder and replace the client files. The package does not contain personal settings, recordings or saves.','OpenTDM-X bots are included and can be updated independently. Russian and English guides are in the docs folder.']),quickStartSteps:pair([
+ Object.assign(release,{version,available:true,downloadHref:'https://github.com/Quake-Journey/Q2PRO-X-Updates/releases/download/v1.6.2-hf3/'+archive,popupMessage:pair(title+' by ly: клиент, боты OpenTDM-X и руководства RU/EN.',title+' by ly: the client, OpenTDM-X bots and RU/EN guides.'),sectionTitle:pair('Скачать '+title,'Download '+title),sectionSummary:pair('Полный комплект для Windows x64. Подходит для новой установки и обновления.','The complete Windows x64 package, for a new installation or an update.'),sectionBody:pair(['Для игры нужны данные оригинального Quake II. Распакуй весь архив в папку игры с заменой файлов клиента. Личные настройки, записи и сохранения в пакет не входят.','Боты OpenTDM-X входят в комплект и впоследствии обновляются отдельно. Руководства на русском и английском лежат в папке docs.'],['Original Quake II game data is required. Extract the entire archive into the game folder and replace the client files. The package does not contain personal settings, recordings or saves.','OpenTDM-X bots are included and can be updated independently. Russian and English guides are in the docs folder.']),quickStartSteps:pair([
   {title:'1. Подготовь папку игры',text:'Используй установленный Quake II с оригинальными игровыми данными. Перед обновлением сохрани копию своих настроек.'},
   {title:'2. Распакуй архив',text:'Перенеси всё содержимое '+archive+' в папку игры с заменой файлов клиента.'},
   {title:'3. Запусти Q2PRO-X.exe',text:'Выбери сервер, одиночную игру или пункт «Боты OpenTDM-X». Дополнительные возможности включаются в настройках.'}

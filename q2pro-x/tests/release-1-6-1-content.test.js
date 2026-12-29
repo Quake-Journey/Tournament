@@ -46,14 +46,14 @@ function renderedMediaUrls(html) {
     .filter((url) => url.startsWith('/q2pro-x/media/'));
 }
 
-test('1.6.2 HF2 navigation includes both related projects in RU and EN', () => {
+test('1.6.2 HF3 navigation includes both related projects in RU and EN', () => {
   assert.deepEqual(content.sections.map((section) => section.id), expectedSectionIds);
   assert.equal(content.navItems.length, 12);
   for (const lang of ['ru', 'en']) {
     const html = renderPage({ lang, theme: lang === 'ru' ? 'dark' : 'light' });
-    assert.ok(html.includes('<title>Q2PRO-X 1.6.2 HF2 — '));
-    assert.ok(html.includes('Q2PRO-X <small>1.6.2 HF2</small>'));
-    assert.ok(html.includes((lang === 'ru' ? 'Скачать' : 'Download') + ' Q2PRO-X 1.6.2 HF2</h2>'));
+    assert.ok(html.includes('<title>Q2PRO-X 1.6.2 HF3 — '));
+    assert.ok(html.includes('Q2PRO-X <small>1.6.2 HF3</small>'));
+    assert.ok(html.includes((lang === 'ru' ? 'Скачать' : 'Download') + ' Q2PRO-X 1.6.2 HF3</h2>'));
     const menu = html.split('id="qpx-tour-nav"')[1].split('</nav>')[0];
     assert.ok(menu.includes(lang === 'ru' ? 'О проекте' : 'About the project'));
     for (const [repo, label] of [['DisplayRest', 'PC Rest'], ['FileLens', 'FileLens']]) {
@@ -255,7 +255,7 @@ test('release action resolves to a real archive or a safe status modal', () => {
     assert.equal(html.includes('href="" download'), false);
     if (content.release.available) {
       const archiveUrl = content.release.downloadHref;
-      assert.equal(archiveUrl, 'https://github.com/Quake-Journey/Q2PRO-X-Updates/releases/download/v1.6.2-hf2/q2pro-x-1.6.2-hf2.zip');
+      assert.equal(archiveUrl, 'https://github.com/Quake-Journey/Q2PRO-X-Updates/releases/download/v1.6.2-hf3/q2pro-x-1.6.2-hf3.zip');
       assert.ok(html.includes('href="https://github.com/Quake-Journey/Q2PRO-X-Updates/releases"'));
       assert.ok(html.includes('href="https://github.com/Quake-Journey/Q2PRO-X-Source"'));
       assert.match(html, /id="linux"><h3>Linux<\/h3>[^]*?>TBA<\/span>/);
@@ -270,13 +270,13 @@ test('release action resolves to a real archive or a safe status modal', () => {
       assert.doesNotMatch(html, /q2pro-x-1\.6\.2\.zip|Номер версии остался прежним|version number is unchanged/);
       const releaseNotes = visibleText(html.split('id="download">')[1].split('</section>')[0]);
       const labels = lang === 'ru'
-        ? ['Модель+части', 'Чистые цвета', 'Ротация карт', 'Стиль по картам', 'Назад', 'После возрождения игрока']
-        : ['Model parts', 'Fullbright colors', 'Map rotation', 'Style per map', 'Back', 'When a player respawns'];
+        ? ['номер версии', 'ход загрузки', 'Модель+части', 'Чистые цвета', 'Ротация карт', 'Стиль по картам', 'Назад', 'После возрождения игрока']
+        : ['version number', 'download progress', 'Model parts', 'Fullbright colors', 'Map rotation', 'Style per map', 'Back', 'When a player respawns'];
       for (const label of labels) assert.ok(releaseNotes.includes(label), label);
-      assert.ok(!html.includes('1.6.2-hf1.zip'));
+      assert.doesNotMatch(html, /1\.6\.2-hf[12]\.zip|writer\.lock/);
     } else {
       assert.ok(html.includes('data-qpx-release-open'));
-      assert.ok(visibleText(html).includes('1.6.2 HF2'));
+      assert.ok(visibleText(html).includes('1.6.2 HF3'));
     }
   }
 });
