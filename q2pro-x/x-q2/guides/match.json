@@ -1,0 +1,491 @@
+[
+  {
+    "id": "video",
+    "ru": {
+      "title": "Видео, Reflex и задержка",
+      "summary": "Сравни три видеобэкенда на одном фрагменте q2dm1 и посмотри, как очередь кадров влияет на отклик.",
+      "sections": [
+        {
+          "heading": "Подготовь одинаковые условия",
+          "steps": [
+            "Открой «Настройки → Видео → Экран и разрешение». Запиши текущий видеобэкенд, разрешение, частоту обновления и лимит FPS рендера.",
+            "В строке «Видеобэкенд» выбери OpenGL (WGL), OpenGL ES (EGL) или Vulkan. Нажми Esc, чтобы применить выбор.",
+            "Проверь, что разрешение и частота остались прежними. Во время сравнения сохрани одинаковые лимит FPS и настройки синхронизации."
+          ]
+        },
+        {
+          "heading": "Сравни результаты на q2dm1",
+          "steps": [
+            "Отключись от сервера или останови демо. В разделе «Экран и разрешение» открой «Диагностика производительности» и нажми «Да».",
+            "Оставь окно игры активным примерно на 40 секунд плюс время загрузки. Клиент выполнит три прохода с прогревом. Esc прерывает тест.",
+            "Сохрани открывшийся отчёт TXT. Смени только видеобэкенд и повтори тест. Проверь, что в обоих отчётах указан отрезок q2dm1-v2.",
+            "Сравни FPS и самые длинные интервалы между кадрами. На совпадающих кадрах демо посмотри, где выросло время — «До рендера», «Рендер» или Present."
+          ],
+          "tip": "В таблице интервалов время указано в микросекундах. Значение n/a означает, что достоверного замера нет."
+        },
+        {
+          "heading": "Проверь Reflex и очередь кадров",
+          "steps": [
+            "Выбери Vulkan и открой «Настройки → Видео → Индикатор задержки». На совместимой видеокарте появится NVIDIA Reflex или AMD Anti-Lag 2.",
+            "Если доступна настройка «Кадры в работе (Vulkan)», начни с «Авто». Сравни одну и ту же сцену с выключенным и включённым Reflex.",
+            "Для отдельной проверки очереди сравни один и два кадра при одном режиме Reflex. Два кадра позволяют CPU и GPU работать параллельно, но задержка может вырасти.",
+            "Проверь «Вкл + Boost» отдельно. Этот режим повышает энергопотребление. После каждого переключения дождись нового замера.",
+            "Оставь Reflex в режиме «Вкл» или «Вкл + Boost». Если доступен пункт «NVIDIA Reflex 2 Frame Warp», включи его и сравни отклик при поворотах камеры. FPS может снизиться."
+          ],
+          "tip": "Экспериментальный Frame Warp уточняет поворот камеры по последнему движению мыши перед выводом кадра. По умолчанию он выключен. Для активации нужен отдельный модуль. Его нет ни в одном из двух архивов beta 0.6. Обычный Reflex работает без него."
+        },
+        {
+          "heading": "Прочитай показатели во время игры",
+          "steps": [
+            "Открой «Индикатор задержки» и выбери профиль своего мода, например OpenTDM-X. Включи индикатор и задай интервал обновления.",
+            "В игре несколько секунд двигай мышь. Render отсчитывает время с начала кадра, Input — с момента приёма игрового ввода. Без ввода возможны пропуски.",
+            "После полного интервала нажми «Запомнить для сравнения». Измени один параметр и повтори те же движения в той же сцене.",
+            "Для проверки просадок вернись в «Индикатор задержки» и выбери «Статистика кадров → Панель». Сравни время CPU и GPU, 1% low и 0,1% low."
+          ],
+          "tip": "Оба замера заканчиваются при возврате из успешного вызова Present. Время отклика монитора и сетевой пинг в них не входят."
+        }
+      ]
+    },
+    "en": {
+      "title": "Video, Reflex and latency",
+      "summary": "Compare three video backends on the same q2dm1 sequence and see how the frame queue affects responsiveness.",
+      "sections": [
+        {
+          "heading": "Keep the test conditions consistent",
+          "steps": [
+            "Open Settings → Video → Display and resolution. Note the video backend, resolution, refresh rate and renderer FPS limit.",
+            "Under Video backend, choose OpenGL (WGL), OpenGL ES (EGL) or Vulkan. Press Esc to apply.",
+            "Check that the resolution and refresh rate stayed the same. Keep the FPS cap and sync settings identical across tests."
+          ]
+        },
+        {
+          "heading": "Compare results on q2dm1",
+          "steps": [
+            "Disconnect from the server or stop demo playback. Under Display and resolution, open Performance diagnostics and select Yes.",
+            "Keep the game in the foreground for about 40 seconds plus loading time. Each of the three passes includes a warm-up. Esc stops the test.",
+            "Keep the TXT report that opens. Change only the video backend and repeat. Check that both reports list the q2dm1-v2 segment.",
+            "Compare FPS and the longest frame intervals. For matching demo frames, check which column increased most — Before render, Render or Present."
+          ],
+          "tip": "The interval table uses microseconds. An n/a entry means a reliable sample was unavailable."
+        },
+        {
+          "heading": "Test Reflex and the frame queue",
+          "steps": [
+            "Select Vulkan and open Settings → Video → Latency indicator. Compatible hardware exposes NVIDIA Reflex or AMD Anti-Lag 2.",
+            "If Frames in flight (Vulkan) is available, start with Auto. Compare the same scene with Reflex off and on.",
+            "To isolate the queue setting, compare one and two frames with the same Reflex mode. Two frames let the CPU and GPU work in parallel but can increase latency.",
+            "Test On + Boost separately. It increases power use. Wait for a fresh measurement after each mode change.",
+            "Keep Reflex set to On or On + Boost. If NVIDIA Reflex 2 Frame Warp is available, enable it and compare how the camera responds to turns. FPS may drop."
+          ],
+          "tip": "Experimental Frame Warp uses the latest mouse movement to adjust the camera angle before display. It is off by default. The control stays disabled without a separate module. Neither beta 0.6 package includes it. Standard Reflex works without it."
+        },
+        {
+          "heading": "Read the in-game measurements",
+          "steps": [
+            "Under Latency indicator, select the profile for your mod, such as OpenTDM-X. Enable the indicator and choose an update interval.",
+            "Move the mouse in game for a few seconds. Render starts at the beginning of a frame. Input starts when the game receives input. Idle periods can leave gaps.",
+            "After a full interval, select Set reference. Change one setting and repeat the same movements in the same scene.",
+            "To investigate frame drops, return to Latency indicator and set Frame statistics to Panel. Compare CPU and GPU times, 1% low and 0.1% low."
+          ],
+          "tip": "Both times end when a successful Present call returns. They exclude monitor response time and network ping."
+        }
+      ]
+    }
+  },
+  {
+    "id": "visibility",
+    "ru": {
+      "title": "Освещение, упрощение карты и подсветка",
+      "summary": "Сделай соперника заметнее в тени, сохрани ориентиры для прыжков и выдели важные предметы.",
+      "sections": [
+        {
+          "heading": "Подбери яркость на знакомом маршруте",
+          "steps": [
+            "Найди на карте тёмный проход и яркую площадку. Запомни, как видны края ступеней и силуэт игрока на обоих участках.",
+            "Открой «Настройки → Видео → Экран и разрешение». Понемногу увеличивай «Интенсивность освещения», пока в проходе не станут видны детали.",
+            "На WGL и EGL проверь «Гамма всего кадра». Нейтральное значение — 1. Меньшее значение осветляет весь кадр, большее затемняет.",
+            "Вернись на площадку. Если светлые поверхности слились, отступи на один шаг и снова пройди маршрут."
+          ]
+        },
+        {
+          "heading": "Упрости карту и сохрани ориентиры",
+          "steps": [
+            "Открой «Настройки → Видимость → Упрощение мира» и включи эффект. В строке «Стиль» попробуй «Чертёж» или «Кромки ступеней».",
+            "Назначь клавишу «Оригинал (удерж.)». Зажми её перед прыжком, затем отпусти и сравни, как виден край площадки.",
+            "Установи «Сила эффекта» на 80%. Открой «Сила по типам поверхностей» и поставь «Стены» на 50%. Итоговая сила на стенах составит 40%.",
+            "Уменьши долю эффекта для лавы, телепортов и подвижных поверхностей, если их трудно отличить от пола. Для исходного вида конкретного типа поставь 0%."
+          ],
+          "tip": "«Сбросить только проценты» возвращает настройки по типам поверхностей. Выбранный стиль сохраняется."
+        },
+        {
+          "heading": "Выдели игроков на фоне карты",
+          "steps": [
+            "Открой «Настройки → Видимость → Игроки и предметы». Активируй «Включить подсветку», затем в разделе «Игроки» включи параметр «Подсветка игроков».",
+            "В строке «Режим игроков» выбери «Дуэль» для игры один на один или «Команда» для командной игры. Для второго варианта задай «Цвет своих» и «Цвет врагов» в разделе «Команды и дуэль».",
+            "В строке «Стиль игроков» сравни «Контур» и «Контур+заливка». Отрегулируй параметр «Толщина контура игроков» по модели в дальнем конце коридора.",
+            "Посмотри на игрока вблизи. Если детали модели теряются, ослабь заливку или оставь один контур."
+          ]
+        },
+        {
+          "heading": "Отметь нужные предметы и оружие",
+          "steps": [
+            "В меню «Игроки и предметы» открой «Предметы». Включи параметр «Подсветка предметов» и выбери «Контур» в строке «Стиль предметов».",
+            "Открой «Переключатели предметов» и оставь подсветку у важных для маршрута предметов. Задай им различимые цвета в разделе «Цвета предметов».",
+            "Вернись в «Игроки и предметы → Оружие». Включи параметр «Подсветка оружия» и выбери нужные виды в разделе «Переключатели оружия».",
+            "Пройди мимо нескольких предметов. Если контур закрывает соседнюю модель, уменьши значение «Толщина контура» в разделе «Предметы»."
+          ]
+        }
+      ]
+    },
+    "en": {
+      "title": "Lighting, world detail and highlights",
+      "summary": "Make opponents easier to spot in shadows, preserve jump landmarks and pick out important items.",
+      "sections": [
+        {
+          "heading": "Set brightness on a familiar route",
+          "steps": [
+            "Find a dark corridor and a bright platform. Check how well you can see step edges and a player silhouette in both places.",
+            "Open Settings → Video → Display and resolution. Raise World light intensity a little at a time until details appear in the corridor.",
+            "On WGL and EGL, check Full-frame gamma. The neutral value is 1. Lower values brighten the whole frame and higher values darken it.",
+            "Return to the platform. If bright surfaces blend together, move the slider back one step and repeat the route."
+          ]
+        },
+        {
+          "heading": "Simplify the map and preserve landmarks",
+          "steps": [
+            "Open Settings → Visibility → World style and turn on Enable. Under Style, try Blueprint or Ledges.",
+            "Bind Hold for original. Hold the key before a jump, then release it to compare the platform edge.",
+            "Set Effect strength to 80%. Open Strength by surface type and set Walls to 50%. The resulting strength on walls is 40%.",
+            "Reduce the effect on lava, teleporters and moving surfaces if they blend into the floor. Set an individual type to 0% to see its original surface."
+          ],
+          "tip": "Reset percentages only restores the individual surface settings and keeps your selected style."
+        },
+        {
+          "heading": "Separate players from the background",
+          "steps": [
+            "Open Settings → Visibility → Players and items. Turn on Enable highlighting, then open Players and turn on Player highlighting.",
+            "Set Player mode to duel for one-on-one play or team for team games. For team play, set Friendly color and Enemy color under Teams and duel.",
+            "Under Player style, compare shell with shell+tint. Adjust Player shell thickness while looking at a player at the far end of a corridor.",
+            "Check the same model up close. If details disappear, reduce the tint or use shell alone."
+          ]
+        },
+        {
+          "heading": "Highlight the pickups you need",
+          "steps": [
+            "In Players and items, open Items. Enable Item highlighting and set Item style to shell.",
+            "Open Item toggles and keep highlights for pickups that matter on your route. Give them distinct colors under Item colors.",
+            "Return to Players and items → Weapons. Enable Weapon highlighting and choose the weapons to highlight under Weapon toggles.",
+            "Walk past a cluster of pickups. If one outline obscures the next model, reduce Shell thickness under Items."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "controls",
+    "ru": {
+      "title": "Мышь, движение и предикты оружия",
+      "summary": "Настрой поворот и зум, сравни режимы движения и выбери, какие эффекты выстрела показывать до ответа сервера.",
+      "sections": [
+        {
+          "heading": "Проверь ввод мыши",
+          "steps": [
+            "Открой «Настройки → Управление → Мышь и чувствительность». Запиши текущие угол обзора и чувствительность.",
+            "В строке «Поведение мыши» выбери Q2PRO для Raw Input с настройкой ускорения или R1q2 для классического поворота. В режиме R1q2 отдельно выбери «Источник мыши R1q2».",
+            "Начни с выключенного фильтра мыши. В Q2PRO для сравнения поставь «Ускорение мыши» на 0. Проведи мышь на одинаковое расстояние медленно и быстро.",
+            "Настрой «Чувствительность» по привычному развороту. Если результат неожиданный, нажми «Отчёт о мыши» и проверь в консоли действующий источник ввода."
+          ],
+          "tip": "В режиме R1q2 источник «Курсор Windows (старый)» учитывает настройки указателя Windows. Raw Input считывает движение напрямую."
+        },
+        {
+          "heading": "Настрой зум по двум мишеням",
+          "steps": [
+            "В разделе «Мышь и чувствительность → Настройки зума» назначь клавишу приближения внизу страницы. Выбери «FOV зума» меньше обычного угла обзора.",
+            "Для начала поставь «Режим чувствительности зума» на «Авто». Удерживай клавишу зума и переводи прицел между двумя точками на стене.",
+            "Если постоянно перелетаешь вторую точку, выбери «Ручной» и подбери «Чувствительность зума» при полном приближении.",
+            "Настрой «Время зума». При 0 переход мгновенный. Отпусти клавишу и проверь, как прицел возвращается к обычному обзору."
+          ]
+        },
+        {
+          "heading": "Сравни физику движения на одном прыжке",
+          "steps": [
+            "Открой «Настройки → Физика и предсказание → Физика движения». В строке «Ощущение движения» сравни Q2PRO и «Как r1q2» с одинаковым разбегом.",
+            "Оставь один вариант и отдельно сравни современный и классический режимы в строке «Предикт клиента». Повтори поворот у края площадки.",
+            "Включи «Фиксированный шаг движения» и повтори прыжок. В обоих профилях команды движения идут с шагом 10 мс. Сила прыжка на сервере сохраняется.",
+            "Поднимись по одной лестнице с разными вариантами «Сглаживание ступеней». Выбери тот, с которым проще удерживать прицел на цели."
+          ]
+        },
+        {
+          "heading": "Проверь предикты по одному",
+          "steps": [
+            "В «Физика и предсказание → Предикты оружия и игрока» включи «Мастер предикта оружия». Запиши «Минимальный пинг» и временно поставь 0 для проверки без порога.",
+            "Включи «Предикт Railgun» и выстрели в стену. Луч появляется сразу, а попадание и урон определяет сервер.",
+            "Для ракет сначала включи «Предикт ракет», затем «Предикт взрыва ракеты». Проверь на неподвижной стене, где клиент рассчитывает место взрыва.",
+            "Верни прежний порог или задай новый в миллисекундах. «Выдержка пинга» задаёт, сколько секунд пинг должен оставаться по одну сторону порога до переключения."
+          ],
+          "tip": "Порог и выдержка действуют также на «Предикт игрока» для прыжков и падений. Мастер оружия управляет только оружием."
+        }
+      ]
+    },
+    "en": {
+      "title": "Mouse, movement and weapon prediction",
+      "summary": "Tune turns and zoom, compare movement modes and choose which shot effects to show before the server replies.",
+      "sections": [
+        {
+          "heading": "Check mouse input",
+          "steps": [
+            "Open Settings → Controls → Mouse and sensitivity. Note your current field of view and sensitivity.",
+            "Under Mouse behavior, choose Q2PRO for Raw Input with adjustable acceleration or R1q2 for classic turning. In R1q2 mode, also select the R1q2 mouse source.",
+            "Start with Mouse filter off. In Q2PRO, set Mouse accel to 0 for comparison. Move the mouse the same distance slowly and then quickly.",
+            "Adjust Sensitivity for a familiar turn. If the result feels unexpected, select Mouse report and check the active input source in the console."
+          ],
+          "tip": "In R1q2 mode, Windows cursor (legacy) uses Windows pointer settings. Raw Input reads mouse movement directly."
+        },
+        {
+          "heading": "Tune zoom using two targets",
+          "steps": [
+            "In Mouse and sensitivity → Zoom settings, bind a zoom key near the bottom of the page. Set Zoom FOV below your regular field of view.",
+            "Start with Zoom sens mode set to auto. Hold the zoom key and move the crosshair between two marks on a wall.",
+            "If you consistently overshoot the second mark, switch to manual and adjust Zoom sensitivity at full zoom.",
+            "Set Zoom time. A value of 0 makes the transition instant. Release the key and check the return to your normal view."
+          ]
+        },
+        {
+          "heading": "Compare movement on a familiar jump",
+          "steps": [
+            "Open Settings → Physics and prediction → Movement physics. Under Movement feel, compare Q2PRO and r1q2-like using the same run-up.",
+            "Keep one movement profile and compare modern and legacy under Client predict. Repeat a turn at the edge of a platform.",
+            "Enable Fixed move and repeat the jump. Both profiles now use 10 ms movement commands. Server jump strength stays the same.",
+            "Climb the same stairs with different Step smoothing settings. Keep the one that makes it easiest to hold your aim."
+          ]
+        },
+        {
+          "heading": "Test one prediction at a time",
+          "steps": [
+            "Under Physics and prediction → Weapon and player prediction, enable Weapon predict master. Note Minimum ping and temporarily set it to 0 to test without a threshold.",
+            "Enable Predict railgun and fire at a wall. The beam appears immediately. The server decides hits and damage.",
+            "For rockets, enable Predict rockets before Predict rocket explosion. Fire at a stationary wall to check where the client predicts the blast.",
+            "Restore the previous threshold or set a new one in milliseconds. Ping dwell sets how many seconds ping must stay on one side of the threshold before prediction switches."
+          ],
+          "tip": "The threshold and dwell also apply to Predict player for jumps and falls. The weapon master switch affects weapons only."
+        }
+      ]
+    }
+  },
+  {
+    "id": "network",
+    "ru": {
+      "title": "Соединение, LAGHAX и «Бог сети»",
+      "summary": "Проверь частоту обновлений, разберись с рывками и выясни, влияет ли фоновая загрузка на матч.",
+      "sections": [
+        {
+          "heading": "Проверь фактическую частоту",
+          "steps": [
+            "На сервере открой «Настройки → Сеть → Состояние соединения». Запиши текущий протокол и частоту обновлений мира.",
+            "В разделе «Сеть → Протокол и частота» включи параметр «Адаптация к частоте сервера». В строке «Желаемая частота» выбери «Максимум сервера».",
+            "Нажми «Показать состояние соединения» и сравни результат. Поддерживаемая частота зависит от сервера и может достигать 60 Гц. На обычном сервере останется 10 Гц."
+          ],
+          "tip": "Частота показывает, сколько обновлений мира приходит за секунду. На FPS рендера и скорость игры этот выбор не влияет."
+        },
+        {
+          "heading": "Сравни коррекции движения в LAGHAX",
+          "steps": [
+            "В «Настройки → Сеть → LAGHAX» включи Laghax HUD. На время проверки отключи «Автоматическое скрытие при отсутствии изменений».",
+            "В строке «Режим laghax» выбери «Выкл.» и несколько раз пройди один поворот. Исправления позиции от сервера применяются сразу.",
+            "Повтори маршрут в режиме «Фиксированный». Для сглаживания используется постоянное окно, заданное параметром «Лимит» в миллисекундах.",
+            "Попробуй «Адаптивный». Окно меняется вместе с состоянием сети. Если движение кажется запаздывающим, уменьши «Макс. адаптивное окно» и повтори проход."
+          ],
+          "tip": "LAGHAX сглаживает поправки к предсказанной позиции. Сам сетевой пинг от этого не уменьшается."
+        },
+        {
+          "heading": "Проверь рекомендации «Бога сети»",
+          "steps": [
+            "На удалённом сервере открой «Сеть → Бог сети». Выбери «Режим → Диагностика» для наблюдения без автоматических изменений.",
+            "Нажми «Открыть обзор сети» и поиграй до накопления замеров. Проверь события в момент рывка и предложенное действие.",
+            "Если хочешь проверить рекомендацию, выбери «С подтверждением». Изучи предложение и примени одно изменение. Сравни результат на том же сервере.",
+            "Чтобы отменить действующее изменение, открой «Сервис и модули → Вернуть мои настройки»."
+          ]
+        },
+        {
+          "heading": "Отдели фоновую загрузку от сетевого сбоя",
+          "steps": [
+            "В «Бог сети → Фоновый трафик и приложения» включи параметр «Постоянная проверка». Если нужен список возможных источников, включи «Анализ приложений».",
+            "Когда нагрузка станет устойчивой, нажми «Проверить влияние — 30 с». Сразу поставь предполагаемую загрузку на паузу в самом приложении.",
+            "Через 30 секунд нажми «Открыть анализ». Сравни уровень трафика и показатели игры до и после паузы. Одного названия программы в списке недостаточно для вывода.",
+            "Возобнови загрузку после проверки, когда она не помешает игре. При необходимости отключи постоянную проверку."
+          ]
+        },
+        {
+          "heading": "Проверь добавленную задержку",
+          "steps": [
+            "Открой «Бог сети → Сервис и модули → Адаптация пинга». Нажми «Показать информацию» и сравни реальный пинг, цель и добавленную задержку.",
+            "Чтобы играть без искусственной задержки, выбери «Выкл.» в строке «Режим адаптации».",
+            "Для тренировки с заданной задержкой выбери «Ручная» и укажи «Целевой пинг». При исходных 10 мс и цели 30 мс клиент добавит около 20 мс.",
+            "В «Сеть → LAGHAX» включи Laghax HUD и «Показывать адаптацию пинга». Строки видны, пока адаптация активна. По окончании тренировки верни прежний режим."
+          ]
+        }
+      ]
+    },
+    "en": {
+      "title": "Connection, LAGHAX and Network God",
+      "summary": "Check server updates, investigate movement corrections and test whether background traffic affects a match.",
+      "sections": [
+        {
+          "heading": "Check the actual server rate",
+          "steps": [
+            "While connected, open Settings → Network → Connection details. Note the current protocol and world update rate.",
+            "Open Network → Protocol and rate. Enable Adapt to server update rate and set Preferred rate to Server maximum.",
+            "Select Show connection state to check the result. Compatible servers can provide up to 60 Hz. A standard server stays at 10 Hz."
+          ],
+          "tip": "This rate counts world updates received each second. Rendering FPS and game speed are separate."
+        },
+        {
+          "heading": "Compare movement corrections in LAGHAX",
+          "steps": [
+            "Open Settings → Network → LAGHAX. Enable Laghax HUD and temporarily turn off Auto-hide when unchanged.",
+            "Set Laghax mode to off and round the same corner several times. Server position corrections take effect immediately.",
+            "Repeat the route in fixed mode. Corrections now use a constant smoothing window set by Max cap in milliseconds.",
+            "Try adaptive. The window changes with network conditions. If movement feels delayed, lower Adaptive max window and repeat the route."
+          ],
+          "tip": "LAGHAX smooths corrections to the predicted position. Network ping stays the same."
+        },
+        {
+          "heading": "Check Network God recommendations",
+          "steps": [
+            "On a remote server, open Network → Network God. Set Mode to Diagnosis to observe the connection without automatic changes.",
+            "Select Open Network God overlay and play long enough to collect samples. Check events around a stutter and review the suggested action.",
+            "To try a recommendation, select Guided. Review the proposal and apply one change. Compare the result on the same server.",
+            "To reverse the active change, open Service & modules → Undo last change."
+          ]
+        },
+        {
+          "heading": "Test background traffic",
+          "steps": [
+            "Under Network God → Traffic & applications, enable Continuous check. Turn on Application analysis if you want to see possible sources.",
+            "Once traffic is sustained, select Verify impact - 30 s. Immediately pause the suspected download in its own application.",
+            "After 30 seconds, select Open analysis. Compare traffic and game network metrics before and after the pause. A listed application alone does not establish the cause.",
+            "Resume the download when it will no longer disrupt play. Turn off Continuous check if you no longer need it."
+          ]
+        },
+        {
+          "heading": "Check for added latency",
+          "steps": [
+            "Open Network God → Service & modules → Ping adaptation. Select Print information and compare actual ping, target and added delay.",
+            "To play without artificial delay, set Adaptation mode to Off.",
+            "To practice at a chosen latency, select Manual and set Target ping. With an actual ping of 10 ms and a target of 30 ms, the client adds about 20 ms.",
+            "Under Network → LAGHAX, enable Laghax HUD and Show ping adaptation. The extra rows appear while adaptation is active. Restore the previous mode after practice."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "hud",
+    "ru": {
+      "title": "HUD, прицел и предупреждения",
+      "summary": "Собери HUD для дуэли, настрой предупреждения о рейле и боеприпасах и сохрани отдельную раскладку для тренировки.",
+      "sections": [
+        {
+          "heading": "Собери HUD арены",
+          "steps": [
+            "Открой «Настройки → HUD и прицел → HUD арены» и включи «HUD арены». Если счётчики дублируются, включи «Заменить штатные счётчики».",
+            "Выбери сортировку оружия по возрастанию или по порядку подбора. Настрой параметры «Масштаб» и «Ширина HUD» так, чтобы различать патроны по краям полосы.",
+            "В разделе «Размеры и позиции» отдельно настрой «Масштаб здоровья», «Масштаб брони» и «Ширина полосы оружия».",
+            "Включи «Оружие в руках и патроны», если хочешь видеть на отдельной панели текущее оружие и остаток боеприпасов."
+          ]
+        },
+        {
+          "heading": "Включи предупреждения перед боем",
+          "steps": [
+            "В разделе «HUD арены» включи предупреждение «Опасность рейла». В строке «Урон рейла» укажи урон до учёта брони. Для обычного deathmatch это 100.",
+            "Проверь цвет здоровья и брони при малом запасе. Предупреждение появляется, когда одного обычного попадания достаточно для гибели. Усилители в расчёт не входят.",
+            "Включи «Мало боеприпасов» и поставь «Порог выстрелов» на 2. Проверь супердробовик с четырьмя патронами — это два выстрела.",
+            "Если предупреждение сливается с остальными цифрами, отключи «Цвета из текущей темы» и выбери «Цвет предупреждений»."
+          ],
+          "tip": "При неизвестном типе защиты расчёт опасности рейла недоступен. Прочерк в запасе патронов означает, что клиенту неизвестно их количество."
+        },
+        {
+          "heading": "Выбери форму и цвет прицела",
+          "steps": [
+            "В «HUD и прицел → Прицел» открой «Редактор прицела». Сравни «Точный крест» и «Точка» в строке «Источник прицела».",
+            "Выбери «Свой», чтобы настроить «Зазор от центра», «Толщина линий» и «Размер точки». Следи за предпросмотром, чтобы центр цели оставался виден.",
+            "Для постоянного цвета выбери «Цвет рисунка» из палитры. Если используешь цвет из настроек прицела, отключи «Цвет по здоровью» перед настройкой каналов RGB.",
+            "Проверь прицел на светлой и тёмной стене. Для своего рисунка используй параметр «Тёмная обводка», для штатного — «Непрозрачность обводки, %»."
+          ]
+        },
+        {
+          "heading": "Проверь прицеливание с зумом и без него",
+          "steps": [
+            "Вернись в «Прицел». Для неподвижного прицела в строке «Интенсивность дрожания» поставь 0.",
+            "Включи параметр «Инверсия цвета на модели». Проведи прицелом по видимой части игрока и проверь контраст на фоне его модели.",
+            "Открой «Настройки зум-прицела», включи «Зум-прицел» и выбери отдельный рисунок в строке «Источник прицела».",
+            "Подбери «Размер зум-прицела» на дальней цели. Удерживай зум, затем отпусти клавишу и проверь возврат к обычному прицелу."
+          ]
+        },
+        {
+          "heading": "Сохрани расположение панелей",
+          "steps": [
+            "В разделе «HUD арены → Размеры и позиции» найди «Расположение панелей HUD». Выбери «Профиль 1» для дуэли.",
+            "В игре нажми «Передвинуть панели». Перетащи панель левой кнопкой мыши и отпусти кнопку, чтобы сохранить позицию. При пересечении панелей верхний край меняет цвет.",
+            "Нажми Enter или Esc для выхода. Выбери «Профиль 2» и размести панели для тренировки. Переключись обратно на первый профиль и проверь результат.",
+            "Чтобы увидеть исходную раскладку без потери профилей, выбери «Выкл.». Действие «Сбросить позиции» вернёт все панели выбранного профиля на исходные места."
+          ],
+          "tip": "Доступны три профиля расположения. Цвета и размеры общие для всех трёх."
+        }
+      ]
+    },
+    "en": {
+      "title": "HUD, crosshair and warnings",
+      "summary": "Build a duel HUD, set rail and ammo warnings and keep a separate panel layout for practice.",
+      "sections": [
+        {
+          "heading": "Build the Arena HUD",
+          "steps": [
+            "Open Settings → HUD and aim → Arena HUD and enable Arena HUD. If you see duplicate counters, enable Replace standard counters.",
+            "Set Weapon order to Ascending or Pickup order. Adjust Scale and HUD width until you can read ammo counts at both ends of the bar.",
+            "Under Size and position, adjust Health scale, Armor scale and Weapon bar width separately.",
+            "Enable Current weapon and ammo if you want a separate panel showing the equipped weapon and remaining ammunition."
+          ]
+        },
+        {
+          "heading": "Set warnings before a fight",
+          "steps": [
+            "Under Arena HUD, enable Rail survival warning. Set Rail damage to the damage before armor absorbs any of it. Standard deathmatch uses 100.",
+            "Check the health and armor colors when supplies run low. The warning appears when one ordinary rail hit would kill you. This estimate excludes power-ups.",
+            "Enable Low ammo warning and set Shots remaining to 2. Check a super shotgun with four shells left. That gives you two shots.",
+            "If the warning blends in with other numbers, turn off Use theme colors and choose a distinct Warning color."
+          ],
+          "tip": "Unknown protection prevents a rail survival estimate. A dash in the ammo display means the client does not know the count."
+        },
+        {
+          "heading": "Choose a crosshair shape and color",
+          "steps": [
+            "Open HUD and aim → Crosshair → Crosshair designer. Compare Precision cross and Dot under Reticle source.",
+            "Select Custom to adjust Center gap, Stroke width and Center dot size. Watch the preview to keep the center of the target visible.",
+            "For a fixed color, choose a palette entry under Design color. If you select Use crosshair color, turn off Color by health before adjusting the RGB channels.",
+            "Check the reticle against both light and dark walls. Adjust Dark outline for a custom design or Outline opacity, % for a classic reticle."
+          ]
+        },
+        {
+          "heading": "Check aim with and without zoom",
+          "steps": [
+            "Return to Crosshair. Set Shake intensity to 0 for a steady reticle.",
+            "Try Invert model color. Move the crosshair across the visible part of a player and check the contrast against the model.",
+            "Open Zoom crosshair settings, enable Zoom crosshair and choose a separate design under Reticle source.",
+            "Adjust Zoom crosshair size against a distant target. Hold zoom, then release the key and check that your regular crosshair returns."
+          ]
+        },
+        {
+          "heading": "Save panel positions",
+          "steps": [
+            "Under Arena HUD → Size and position, find HUD panel positions. Choose Profile 1 for duels.",
+            "While in game, select Move widgets. Drag a panel with the left mouse button and release it to save its position. The top edge changes color when panels overlap.",
+            "Press Enter or Esc to exit. Choose Profile 2 and arrange the panels for practice. Switch back to the first profile to check the result.",
+            "Select Off to see the default layout without erasing profiles. Reset positions returns all panels in the selected profile to their original locations."
+          ],
+          "tip": "You can save three position profiles. All three share colors and sizes."
+        }
+      ]
+    }
+  }
+]

@@ -107,6 +107,7 @@ module.exports=function(c,docLinks,localizedDocLinks,url){
  ])});
  beta.visible=false;beta.available=false;
  release.sourcesHref='https://github.com/Quake-Journey/Q2PRO-X-Source';
+ release.linuxHref='https://github.com/q2trek/Q2PRO-X-Linux/releases';
  release.betasHref='https://github.com/Quake-Journey/Q2PRO-X-Updates/releases';
  meta.title=pair(title+' — клиент Quake II',title+' — Quake II client');
  meta.description=pair(title+': упрощение карты для мультиплеера, серверные 60 Гц, собственные меню, AVFX и боты OpenTDM-X. Скачать клиент и руководства.',title+': simplified map visuals, 60 Hz servers, personal menus, AVFX and OpenTDM-X bots. Download the client and guides.');

@@ -1,0 +1,385 @@
+[
+  {
+    "id": "bots",
+    "ru": {
+      "title": "Игра с ботами OpenTDM-X",
+      "summary": "Настрой дуэль с одним соперником или собери команды для матча 1×2 или 2×2.",
+      "sections": [
+        {
+          "heading": "Выбери карту для дуэли",
+          "steps": [
+            "Открой «Тренировка» → «OpenTDM-X» → «Карта, режим и боты» → «Играть с ботами...».",
+            "В поле «Режим игры» выбери 1v1, а в поле «Стартовая карта» укажи карту, например q2dm1.",
+            "Если хочешь использовать «Пресет игры», выбери его до ручной настройки ботов. Пресет меняет и параметры состава."
+          ]
+        },
+        {
+          "heading": "Настрой одного соперника и начни матч",
+          "steps": [
+            "Задай значение 1 в поле «Ботов на сервере». Сервер берёт ботов с начала списка.",
+            "Открой «Состав и навык...» и выбери первого бота. Задай «Профиль» и «Уровень», включи «На сервере».",
+            "Вернись на предыдущий экран и нажми «Начать игру».",
+            "На разминке займи место игрока, если ты наблюдатель. Когда будешь готов к матчу, введи ready в консоли."
+          ],
+          "tip": "Максимальный уровень зависит от профиля. У Human он равен 100, у God — 250, у остальных — 200."
+        },
+        {
+          "heading": "Собери команды для TDM",
+          "steps": [
+            "Если локальная игра ещё идёт, вернись в меню OpenTDM-X и выбери «Остановить свою игру».",
+            "Снова открой «Играть с ботами...» и выбери режим «TDM (q2duel5)».",
+            "Для 1×2 включи минимум двух ботов и выбери «Напарник» → «Без бота (1×2)». Для 2×2 включи минимум трёх и выбери напарника.",
+            "В полях «Соперник 1» и «Соперник 2» укажи разные профили из состава. Профиль напарника тоже должен отличаться.",
+            "Нажми «Начать игру». Чтобы поменять состав на разминке, введи teamplay в консоли."
+          ]
+        }
+      ]
+    },
+    "en": {
+      "title": "Playing against OpenTDM-X bots",
+      "summary": "Set up a duel with one opponent or pick teams for a 1v2 or 2v2 match.",
+      "sections": [
+        {
+          "heading": "Pick a duel map",
+          "steps": [
+            "Open Training → OpenTDM-X → Map, mode and bots → Play with bots...",
+            "Set Game mode to 1v1 and choose a Start map such as q2dm1.",
+            "If you want a Gameplay preset, apply it before editing individual bots. Presets can change roster settings."
+          ]
+        },
+        {
+          "heading": "Set up one opponent and start the match",
+          "steps": [
+            "Set Bots on the server to 1. The server takes bots from the top of the roster.",
+            "Open Roster and skill... and select the first bot. Choose a Profile and Skill, then enable “On the server”.",
+            "Go back one screen and select Start game.",
+            "If you join as a spectator, take a player slot during warmup. Enter ready in the console when you want to start the match."
+          ],
+          "tip": "The skill limit is 100 for Human, 250 for God and 200 for other profiles."
+        },
+        {
+          "heading": "Pick teams for TDM",
+          "steps": [
+            "If a local game is running, return to the OpenTDM-X menu and select Stop local game.",
+            "Open Play with bots... again and set Game mode to TDM (q2duel5).",
+            "For 1v2, enable at least two bots and set Teammate to None (1v2). For 2v2, enable at least three and choose a teammate.",
+            "Choose different roster profiles for Opponent 1 and Opponent 2. Your teammate also needs a distinct profile.",
+            "Select Start game. To change teams during warmup, enter teamplay in the console."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "routes",
+    "ru": {
+      "title": "Маршруты и личные рекорды",
+      "summary": "Разметь путь между двумя предметами и сравни время на отсечках, чтобы найти участок, где теряешь скорость.",
+      "sections": [
+        {
+          "heading": "Подготовь локальную карту",
+          "steps": [
+            "Открой «Играть» → «Создать матч» → «Настроить сервер». Выбери карту в поле «Начальная карта» и нажми «Запустить сервер».",
+            "Зайди на карту за игрока. В режиме наблюдателя, на удалённом сервере и при просмотре демо точки поставить нельзя.",
+            "Открой «Тренировка» → «Маршруты» → «Контрольные точки и рекорды». В строке «Включить» выбери «Да».",
+            "Назначь три разные клавиши для старта, отсечки и финиша."
+          ]
+        },
+        {
+          "heading": "Расставь точки",
+          "steps": [
+            "Встань там, где начнётся замер, и нажми клавишу старта. Оставь перед точкой место для разгона.",
+            "Пройди маршрут и добавь до восьми отсечек в порядке прохождения. Между соседними точками оставляй не меньше 56 игровых единиц.",
+            "В конце пути нажми клавишу финиша. На панели появится START и расстояние до старта."
+          ],
+          "tip": "«Задать старт» начинает новую разметку. Для повторной попытки достаточно снова пересечь старт."
+        },
+        {
+          "heading": "Сравни попытки",
+          "steps": [
+            "Вернись за стартовую точку и пробеги через неё. Пройди отсечки по порядку и пересеки финиш.",
+            "На финише PB означает личный рекорд, END — завершённую попытку без улучшения. Первый результат задаёт ориентир.",
+            "Повтори забег. На отсечке минус показывает выигрыш относительно лучшего забега, плюс — отставание. UPS показывает скорость в момент отсечки."
+          ],
+          "tip": "Для сравнения оставь те же карту, мод, точки и настройки движения. Телепортация прерывает попытку."
+        }
+      ]
+    },
+    "en": {
+      "title": "Route practice and personal bests",
+      "summary": "Mark a path between two items and compare split times to find where you lose speed.",
+      "sections": [
+        {
+          "heading": "Start a local map",
+          "steps": [
+            "Open Play → Host a match → Create a server. Select an Initial map and choose Begin game!",
+            "Join as a player. You cannot mark points as a spectator, on a remote server or during demo playback.",
+            "Open Training → Routes → Checkpoints and records. Switch on route practice using the Enable option.",
+            "Assign three separate keys under Start key, Checkpoint key and Finish key."
+          ]
+        },
+        {
+          "heading": "Mark the course",
+          "steps": [
+            "Stand where you want timing to begin and press your start key. Leave room for a run-up.",
+            "Walk the route and mark up to eight checkpoints in order. Leave at least 56 game units between consecutive points.",
+            "Press your finish key at the end. The panel shows START and the distance back to the start."
+          ],
+          "tip": "Set start clears the current course. To retry the same route, just cross the start again."
+        },
+        {
+          "heading": "Compare your runs",
+          "steps": [
+            "Move behind the start, run through it, then cross the checkpoints in order and pass through the finish.",
+            "PB marks a personal best. END means you finished without beating it. Your first run sets the benchmark.",
+            "Try again. A negative split means you are ahead of your best run, and a positive split means you are behind. UPS shows your speed at the checkpoint."
+          ],
+          "tip": "Keep the map, mod, points and movement settings the same for a fair comparison. Teleporting interrupts a run."
+        }
+      ]
+    }
+  },
+  {
+    "id": "timers",
+    "ru": {
+      "title": "Таймеры предметов в матче",
+      "summary": "Следи за возрождением брони, оружия и усилений. Запускай отсчёт вручную или при своём подборе, если сервер разрешает.",
+      "sections": [
+        {
+          "heading": "Включи панель и выбери предметы",
+          "steps": [
+            "Открой «Тренировка» → «Таймеры предметов» → «Запуск и сброс таймеров». Включи «Живые таймеры предметов» и «Показывать HUD-панель».",
+            "Вернись на уровень выше. В разделе «Отслеживаемые предметы» включи для пробы пункт «Красная броня».",
+            "В разделе «Интервалы возрождения» сверь время для выбранного предмета с правилами сервера.",
+            "Чтобы видеть весь отсчёт, в разделе «Панель таймеров» выбери «Показывать все таймеры» → «Все»."
+          ]
+        },
+        {
+          "heading": "Запусти отсчёт вручную",
+          "steps": [
+            "В разделе «Ручные таймеры и клавиши» назначь одну клавишу для красной брони, другую для модификатора отмены.",
+            "Нажми клавишу брони в момент подбора. Можно также ввести it_start ra в консоли. Повторный запуск обновит отсчёт.",
+            "Чтобы отменить один таймер, удерживай модификатор и нажми ту же клавишу. Для полной очистки выбери «Сбросить таймеры»."
+          ],
+          "tip": "Ручной запуск доступен на любом сервере, в том числе при sv_allow_timers=0."
+        },
+        {
+          "heading": "Проверь разрешение на автостарт",
+          "steps": [
+            "В разделе «Запуск и сброс таймеров» включи «Автостарт по своему подбору».",
+            "На встроенном сервере автостарт разрешён. Для своей игры с ботами до запуска включи «Автоматические таймеры предметов» в меню «Играть с ботами...».",
+            "После подключения введи it_info в консоли. В строке auto allowed значение yes означает разрешение. При no используй ручной запуск.",
+            "Если автостарт разрешён, подбери отслеживаемый предмет сам и проверь отсчёт на панели."
+          ],
+          "tip": "В сети sv_allow_timers=1 разрешает автостарт, а 0 запрещает. Если сервер не сообщает настройку, клиент проверяет подписанные правила X-Q2."
+        },
+        {
+          "heading": "Расположи таймеры на HUD",
+          "steps": [
+            "Открой «Панель таймеров». Для одной полосы отключи «Разделить по классам» и задай общие X и Y. Значение −1 включает автоматическое размещение по этой оси.",
+            "Для четырёх панелей включи разделение и задай X и Y отдельно для брони, усилений, оружия и прочих предметов. Общие координаты при этом не действуют.",
+            "В beta 0.6, если сохранённая позиция мешает двигать общую панель, открой «Настройки» → «HUD и прицел» → «HUD арены» → «Размеры и позиции». Выбери «Передвинуть панели...» или отключи «Расположение панелей HUD» для всех панелей. Профили сохранятся.",
+            "В beta 0.7, если общие X и Y заблокированы профилем, нажми «Изменить...» → «Вернуть X и Y для таймеров». Остальные панели останутся на месте."
+          ]
+        }
+      ]
+    },
+    "en": {
+      "title": "Live item timers",
+      "summary": "Track armor, weapons and powerups. Start countdowns manually or on your own pickups when the server allows it.",
+      "sections": [
+        {
+          "heading": "Show the strip and pick an item",
+          "steps": [
+            "Open Training → Item timers → Starting and resetting timers. Turn on Live item timers and Show HUD strip.",
+            "Go back one level. Under Tracked items, enable Red Armor for a test.",
+            "Under Respawn intervals, check the selected item’s timing against the server rules.",
+            "To see the entire countdown, open Timer panel and enable Show all timers."
+          ]
+        },
+        {
+          "heading": "Start a manual countdown",
+          "steps": [
+            "Open Manual timers and binds. Assign one key to start the Red Armor timer and another to Cancel modifier (hold).",
+            "Press the armor key when someone picks it up, or enter it_start ra in the console. Starting it again refreshes the countdown.",
+            "To cancel just that timer, hold the modifier and press the armor key. Select Reset timers to clear all countdowns."
+          ],
+          "tip": "Manual timers work on every server, including those with sv_allow_timers=0."
+        },
+        {
+          "heading": "Check permission for automatic starts",
+          "steps": [
+            "Under Starting and resetting timers, enable Auto-start on own pickup.",
+            "The built-in server allows automatic starts. For a local bot game, enable Automatic item timers under Play with bots... before starting the game.",
+            "After connecting, enter it_info in the console. Look for yes on the auto allowed line. If you see no, use manual timers.",
+            "If automatic starts are allowed, pick up a tracked item yourself and check the strip for a countdown."
+          ],
+          "tip": "Online, sv_allow_timers=1 allows automatic starts and 0 blocks them. If the server omits this setting, the client checks the signed X-Q2 policy."
+        },
+        {
+          "heading": "Position the timers on your HUD",
+          "steps": [
+            "Open Timer panel. For one strip, turn off Split by class and set the shared X and Y coordinates. Use −1 for automatic placement on either axis.",
+            "For four strips, enable Split by class. Set X and Y separately for Armor, Powerups, Weapons and Other. The shared coordinates have no effect in this mode.",
+            "In beta 0.6, if a saved position overrides the shared coordinates, open Settings → HUD and aim → Arena HUD → Size and position. Choose Move widgets... or set HUD panel positions to Off for all panels. Your profiles stay saved.",
+            "In beta 0.7, if a profile locks the shared X and Y controls, select Change position... → Use X and Y for timers. Other panels stay in place."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "demos",
+    "ru": {
+      "title": "Запись и просмотр демо",
+      "summary": "Запиши матч от своего лица, найди его в библиотеке и вернись к нужному моменту с помощью перемотки.",
+      "sections": [
+        {
+          "heading": "Запиши матч в DM2",
+          "steps": [
+            "Дождись загрузки карты и открой «Консоль».",
+            "Введи record duel01, заменив duel01 новым именем для этой записи. Расширение .dm2 добавится автоматически.",
+            "Проверь, что в консоли появилась строка Recording client demo to с путём к файлу. Закрой консоль и сыграй матч.",
+            "В конце введи stop или выбери «Демо» → «Запись» → «Параметры записи» → «Остановить запись»."
+          ],
+          "tip": "Если видишь Missing filename argument, повтори команду record с именем файла через пробел."
+        },
+        {
+          "heading": "Найди запись в библиотеке",
+          "steps": [
+            "Открой «Демо» → «Библиотека» → «Записи DM2 и MVD2». Если нового файла нет в списке, нажми F5.",
+            "Выбери «По дате» или «По карте». Нажми Enter на строке группы, чтобы раскрыть её.",
+            "Выдели нужную запись и нажми Enter. Если галочками отмечены файлы, Enter запустит очередь из отмеченных записей."
+          ]
+        },
+        {
+          "heading": "Пересмотри эпизод",
+          "steps": [
+            "В «Демо» → «Просмотр» → «Управление просмотром» включи оверлей и задай «Шаг перемотки» в секундах.",
+            "Во время просмотра выбери «Показать проигрыватель демо...» или нажми клавишу, назначенную в строке «Клавиша переключения».",
+            "В проигрывателе поставь демо на паузу пробелом. Стрелками влево и вправо найди начало эпизода и снова нажми пробел."
+          ],
+          "tip": "Если хочешь управлять просмотром другими клавишами, назначь их в разделе «Клавиши» на той же странице."
+        }
+      ]
+    },
+    "en": {
+      "title": "Recording and playing demos",
+      "summary": "Record your point of view, find the match in your library and replay a specific moment.",
+      "sections": [
+        {
+          "heading": "Record a DM2 demo",
+          "steps": [
+            "Wait for the map to load and open Console.",
+            "Enter record duel01, replacing duel01 with a fresh name for this recording. The client adds the .dm2 extension.",
+            "Look for Recording client demo to followed by a file path in the console. Close the console and play your match.",
+            "To finish, enter stop or select Demos → Recording → Recording settings → Stop recording."
+          ],
+          "tip": "If you see Missing filename argument, enter record again followed by a space and a filename."
+        },
+        {
+          "heading": "Find a recording",
+          "steps": [
+            "Open Demos → Library → DM2 and MVD2 recordings. Press F5 if the new file is missing.",
+            "Choose By Date or By Map. Press Enter on a group to expand it.",
+            "Highlight the demo and press Enter. If any boxes are checked, Enter plays the checked recordings as a queue."
+          ]
+        },
+        {
+          "heading": "Replay a moment",
+          "steps": [
+            "Open Demos → Playback → Playback controls. Enable the overlay and set Seek step in seconds.",
+            "During playback, select Show demo player... or press the key assigned to Toggle key.",
+            "With the player open, press Space to pause. Use the left and right arrows to find the start of the sequence, then press Space again."
+          ],
+          "tip": "To use different keys for pause and seeking, assign them under Keys on the same page."
+        }
+      ]
+    }
+  },
+  {
+    "id": "analysis",
+    "ru": {
+      "title": "Разбор демо и статистика матчей",
+      "summary": "Посмотри, где игроки встречались и подбирали предметы. Сравни результаты дуэли и открой запись в момент серии фрагов.",
+      "sections": [
+        {
+          "heading": "Выбери источник данных",
+          "steps": [
+            "В «Демо» → «Библиотека» → «Аналитика демо» выбери «Аналитика» → «Трафик», чтобы увидеть перемещения игроков.",
+            "Для MVD2 включи «Автоскан MVD-демо». Для DM2 выбери «Режим DM2» → «Текущий POV».",
+            "Вернись в раздел «Библиотека» и открой нужный матч через «Записи DM2 и MVD2»."
+          ],
+          "tip": "В DM2 след строится по движению текущего игрока во время просмотра. Для разбора перемещений нескольких игроков возьми MVD2."
+        },
+        {
+          "heading": "Разбери бой за предмет в MVD2",
+          "steps": [
+            "На странице «Аналитика демо» задай «Стиль» → «Оба», чтобы видеть обзор и отметки на самой карте. Включи «Показывать легенду».",
+            "Выбери «Область времени» → «Окно» и задай 30 секунд. Перемотай запись к концу интересующего боя.",
+            "В строке «Аналитика» по очереди выбери «Трафик», «Подборы» и «Фраги». Сопоставь пути игроков с местом подбора и точкой боя."
+          ],
+          "tip": "Для обзора всей записи в поле «Область времени» выбери «Полный». Для повторного анализа MVD2 нажми «Пересканировать текущее демо»."
+        },
+        {
+          "heading": "Собери статистику за период",
+          "steps": [
+            "Открой «Демо» → «Библиотека» → «Статистика игры». В поле «Период (дней)» укажи 0 для сегодняшних матчей или 7 для последних семи календарных дней.",
+            "Проверь «Минимальный размер демки (КБ)». Записи меньше порога остаются в библиотеке, но в расчёт не попадают.",
+            "Нажми «Обновить статистику» для новых и изменённых файлов. Чтобы заново разобрать весь период, выбери «Пересчитать текущий период»."
+          ]
+        },
+        {
+          "heading": "Вернись к серии фрагов",
+          "steps": [
+            "Включи «Показывать подробности матча» и «Сравнение в дуэли», затем нажми «Открыть статистику игры...».",
+            "На вкладке «Матчи» выбери дуэль. Сравни доступные показатели по фрагам, смертям, сериям и подборам брони и Меги.",
+            "Если в подробностях есть строка серии с отметкой времени, нажми её, чтобы открыть этот момент в записи."
+          ],
+          "tip": "Сообщение «Нет данных второй камеры» означает, что для полноценного сравнения не хватает данных второго игрока."
+        }
+      ]
+    },
+    "en": {
+      "title": "Demo analytics and match statistics",
+      "summary": "See where players met and picked up items. Compare duel results and jump to a frag streak in the recording.",
+      "sections": [
+        {
+          "heading": "Choose the data source",
+          "steps": [
+            "Open Demos → Library → Demo analytics. Set Analytics to traffic to see where players moved.",
+            "For MVD2, enable Auto-scan MVD demos. For DM2, set DM2 mode to live POV.",
+            "Go back to Library and open the match under DM2 and MVD2 recordings."
+          ],
+          "tip": "DM2 builds a trail from the current point of view as you watch. Use MVD2 to study multiple players’ movements."
+        },
+        {
+          "heading": "Review an item fight in MVD2",
+          "steps": [
+            "In Demo analytics, set Style to both for an overview and markers in the game world. Enable Show legend.",
+            "Set Time scope to window and Window to 30 seconds. Seek to the end of the fight you want to review.",
+            "Switch Analytics from traffic to pickups and then frags. Compare the players’ paths with the pickup and frag locations."
+          ],
+          "tip": "Set Time scope to full to see the entire recording. To scan the MVD2 again, choose Rescan current demo."
+        },
+        {
+          "heading": "Collect statistics for a date range",
+          "steps": [
+            "Open Demos → Library → Game statistics. Set Period (days) to 0 for today or 7 for the last seven calendar days.",
+            "Check Minimum demo size (KB). Smaller recordings stay in the library but are excluded from statistics.",
+            "Select Refresh statistics for new and changed files. To analyze the whole period again, choose Rebuild current period."
+          ]
+        },
+        {
+          "heading": "Jump to a frag streak",
+          "steps": [
+            "Enable Show match details and Duel comparison, then choose Open game statistics...",
+            "Select a duel on the Matches tab. Compare the available figures for frags, deaths, streaks, armor and Mega Health pickups.",
+            "If the details include a streak with a timestamp, click that line to watch the moment in the recording."
+          ],
+          "tip": "Second POV unavailable means the recording lacks the second player’s data needed for a full comparison."
+        }
+      ]
+    }
+  }
+]

@@ -23,7 +23,7 @@
 const content = require('./content');
 const { CSS } = require('./styles');
 const { JS }  = require('./client');
-const introductionCss = ['appearance-palette.css', 'introduction.css', 'site-effects.css', 'winter.css'].map(file => require('fs').readFileSync(require('path').join(__dirname, file), 'utf8')).join('\n');
+const introductionCss = ['appearance-palette.css', 'introduction.css', 'site-effects.css', 'winter.css', 'client-switch.css'].map(file => require('fs').readFileSync(require('path').join(__dirname, file), 'utf8')).join('\n');
 const introductionJs = require('./introduction-client') + require('./site-effects') + require('./winter');
 
 /* ── tiny HTML helpers ── */
@@ -194,9 +194,10 @@ function renderReleaseSection(lang) {
     .map(function (p) { return '<p>' + renderInline(p) + '</p>'; })
     .join('');
   const label = (ru, en) => lang === 'ru' ? ru : en;
-  function channel(id, title, action, detail, href) {
-    const link = href ? '<a href="' + esc(href) + '">' + esc(action) + ' <span aria-hidden="true">↗</span></a>'
-                      : '<span class="qpx-build-pending">' + esc(action) + '</span>';
+  const downloadClass = 'qpx-docs-cta qpx-docs-cta--release qpx-release__button';
+  function channel(id, title, action, detail, href, className) {
+    const style = className ? ' class="' + esc(className) + '"' : '';
+    const link = '<a' + style + ' href="' + esc(href) + '">' + esc(action) + ' <span aria-hidden="true">↗</span></a>';
     return '<article id="' + id + '"><h3>' + esc(title) + '</h3><p>' + esc(detail) + '</p>' + link + '</article>';
   }
   var quickStartHtml = quickStart.length
@@ -226,8 +227,11 @@ function renderReleaseSection(lang) {
     +     '<div class="qpx-section__body">' + body + '</div>'
     +     '<div class="qpx-builds">'
     +       '<article id="windows"><h3>Windows x64</h3><p>' + label('В архиве клиент, боты OpenTDM-X и руководства на русском и английском.', 'The archive includes the client, OpenTDM-X bots and guides in English and Russian.') + '</p>'
-    +         renderReleaseAction(lang, 'qpx-docs-cta qpx-docs-cta--release qpx-release__button') + '</article>'
-    +       channel('linux', 'Linux', 'TBA', label('Сборка для Linux появится позже.', 'A Linux build is planned.'))
+    +         renderReleaseAction(lang, downloadClass) + '</article>'
+    +       channel('linux', 'Linux x86_64', label('Скачать для Linux', 'Download for Linux'),
+              label('На GitHub выбери AppImage, Flatpak, пакет для своего дистрибутива или архив tar.gz. Там же найдёшь инструкцию по первому запуску.',
+                    'Choose an AppImage, Flatpak, distribution package or tar.gz archive on GitHub. The release page also covers first launch.'),
+              r.linuxHref, downloadClass)
     +       channel('betas', label('Бета-версии', 'Beta releases'), label('Все выпуски', 'All releases'),
               label('Тестовые сборки и списки изменений на GitHub.', 'Test builds and release notes on GitHub.'), r.betasHref)
     +       channel('source', label('Исходный код', 'Source code'), 'Q2PRO-X-Source',
@@ -426,31 +430,7 @@ function renderPreferenceBootstrap() {
     +     'u.searchParams.set("lang",saved);'
     +     'window.location.replace(u.toString());'
     +   '}catch(e){}})();</script>'
-    +   '<script>(function(){try{'
-    +     'var root=document.documentElement;'
-    +     'var mode=root.getAttribute("data-qpx-theme-mode")||"auto";'
-    +     'function resolveMode(v){return(v==="dark"||v==="light"||v==="auto"||v==="winter")?v:"winter";}'
-    +     'function resolved(v){'
-    +       'if(v==="winter")return "dark";if(v==="dark"||v==="light")return v;'
-    +       'var mq=window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)");'
-    +       'return mq&&mq.matches?"dark":"light";'
-    +     '}'
-    +     'function apply(v){'
-    +       'v=resolveMode(v);'
-    +       'root.setAttribute("data-qpx-theme-mode",v);'
-    +       'var actual=resolved(v);'
-    +       'root.setAttribute("data-qpx-theme",actual);'
-    +       'var meta=document.querySelector(\'meta[name="theme-color"]\');'
-    +       'if(meta)meta.setAttribute("content",actual==="light"?"#f4f7fc":"#0a0d15");'
-    +     '}'
-    +     'apply(mode);'
-    +     'if(window.matchMedia){'
-    +       'var mq=window.matchMedia("(prefers-color-scheme: dark)");'
-    +       'var onChange=function(){if((root.getAttribute("data-qpx-theme-mode")||"auto")==="auto")apply("auto");};'
-    +       'if(mq.addEventListener)mq.addEventListener("change",onChange);else if(mq.addListener)mq.addListener(onChange);'
-    +     '}'
-    +   '}catch(e){}})();</script>'
-;
+    +   require('./client-theme').bootstrap;
 }
 
 function renderPage(opts) {

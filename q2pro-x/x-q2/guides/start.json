@@ -1,0 +1,473 @@
+[
+  {
+    "id": "install",
+    "ru": {
+      "title": "Первая установка и обновление X-Q2",
+      "summary": "Подключи свою копию Quake II, проверь первый запуск и сохрани профиль при обновлении.",
+      "sections": [
+        {
+          "heading": "Подготовь игру и выбери архив",
+          "steps": [
+            "Для первой установки под Windows x64 возьми полный архив X-Q2 с пометкой win64.",
+            "Найди в своей установке Quake II файл baseq2\\PAK0.PAK. Игровые данные в архив X-Q2 не входят.",
+            "Закрой оба клиента. Извлеки папку X-Q2 целиком в отдельное место, где у тебя есть права на запись. Папки двух игр должны лежать отдельно."
+          ],
+          "tip": "Если X-Q2 уже установлен, переходи к разделу об обновлении."
+        },
+        {
+          "heading": "Подключи игровые файлы",
+          "steps": [
+            "В распакованной папке запусти X-Q2-Transfer.exe.",
+            "Оставь режим «Использовать общую папку игры без копирования ресурсов». Для чистого профиля оставь перенос настроек из Q2PRO-X выключенным.",
+            "Нажми «Выбрать папку игры…» и укажи папку, внутри которой лежит baseq2. Саму папку baseq2 выбирать не нужно.",
+            "Проверь путь и список изменений. Нажми «Применить…», подтверди действие и дождись завершения. Если изменений нет, закрой утилиту."
+          ],
+          "tip": "Пока используешь общие ресурсы, оставь исходную игру на месте. Личные файлы X-Q2 хранятся отдельно в x-q2-profile."
+        },
+        {
+          "heading": "Проверь первый запуск",
+          "steps": [
+            "Запусти X-Q2.exe. Сверь версию внизу главного экрана с версией своего архива.",
+            "Нажми на глобус у цифры 2 и выбери язык меню и консоли.",
+            "Открой «Играть → Игрок → Ник и оформление» и проверь, какое имя увидят другие игроки.",
+            "В «Настройки → Управление → Клавиши и бинды» проверь движение, прыжок и атаку."
+          ]
+        },
+        {
+          "heading": "Обнови установленный X-Q2",
+          "steps": [
+            "Уточни в описании выпуска, подходит ли архив update для установленной версии. Если твоя версия не указана, проверь инструкцию к полному архиву.",
+            "Закрой X-Q2 и X-Q2-Transfer. Сохрани копии папки x-q2-profile и файла alsoft.ini.",
+            "Для поддерживаемой версии распакуй содержимое update прямо в папку с X-Q2.exe и разреши замену файлов.",
+            "Запусти клиент и проверь новую версию, ник и звук. Повторный импорт из старой игры не требуется."
+          ],
+          "tip": "Если версии X-Q2.exe и X-Q2-Transfer.exe различаются, извлеки оба файла из одного комплекта."
+        }
+      ]
+    },
+    "en": {
+      "title": "Install or update X-Q2",
+      "summary": "Connect your copy of Quake II, check the first launch and keep your profile when updating.",
+      "sections": [
+        {
+          "heading": "Prepare the game and choose a package",
+          "steps": [
+            "For a first installation on 64-bit Windows, get the full X-Q2 archive marked win64.",
+            "Locate baseq2\\PAK0.PAK in your copy of Quake II. The X-Q2 archive does not include game data.",
+            "Close both clients. Extract the entire X-Q2 folder to a separate writable location alongside your existing game folder."
+          ],
+          "tip": "If you already have X-Q2 installed, skip to the update section."
+        },
+        {
+          "heading": "Connect your game files",
+          "steps": [
+            "Run X-Q2-Transfer.exe from the extracted folder.",
+            "Keep “Share game files in place” selected. For a fresh profile, leave the Q2PRO-X settings import unchecked.",
+            "Click “Select game folder…” and choose the folder that contains baseq2. Go up one level if you are inside baseq2.",
+            "Review the path and proposed changes. Click “Apply…”, confirm and wait for completion. If there are no changes, close the tool."
+          ],
+          "tip": "Keep the original game in place while sharing its assets. X-Q2 stores your personal files separately in x-q2-profile."
+        },
+        {
+          "heading": "Check the first launch",
+          "steps": [
+            "Run X-Q2.exe. Match the version at the bottom of the home screen to your archive.",
+            "Click the globe next to the 2 to choose the menu and console language.",
+            "Open Play → Player → Player identity and check the name other players will see.",
+            "Under Settings → Controls → Keys and binds, check your movement, jump and attack keys."
+          ]
+        },
+        {
+          "heading": "Update an existing installation",
+          "steps": [
+            "Check whether the release notes list your installed version as eligible for the update archive. If it is missing, check the full package instructions.",
+            "Close X-Q2 and X-Q2-Transfer. Back up the x-q2-profile folder and alsoft.ini.",
+            "For a supported version, extract the contents of the update archive directly into the folder containing X-Q2.exe. Allow files to be replaced.",
+            "Launch the client and check the new version, player name and sound. You can skip importing your old settings again."
+          ],
+          "tip": "If X-Q2.exe and X-Q2-Transfer.exe have different versions, extract both files from the same package."
+        }
+      ]
+    }
+  },
+  {
+    "id": "transfer",
+    "ru": {
+      "title": "Перенос настроек и профили модов",
+      "summary": "Выбери, где хранить игровые ресурсы, перенеси настройки Q2PRO-X и сохрани отдельные наборы клавиш для разных модов.",
+      "sections": [
+        {
+          "heading": "Выбери общую папку или отдельную копию",
+          "steps": [
+            "Закрой обе игры и открой X-Q2-Transfer.exe. Если меняешь только папку ресурсов, оставь перенос настроек выключенным.",
+            "Чтобы читать файлы из старой игры, выбери «Использовать общую папку игры без копирования ресурсов».",
+            "Для отдельной установки вместо общей папки выбери «Скопировать только базовые PAK» или «Скопировать все поддерживаемые ресурсы игры и модов».",
+            "Нажми «Выбрать папку игры…», укажи папку, внутри которой лежит baseq2, проверь изменения и нажми «Применить…»."
+          ],
+          "tip": "Общая папка даёт доступ к ресурсам. Настройки клиентов не синхронизируются. При переходе на копирование мастер отключает общую папку."
+        },
+        {
+          "heading": "Импортируй профиль Q2PRO-X",
+          "steps": [
+            "При закрытых клиентах открой X-Q2-Transfer.exe и выбери нужный режим работы с ресурсами.",
+            "Отметь «Перенести настройки, клавиши и избранное из Q2PRO-X». Укажи папку Q2PRO-X, в которой есть baseq2\\q2pro-x\\q2pro-x.cfg.",
+            "Проверь список замен и пропущенные бинды и алиасы. Повторный импорт заменит перечисленные файлы целиком.",
+            "Нажми «Применить…» и подтверди перенос. Резервные копии находятся в x-q2-import-backups.",
+            "Запусти X-Q2 и проверь ник, клавиши и «Играть → Серверы → Избранные серверы». Пароли введи заново."
+          ],
+          "tip": "Мастер пропускает произвольные скрипты, сторонние DLL, демо и пароли. Сохрани исходные файлы."
+        },
+        {
+          "heading": "Сохрани снимок перед изменением настроек",
+          "steps": [
+            "Войди в нужный мод и открой «Настройки → Конфиги → Профили модов». Выбери активный мод.",
+            "В разделе «Снимки текущих настроек» выбери свободную ячейку и нажми «Сохранить текущие настройки».",
+            "Задай понятное имя и подтверди сохранение. В снимок входят настройки клиента, привязки клавиш и локальные алиасы.",
+            "Для возврата к этому набору открой ячейку в том же моде и нажми «Загрузить сейчас»."
+          ],
+          "tip": "У каждого мода четыре снимка и четыре ссылки на файлы конфигов. Пункт «Сделать профилем по умолчанию» включает загрузку при входе в мод."
+        },
+        {
+          "heading": "Сохрани конфиг и открой его из меню",
+          "steps": [
+            "В консоли активного мода введи writeconfig mymatch. Выбирай свободное имя, чтобы сохранить предыдущий файл.",
+            "Открой папку своего мода в x-q2-profile и проверь, что в configs появился mymatch.cfg.",
+            "В «Профили модов → Файловые конфиги» открой свободную ячейку, нажми «Настроить» и укажи название и путь configs/mymatch.cfg.",
+            "Чтобы загрузить этот файл из консоли, введи exec configs/mymatch.cfg. Явный путь помогает, если файл с таким же именем есть в корне мода."
+          ],
+          "tip": "Для экспорта клавиш, изменённых настроек и алиасов используй writeconfig -b -m -a mymatch. Проверь содержимое перед передачей файла другим игрокам."
+        }
+      ]
+    },
+    "en": {
+      "title": "Transfer settings and manage mod profiles",
+      "summary": "Choose where to keep game assets, import Q2PRO-X settings and save different key layouts for each mod.",
+      "sections": [
+        {
+          "heading": "Share game files or copy them",
+          "steps": [
+            "Close both games and run X-Q2-Transfer.exe. Leave settings import unchecked if you only want to change the game data folder.",
+            "To read files from your old installation, select “Share game files in place”.",
+            "For a standalone installation, choose “Copy only the base packs” or “Copy all supported game and mod assets” instead.",
+            "Click “Select game folder…”, choose the folder containing baseq2, review the changes and click “Apply…”."
+          ],
+          "tip": "Sharing assets keeps each client’s settings separate. Switching to either copy option turns off folder sharing."
+        },
+        {
+          "heading": "Import your Q2PRO-X profile",
+          "steps": [
+            "With both clients closed, open X-Q2-Transfer.exe and choose how to handle game assets.",
+            "Check “Import Q2PRO-X settings, keys and favorites”. Select the Q2PRO-X folder containing baseq2\\q2pro-x\\q2pro-x.cfg.",
+            "Review the files to replace and check for skipped binds or aliases. A repeat import replaces the listed files in full.",
+            "Click “Apply…” and confirm. You can find the backups in x-q2-import-backups.",
+            "Launch X-Q2 and check your name, keys and Play → Servers → Favorite servers. Enter your passwords again."
+          ],
+          "tip": "The tool skips custom scripts, third-party DLLs, demos and passwords. Keep your original files."
+        },
+        {
+          "heading": "Take a snapshot before changing settings",
+          "steps": [
+            "Enter the mod and open Settings → Configs → Mod profiles. Select the active mod.",
+            "Under Current settings snapshots, pick an empty slot and select Save current settings.",
+            "Enter a recognizable name and confirm. A snapshot includes client settings, key bindings and local aliases.",
+            "To restore this setup, open the saved slot in the same mod and choose Load now."
+          ],
+          "tip": "Each mod has four snapshots and four slots for existing config files. Choose Make it the default profile to load a setup whenever you enter the mod."
+        },
+        {
+          "heading": "Save a config and open it from the menu",
+          "steps": [
+            "In the active mod’s console, type writeconfig mymatch. Pick a new name if you already have a file called mymatch.cfg.",
+            "Open the folder for your mod under x-q2-profile and check for mymatch.cfg in configs.",
+            "Under Mod profiles → Config files, open an empty slot, select Set it up and enter a name and the path configs/mymatch.cfg.",
+            "To load the file from the console, type exec configs/mymatch.cfg. The full relative path avoids a clash with a file of the same name in the mod’s root folder."
+          ],
+          "tip": "Use writeconfig -b -m -a mymatch to export key bindings, modified settings and aliases. Check the contents before sharing a config with other players."
+        }
+      ]
+    }
+  },
+  {
+    "id": "servers",
+    "ru": {
+      "title": "Серверы и избранное",
+      "summary": "Найди матч по карте, моду или нику, проверь пинг и сохрани сервер для следующей игры.",
+      "sections": [
+        {
+          "heading": "Найди подходящий матч",
+          "steps": [
+            "Открой «Играть → Серверы → Список серверов». Для поиска в интернете выбери вкладку q2servers.com и нажми «Обновить».",
+            "Введи в поиске часть названия сервера, мод, карту, адрес или ник игрока. Для примера попробуй q2dm1.",
+            "Включи «Скрыть пустые» и «Скрыть полные», если хочешь видеть матчи со свободными местами, где уже кто-то играет.",
+            "Нажми на заголовок «Пинг», чтобы отсортировать строки по задержке. Второй щелчок меняет порядок."
+          ],
+          "tip": "Для игры в одной локальной сети открой «Играть → Серверы → Локальная сеть» и нажми «Обновить»."
+        },
+        {
+          "heading": "Проверь сервер и подключись",
+          "steps": [
+            "Выбери строку и открой «Обзор». Сверь мод и карту.",
+            "Загляни во вкладки «Игроки» и «Правила». Чтобы обновить данные выбранного сервера, нажми пробел, когда фокус находится в списке.",
+            "Нажми «Подключиться». При управлении с клавиатуры выбери эту кнопку клавишей Tab и нажми Enter."
+          ],
+          "tip": "Enter выполняет действие выделенной кнопки. Если недавно переключал кнопки, проверь выделение перед нажатием."
+        },
+        {
+          "heading": "Сохрани сервер и вернись к нему",
+          "steps": [
+            "Выбери сервер в списке и нажми «В избранное».",
+            "В следующий раз открой «Играть → Серверы → Избранные серверы» и нажми «Обновить».",
+            "Если забыл сохранить сервер, найди его в «Играть → Серверы → Последние подключения» и добавь в избранное.",
+            "Чтобы убрать запись из списка, выбери сервер и нажми «Убрать из избранного»."
+          ]
+        },
+        {
+          "heading": "Подключись по известному адресу",
+          "steps": [
+            "Открой «Играть → Серверы → Подключиться по адресу».",
+            "В поле «Адрес» введи имя узла или IP. Если организатор указал порт, добавь его через двоеточие.",
+            "Нажми «Подключиться». Для хранения адресов вручную на этой же странице открой «Адресная книга»."
+          ],
+          "tip": "Если список серверов неожиданно пуст, проверь источник, очисти поиск и отключи фильтры. Источник по умолчанию задаётся в «Играть → Серверы → Фильтры и источники»."
+        }
+      ]
+    },
+    "en": {
+      "title": "Servers and favorites",
+      "summary": "Find a match by map, mod or player name, compare ping and save a server for your next game.",
+      "sections": [
+        {
+          "heading": "Find a match",
+          "steps": [
+            "Open Play → Servers → Server browser. For internet matches, select the q2servers.com tab and click Refresh.",
+            "Search for part of a server name, a mod, map, address or player name. Try q2dm1 as an example.",
+            "Enable Hide Empty and Hide Full to find games with players and room to join.",
+            "Click the Ping column header to sort by latency. Click again to reverse the order."
+          ],
+          "tip": "For games on your local network, open Play → Servers → Local network and click Refresh."
+        },
+        {
+          "heading": "Check the server and connect",
+          "steps": [
+            "Select a row and open Overview. Check the mod and map.",
+            "Look at the Players and Rules tabs. With the server list focused, press Space to refresh the selected server.",
+            "Click Connect. If you use the keyboard, press Tab until Connect is selected, then press Enter."
+          ],
+          "tip": "Enter activates the focused button. Check the highlight first if you have switched buttons."
+        },
+        {
+          "heading": "Save a server and find it again",
+          "steps": [
+            "Select the server in the list and click Add to Fav.",
+            "Next time, open Play → Servers → Favorite servers and click Refresh.",
+            "If you forgot to save a server, find it under Play → Servers → Recent servers and add it to your favorites.",
+            "To remove an entry, select the server and click Remove from Fav."
+          ]
+        },
+        {
+          "heading": "Connect using an address",
+          "steps": [
+            "Open Play → Servers → Direct connect.",
+            "Enter the hostname or IP in Address. If the organizer supplied a port, append it after a colon.",
+            "Click Connect. To keep a manual list of addresses, open Address book on the same page."
+          ],
+          "tip": "If the server list looks empty, check the source, clear your search and turn off filters. Set the default source under Play → Servers → Filters and sources."
+        }
+      ]
+    }
+  },
+  {
+    "id": "chat",
+    "ru": {
+      "title": "Чат, перевод и голосовая связь",
+      "summary": "Выбери язык интерфейса, переводи сообщения и настрой голосовую комнату для игры с друзьями.",
+      "sections": [
+        {
+          "heading": "Выбери язык и клавишу чата",
+          "steps": [
+            "На главном экране нажми на глобус рядом с цифрой 2. Выбери один из 11 языков или «Авто». Меню и консоль переключатся сразу.",
+            "Открой «Настройки → Управление → Клавиши и бинды». В разделе «Интерфейс» найди «Чат» и проверь назначенную клавишу.",
+            "В матче нажми клавишу чата, набери сообщение и нажми Enter, чтобы отправить его."
+          ]
+        },
+        {
+          "heading": "Прочитай сообщение на своём языке",
+          "steps": [
+            "Открой «Настройки → Дополнительно → Переводчик». В разделе «Входящие сообщения» включи «Автоматически», чтобы клиент определял исходный язык.",
+            "Когда в консоли видны нужные сообщения игроков, нажми «Перевести». Перевод появится на языке интерфейса.",
+            "Если исходный язык определился неверно, выключи «Автоматически», задай «Исходный язык» вручную и повтори перевод."
+          ],
+          "tip": "Пункт «Предлагать транслит» показывает текст латиницей. Для перевода исходящего сообщения используй код языка."
+        },
+        {
+          "heading": "Отправь перевод в общий или командный чат",
+          "steps": [
+            "Открой чат и начни сообщение с кода языка. Например, для польского набери /pl Доброе утро.",
+            "Для сообщения своей команде поставь -team после кода языка. Например, /pl -team Беру броню.",
+            "Нажми Enter один раз и дождись черновика. Проверь текст и при необходимости исправь его.",
+            "Нажми Enter ещё раз, чтобы отправить перевод."
+          ],
+          "tip": "Доступные коды перевода — /en, /ru, /sr, /pl, /de, /zh, /it, /es, /pt, /br и /tr."
+        },
+        {
+          "heading": "Настрой микрофон и передачу голоса",
+          "steps": [
+            "Открой «Настройки → Звук и голос → Вывод и громкость». Убедись, что в поле «Звуковой движок» выбран OpenAL. Он нужен для передачи и приёма голоса.",
+            "На странице «Звук и голос → Голос и микрофон» установи «Да» для пунктов «Голосовой чат включён» и «Микрофон включён».",
+            "В пункте «Микрофон…» выбери устройство. Значение (default) использует микрофон Windows по умолчанию.",
+            "Для разговора по нажатию выбери «Режим передачи → Кнопка разговора». В пункте «Клавиша PTT» назначь клавишу и удерживай её, пока говоришь.",
+            "Если предпочитаешь активацию голосом, выбери этот режим и настрой «Порог VAD», чтобы микрофон не срабатывал от фонового шума."
+          ]
+        },
+        {
+          "heading": "Войди в комнату",
+          "steps": [
+            "На странице «Голос и микрофон» выбери «Режим комнаты → Сервер» и подключись к игровому серверу. У каждого сервера своя комната.",
+            "Если нужна отдельная комната, выбери «Ручной». В поле «Имя ручной комнаты» введи то же название, что и у друзей.",
+            "Нажми «Войти в комнату». Если собеседников не слышно, проверь «Громкость приёма» и выключи «Заглушить входящие».",
+            "Когда закончишь разговор, нажми «Покинуть комнату»."
+          ]
+        }
+      ]
+    },
+    "en": {
+      "title": "Chat, translation and voice",
+      "summary": "Choose your interface language, translate messages and set up a voice room for games with friends.",
+      "sections": [
+        {
+          "heading": "Choose a language and a chat key",
+          "steps": [
+            "Click the globe next to the 2 on the home screen. Choose one of 11 languages or Auto. The menu and console switch immediately.",
+            "Open Settings → Controls → Keys and binds. Find Chat under Interface and check its key binding.",
+            "During a match, press your chat key, type a message and press Enter to send it."
+          ]
+        },
+        {
+          "heading": "Read messages in your language",
+          "steps": [
+            "Open Settings → Advanced → Translator settings. Under Incoming messages, enable Automatic detection to identify the source language.",
+            "When the player messages you want to read are visible in the console, click Translate. The translation appears in your interface language.",
+            "If detection gets the language wrong, disable Automatic detection, set Source language manually and translate again."
+          ],
+          "tip": "Preview transliteration shows text in Latin letters. To translate an outgoing message, use a language code."
+        },
+        {
+          "heading": "Send a translated message to everyone or your team",
+          "steps": [
+            "Open chat and start with a language code. For example, type /pl Good morning for Polish.",
+            "To send a team message, place -team after the language code. Try /pl -team Taking armor.",
+            "Press Enter once and wait for the draft. Review the text and edit it if necessary.",
+            "Press Enter again to send the translation."
+          ],
+          "tip": "Available language codes are /en, /ru, /sr, /pl, /de, /zh, /it, /es, /pt, /br and /tr."
+        },
+        {
+          "heading": "Set up your microphone and transmit mode",
+          "steps": [
+            "Open Settings → Sound and Voice → Output and volume. Check that Sound engine is set to OpenAL. Voice requires it for both sending and receiving audio.",
+            "Return to Sound and Voice → Voice and microphone. Turn on Voice chat enabled and Microphone enabled.",
+            "Choose your input under Mic device. The (default) option follows the Windows default microphone.",
+            "For push-to-talk, set Transmit mode to push-to-talk and assign a PTT key. Hold it while speaking.",
+            "If you prefer voice activation, choose that mode and adjust VAD threshold to keep background noise from opening the mic."
+          ]
+        },
+        {
+          "heading": "Join a room",
+          "steps": [
+            "On the Voice and microphone page, set Room mode to server and connect to a game server. Each server has its own room.",
+            "For a separate room, choose manual. In Manual room name, enter the same name as your friends.",
+            "Select Join room. If you cannot hear anyone, check Receive volume and turn off Deafen.",
+            "Select Leave room when you finish talking."
+          ]
+        }
+      ]
+    }
+  },
+  {
+    "id": "interface",
+    "ru": {
+      "title": "Интерфейс, темы и поиск настроек",
+      "summary": "Подбери оформление, сохрани масштаб HUD при смене разрешения и найди нужную настройку по названию или описанию.",
+      "sections": [
+        {
+          "heading": "Выбери тему меню и браузеров",
+          "steps": [
+            "На главном экране открой «Пресеты → Темы оформления».",
+            "Выбери категорию, например «Полярное небо» или «Ночной город», затем одну из тем. Всего доступно 100 тем.",
+            "Проверь цвета в меню и в списке серверов. Чтобы вернуть исходную палитру, выбери «X-Q2 по умолчанию» на странице тем."
+          ]
+        },
+        {
+          "heading": "Подстрой интерфейс под разрешение",
+          "steps": [
+            "Вернись к разрешению, при котором ты настроил расположение HUD.",
+            "Открой «Настройки → Интерфейс → Масштаб и консоль → Размер и компоновка».",
+            "Нажми «Принять текущее разрешение за основу». Проверь, что включено «Подстраивать интерфейс под разрешение».",
+            "Выбери другое разрешение в «Настройки → Видео → Экран и разрешение». Проверь размер меню, консоли и панелей HUD."
+          ],
+          "tip": "Чтобы передвинуть отдельную панель, открой «Настройки → HUD и прицел → Редактор HUD»."
+        },
+        {
+          "heading": "Найди пункт меню",
+          "steps": [
+            "Щёлкни по строке поиска в меню или нажми Ctrl+F. Если поле скрыто, включи «Настройки → Интерфейс → Язык, меню и темы → Поиск по меню».",
+            "Введи часть названия на русском или английском. Например, попробуй «прицел» или crosshair.",
+            "Выбери результат стрелками вверх и вниз и нажми Enter. Чтобы закрыть поиск без перехода, нажми Esc."
+          ]
+        },
+        {
+          "heading": "Проверь переменную в браузере CVar",
+          "steps": [
+            "Открой «Настройки → Браузеры → Браузер CVar» и нажми «Открыть браузер CVar…».",
+            "Введи часть имени или слово из описания. Например, r_shadows и gl_shadows ведут к одной настройке теней.",
+            "Прочитай карточку и запомни текущее значение. Нажми звезду рядом с переменной, чтобы добавить её в избранное.",
+            "Для изменения нажми «В консоль». После имени поставь пробел, введи допустимое значение из карточки и нажми Enter."
+          ],
+          "tip": "Если тебе нужно только скопировать справку, выбери строку и нажми Ctrl+C. Можно выделить мышью отдельный фрагмент карточки."
+        }
+      ]
+    },
+    "en": {
+      "title": "Interface, themes and settings search",
+      "summary": "Choose a color scheme, keep your HUD scaled across resolutions and find a setting by name or description.",
+      "sections": [
+        {
+          "heading": "Choose a theme for menus and browsers",
+          "steps": [
+            "On the home screen, open Presets → Interface themes.",
+            "Select a category such as Polar skies or Night city, then pick a theme. There are 100 themes in total.",
+            "Check the colors in the menu and the server browser. To restore the original palette, select X-Q2 default on the themes page."
+          ]
+        },
+        {
+          "heading": "Scale the interface across resolutions",
+          "steps": [
+            "Switch back to the resolution you used to arrange your HUD.",
+            "Open Settings → Interface → Scale and console → Size & layout.",
+            "Select Use current resolution as reference. Check that Scale interface with resolution is on.",
+            "Choose another resolution under Settings → Video → Display and resolution. Check the size of the menu, console and HUD panels."
+          ],
+          "tip": "To move a single panel, open Settings → HUD and aim → HUD editor."
+        },
+        {
+          "heading": "Find a menu item",
+          "steps": [
+            "Click the menu search field or press Ctrl+F. If the field is hidden, enable Settings → Interface → Language, menus and themes → Menu search.",
+            "Enter part of a name in English or Russian. Try crosshair or прицел.",
+            "Use the up and down arrows to select a result and press Enter. Press Esc to close the search without opening a page."
+          ]
+        },
+        {
+          "heading": "Look up a setting in the CVar browser",
+          "steps": [
+            "Open Settings → Browsers → CVar browser and select Open cvar browser…",
+            "Type part of a variable name or a word from its description. For example, r_shadows and gl_shadows both lead to the same shadow setting.",
+            "Read the reference card and note the current value. Click the star next to the variable to add it to your favorites.",
+            "To change the setting, select Console. After the variable name, type a space and a valid value from the card, then press Enter."
+          ],
+          "tip": "To copy the reference text, select a row and press Ctrl+C. You can also drag across part of a card to copy just that passage."
+        }
+      ]
+    }
+  }
+]

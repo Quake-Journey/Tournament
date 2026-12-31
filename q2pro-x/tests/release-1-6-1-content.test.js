@@ -258,7 +258,12 @@ test('release action resolves to a real archive or a safe status modal', () => {
       assert.equal(archiveUrl, 'https://github.com/Quake-Journey/Q2PRO-X-Updates/releases/download/v1.6.2-hf3/q2pro-x-1.6.2-hf3.zip');
       assert.ok(html.includes('href="https://github.com/Quake-Journey/Q2PRO-X-Updates/releases"'));
       assert.ok(html.includes('href="https://github.com/Quake-Journey/Q2PRO-X-Source"'));
-      assert.match(html, /id="linux"><h3>Linux<\/h3>[^]*?>TBA<\/span>/);
+      const linux = html.split('<article id="linux">')[1].split('</article>')[0];
+      assert.ok(html.includes(lang === 'ru' ? 'Клиент для Windows и Linux' : 'Client for Windows and Linux'));
+      assert.ok(linux.includes('href="https://github.com/q2trek/Q2PRO-X-Linux/releases"'));
+      assert.ok(linux.includes(lang === 'ru' ? 'Скачать для Linux' : 'Download for Linux'));
+      assert.doesNotMatch(linux, /TBA|<a[^>]*\sdownload\b|\.exe\b/);
+      assert.ok(html.includes(lang === 'ru' ? 'Как запустить в Windows' : 'Getting started on Windows'));
       assert.ok(!html.includes('data-qpx-sources hidden'));
       assert.doesNotMatch(visibleText(html), /\b(?:NaN|undefined)\b/);
       for (const shot of require('../screenshots-162.json')) {

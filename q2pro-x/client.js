@@ -82,7 +82,6 @@ const JS = `
   /* ─────────── LANG SWITCH ─────────── */
 
   var LANG_KEY = 'qpx_lang';
-  var THEME_COOKIE = 'qpx_theme';
 
   function setLang(lang) {
     try { localStorage.setItem(LANG_KEY, lang); } catch (e) {}
@@ -98,66 +97,6 @@ const JS = `
       if (lang) setLang(lang);
     });
   });
-
-  /* ─────────── THEME SWITCH ─────────── */
-
-  var root = document.documentElement;
-  var themeSelects = Array.prototype.slice.call(document.querySelectorAll('[data-qpx-theme-select]'));
-  var themeMq = window.matchMedia ? window.matchMedia('(prefers-color-scheme: dark)') : null;
-
-  function setCookie(name, value, maxAgeSeconds) {
-    var cookie = name + '=' + encodeURIComponent(value) + '; Path=/; SameSite=Lax';
-    if (maxAgeSeconds) cookie += '; Max-Age=' + String(maxAgeSeconds);
-    document.cookie = cookie;
-  }
-
-  function resolveThemeMode(mode) {
-    mode = String(mode || '').toLowerCase();
-    return (mode === 'dark' || mode === 'light' || mode === 'auto' || mode === 'winter') ? mode : 'winter';
-  }
-
-  function resolveThemeActual(mode) {
-    mode = resolveThemeMode(mode);
-    if (mode === 'winter') return 'dark';
-    if (mode === 'dark' || mode === 'light') return mode;
-    return themeMq && themeMq.matches ? 'dark' : 'light';
-  }
-
-  function applyTheme(mode, persist) {
-    mode = resolveThemeMode(mode);
-    var actual = resolveThemeActual(mode);
-    root.setAttribute('data-qpx-theme-mode', mode);
-    root.setAttribute('data-qpx-theme', actual);
-    var meta = document.querySelector('meta[name="theme-color"]');
-    if (meta) meta.setAttribute('content', actual === 'light' ? '#f4f7fc' : '#0a0d15');
-    themeSelects.forEach(function (sel) { sel.value = mode; });
-    if (persist) {
-      setCookie(THEME_COOKIE, mode, 31536000);
-      var url = new URL(location.href);
-      if (url.searchParams.has('theme')) {
-        url.searchParams.set('theme', mode);
-        history.replaceState(history.state, '', url);
-      }
-    }
-  }
-
-  themeSelects.forEach(function (sel) {
-    sel.addEventListener('change', function () {
-      applyTheme(sel.value, true);
-    });
-  });
-
-  if (themeMq) {
-    var onThemeChange = function () {
-      if (resolveThemeMode(root.getAttribute('data-qpx-theme-mode')) === 'auto') {
-        applyTheme('auto', false);
-      }
-    };
-    if (themeMq.addEventListener) themeMq.addEventListener('change', onThemeChange);
-    else if (themeMq.addListener) themeMq.addListener(onThemeChange);
-  }
-
-  applyTheme(root.getAttribute('data-qpx-theme-mode'), false);
 
   /* ─────────── MOBILE NAV TOGGLE ─────────── */
 

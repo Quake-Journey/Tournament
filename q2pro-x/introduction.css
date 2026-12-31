@@ -148,9 +148,8 @@ html[data-qpx-theme="light"] .qpx-intro h1 { background-image:linear-gradient(#9
 .qpx-builds article { display:flex; flex-direction:column; padding:20px; border:1px solid var(--qpx-border-mid); background:var(--qpx-surface-0); border-radius:14px; scroll-margin-top:160px; }
 .qpx-builds h3 { font-size:1.15rem; line-height:1.3; color:var(--qpx-text-strong); margin:0; }
 .qpx-builds p { color:var(--qpx-text-muted); line-height:1.5; margin:10px 0 18px; }
-.qpx-builds a, .qpx-build-pending { align-self:flex-start; margin-top:auto; font-size:.94rem; font-weight:700; line-height:1.35; }
+.qpx-builds a { align-self:flex-start; margin-top:auto; font-size:.94rem; font-weight:700; line-height:1.35; }
 .qpx-builds a:not(.qpx-docs-cta) { color:var(--qpx-link); text-underline-offset:4px; }
 .qpx-builds .qpx-docs-cta { display:inline-flex; align-items:center; justify-content:center; min-width:0; max-width:100%; min-height:44px; padding:10px 12px; text-align:center; white-space:normal; }
-.qpx-build-pending { color:var(--qpx-text-muted); letter-spacing:.12em; }
 @media (max-width:1080px) { .qpx-builds { grid-template-columns:repeat(2,minmax(0,1fr)); } }
 @media (max-width:580px) { .qpx-builds { grid-template-columns:1fr; gap:10px; } .qpx-builds article { padding:16px; } .qpx-builds p { margin:6px 0 12px; } }

@@ -1,0 +1,69 @@
+/* The shared site palette sets colors for text, controls and chapter backgrounds.
+   The game captures and the title over the arena keep their original contrast. */
+:root {
+  --bg:var(--qpx-bg-mid);
+  --card:var(--qpx-theme-select-bg);
+  --line:var(--qpx-border-mid);
+  --ink:var(--qpx-text-strong);
+  --dim:var(--qpx-text-muted);
+  --gold:var(--qpx-link);
+  --accent:var(--qpx-accent);
+}
+html[data-qpx-theme="light"]{color-scheme:light}
+header,#sections.open{background:var(--qpx-header-bg);border-color:var(--qpx-header-border)}
+header{box-shadow:0 6px 26px var(--qpx-shadow)}
+.top{gap:clamp(12px,2vw,28px)}
+#sections{gap:clamp(14px,1.8vw,28px)}
+#sections a{color:var(--qpx-text);border-color:var(--line)}
+#sections a:hover,footer a:hover,.reader-tools a:hover,.read:hover,.docx:hover{color:var(--qpx-link-hover)}
+.appearance,.appearance label{display:flex;align-items:center;gap:8px;color:var(--qpx-text-soft);font-size:14px}
+.appearance select,.appearance .qpx-bells,.lang,.reader-tools .square,#hamburger,footer .square{
+  color:var(--qpx-text);background:var(--qpx-theme-select-bg);border:1px solid var(--qpx-border-mid);border-radius:6px
+}
+.appearance select{font:inherit;height:38px;cursor:pointer;padding:0 7px}
+[data-qpx-theme-mode="winter"] .appearance .qpx-bells{height:38px;width:38px;justify-content:center;padding:0;font:18px/1 'Segoe UI',sans-serif}
+.appearance .qpx-bells span{display:none}
+.appearance select:focus-visible{outline:2px solid var(--qpx-accent);outline-offset:3px}
+#hamburger:hover,.appearance select:hover,footer .square:hover,.reader-tools .square:hover{border-color:var(--qpx-accent)}
+.lang a{color:var(--qpx-text-muted)}
+.lang a[aria-current],.lang a:hover{color:var(--qpx-text-strong);background:var(--qpx-surface-2)}
+.hero{--gold:#ffac52;--accent:#ff932e;color:#fff}
+.stats{background:var(--qpx-surface-1)}
+.stats a{border-color:var(--line)}
+.chapter{border-color:var(--line);background:transparent}
+.chapter:nth-child(even),.world{background:var(--qpx-surface-0)}
+.chapters nav a,.options button,.codes button{background:var(--qpx-surface-1);color:var(--qpx-text);border-color:var(--line)}
+.chapters nav a:hover,.options button[aria-pressed=true],.codes button[aria-pressed=true]{
+  background:var(--qpx-surface-2);color:var(--qpx-text-strong);border-color:var(--qpx-accent)
+}
+.options button[aria-pressed=true],.codes button[aria-pressed=true]{box-shadow:inset 0 -3px var(--qpx-accent)}
+.options button:hover,.codes button:hover,.search:focus-within{border-color:var(--qpx-accent)}
+.feature p,.intro,details p,.topic span,.grid figcaption p,.copy>aside{color:var(--qpx-text)}
+.copy>aside{border-color:var(--accent)}
+.showcase>.zoom,.grid .zoom,.compare{box-shadow:0 8px 26px var(--qpx-shadow),0 0 0 1px var(--qpx-border-soft)}
+.example{background:var(--qpx-surface-inset);border-color:var(--line);box-shadow:none}
+.exchange,.shelf h3,.search,.reader-tools,dialog{border-color:var(--line)}
+.sample-label,.exchange code,.topic a,.search input,.reader-tools a,footer b{color:var(--qpx-text)}
+.exchange strong{color:#b6edc2}
+.before,.after{color:#fff}
+dialog,.reader-tools{background:var(--qpx-theme-select-bg)}
+#reader iframe{background:var(--qpx-bg-mid)}
+footer{background:var(--qpx-bg-bottom);color:var(--dim)}
+html[data-qpx-theme="light"] .exchange strong{color:#205d35}
+html[data-qpx-theme="light"] .skip{color:white}
+html[data-qpx-theme="light"] .hero .square,html[data-qpx-theme="light"] .expand{color:white}
+html[data-qpx-theme="light"] :is(button,a,input):focus-visible{outline-color:var(--accent)}
+.qpx-snow{z-index:8}
+@media(min-width:931px) and (max-width:1110px){
+  .appearance label span{display:none}
+  .appearance select{width:93px;padding:0 4px;font-size:13px}
+  .client-switch{width:208px}
+  #sections{gap:12px}
+  .top{gap:12px}
+  .lang a{padding:0 8px}
+}
+@media(max-width:930px){
+ .appearance{padding:14px 5%;border-top:1px solid var(--line);gap:14px}
+ .appearance label{flex:1;justify-content:space-between}
+ #sections.open{max-height:calc(100dvh - 68px);overflow:auto;gap:0}
+}

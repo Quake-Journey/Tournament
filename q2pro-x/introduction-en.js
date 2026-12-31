@@ -70,7 +70,7 @@ module.exports = function introduceEnglish(c) {
   c.release.sectionTitle.en = 'Install Q2PRO-X';
   c.release.sectionSummary.en = 'Windows x64 · Requires original Quake II game data';
   c.release.sectionBody.en = ['The archive contains the client, OpenTDM-X bots and guides. Extract it into an existing Quake II or Q2PRO-X installation.'];
-  c.release.quickStartTitle.en = 'How to start';
+  c.release.quickStartTitle.en = 'Getting started on Windows';
   c.release.quickStartSummary.en = 'After installation, choose a server, the campaign or a bot game from the main menu.';
   c.release.quickStartSteps.en = [
     {title:'1. Find your Quake II folder',text:'It must contain a baseq2 directory with the original game data. Back up any personal configurations before updating.'},

@@ -75,8 +75,29 @@ function pickThemeFromRequest(req) {
   return content.defaultTheme;
 }
 
+function pageTheme(req, res) {
+  const theme = pickThemeFromRequest(req);
+  if (req.query && Object.prototype.hasOwnProperty.call(req.query, THEME_PARAM)) {
+    res.append('Set-Cookie', THEME_COOKIE + '=' + encodeURIComponent(theme) +
+      '; Max-Age=31536000; Path=/; SameSite=Lax');
+  }
+  return theme;
+}
+
 function attachQ2proxRoutes(app) {
   console.log('[q2pro-x] attachQ2proxRoutes called');
+  app.get('/x-q2', function (req, res) {
+    const lang = pickLangFromRequest(req);
+    const client = require('./x-q2');
+    const render = req.query.view === 'changes' ? client.historyPage : client.page;
+    res.set('Cache-Control', 'no-store').type('html').send(render(lang, pageTheme(req, res)));
+  });
+  app.get('/x-q2/guides/:lang/:id', function (req, res) {
+    const html = require('./x-q2').guide(req.params.lang, req.params.id, req.query.preview === '1', pageTheme(req, res));
+    if (!html) return res.sendStatus(404);
+    res.set('Cache-Control', 'private, no-store').type('html').send(html);
+  });
+
   app.get('/q2pro-x/changes', function (req, res) {
     res.setHeader('Cache-Control', 'no-cache');
     res.type('html').send(require('./changes-render')(pickThemeFromRequest(req), pickLangFromRequest(req)));
@@ -163,12 +184,7 @@ function attachQ2proxRoutes(app) {
   app.get('/q2pro-x', function (req, res) {
     try {
       var lang = pickLangFromRequest(req);
-      var theme = pickThemeFromRequest(req);
-      if (req.query && Object.prototype.hasOwnProperty.call(req.query, THEME_PARAM)) {
-        res.append('Set-Cookie',
-          THEME_COOKIE + '=' + encodeURIComponent(theme) +
-          '; Max-Age=31536000; Path=/; SameSite=Lax');
-      }
+      var theme = pageTheme(req, res);
       var html = renderPage({ lang: lang, theme: theme });
       res.set('Cache-Control', 'no-store');
       res.type('text/html; charset=utf-8').send(html);

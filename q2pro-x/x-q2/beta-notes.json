@@ -1,0 +1,796 @@
+{
+  "0.6": {
+    "date": "2026-12-30",
+    "ru": [
+      {
+        "title": "Графика и производительность",
+        "items": [
+          "В Vulkan ускорена отрисовка моделей, их контуров и проекционных теней. Клиент повторно использует вершины и результаты расчёта неизменившихся поз. Для видеокарт с ограниченной памятью сохранён запасной способ отрисовки.",
+          "Ускорены проверки освещения на неподвижных участках карты и расчёт видимости значков предметов.",
+          "Оптимизированы Bloom, резкость и сведение изображения. При выключенном Bloom Vulkan пропускает запись дополнительного буфера свечения.",
+          "Сокращены лишние ожидания между CPU и GPU. Автоматический выбор числа кадров в работе реагирует на устойчивую нагрузку. Краткие скачки времени кадра реже вызывают смену режима. Сохранился ручной выбор одного или двух кадров.",
+          "В EGL с ANGLE и Direct3D 11 часть шейдеров карты прогревается при загрузке. Это уменьшает риск паузы при первом появлении таких поверхностей в кадре.",
+          "В Vulkan открытие главного меню больше не ждёт завершения проверки дополнительного модуля Frame Warp."
+        ]
+      },
+      {
+        "title": "Формат цвета",
+        "items": [
+          "В «Настройки → Видео → Экран и разрешение → Формат цвета» у WGL и Vulkan общая настройка. По умолчанию выбран вариант «Как на рабочем столе». При глубине от 10 бит на канал и поддержке со стороны драйвера используется RGB10A2. В остальных случаях выбирается RGB8.",
+          "Можно вручную выбрать 8 или 10 бит на канал. Это режимы SDR. В настройках отображается фактический формат. Работают оба имени переменной — r_colorbits и gl_colorbits."
+        ]
+      },
+      {
+        "title": "NVIDIA Reflex и диагностика",
+        "items": [
+          "Изменён порядок ожидания кадра при включённом Reflex. Ожидание по возможности совмещается с завершением предыдущего кадра на GPU. Режимы «Вкл» и «Вкл + Boost» по-прежнему доступны на совместимых системах в Vulkan.",
+          "В клиент добавлена экспериментальная поддержка NVIDIA Reflex 2 Frame Warp. Она позволяет учесть более позднее движение мыши при повороте камеры. Оружие и интерфейс рисуются отдельно. Функция выключена по умолчанию. В оба тестовых архива дополнительный модуль Frame Warp не входит. Без него эта опция неактивна, обычный Reflex работает независимо.",
+          "Встроенная диагностика Vulkan показывает по проходам, сколько кадров находилось в работе, а также время этапов CPU, вывод кадра, количество вызовов отрисовки, объём геометрии и нагрузку шейдеров карты при наличии нужных счётчиков.",
+          "Добавлен замер от последнего опроса ввода до завершения работы GPU над тем же кадром, в том числе при выключенном Reflex. Этот интервал не включает физическую задержку мыши и экрана."
+        ]
+      },
+      {
+        "title": "Интерфейс и HUD",
+        "items": [
+          "При смене разрешения меню, консоль, HUD, окна и оверлеи автоматически подстраиваются под доступную область экрана. Ручные значения масштаба и положения сохраняются.",
+          "В «Настройки → Интерфейс → Масштаб и консоль → Размер и компоновка» появились «Подстраивать интерфейс под разрешение» и «Принять текущее разрешение за основу». Автоподстройка включена по умолчанию.",
+          "Исправлено расхождение координат панелей LagHax и Render в редакторе и в игре. При раскрытии строк предсказания панели расходятся, если на экране хватает места. Уточнено позиционирование индикатора производительности, командного HUD OpenTDM и таймеров демо.",
+          "Текстовые метки draw при пересечении с панелями HUD сдвигаются в свободную область без изменения сохранённых координат."
+        ]
+      },
+      {
+        "title": "Таблицы счёта модов",
+        "items": [
+          "Клиент распознаёт таблицу по структуре строк и расположению полей. Изменение порядка столбцов, их названий или передача отдельных ячеек больше не требуют точного совпадения заголовка с шаблоном.",
+          "Поддерживаются таблицы до 16 столбцов. Известные подписи переводятся, незнакомые сохраняются. В расширенной таблице OpenFFA отдельно показаны нанесённый и полученный урон.",
+          "У зрителей отдельная секция. Когда на сервере одни наблюдатели, пустая шапка игроков скрывается. Исправлена подсветка своей строки при наличии номера места или отметки разминки.",
+          "Для сложной многострочной разметки сохраняются координаты сервера. У сгруппированных строк появилась контрастная подложка с тенью."
+        ]
+      },
+      {
+        "title": "Браузер CVar, консоль и перенос настроек",
+        "items": [
+          "Обновлены описания переменных и команд, включая настройки OpenTDM-X Beta 19. Справка учитывает смену мода и доступность функций. Поиск понимает общие имена r_* и совместимые имена gl_*.",
+          "Убраны устаревшие и недоступные записи. Transfer пропускает снятые с поддержки настройки, а выполнение старых конфигов не создаёт их заново. При копировании карточки скрываются значения приватных переменных.",
+          "В FAQ теперь 135 вопросов. Добавлены темы про оформление браузеров, анимацию, Reflex, Frame Warp, Anti-Lag 2, джампады и снимки экрана. Исправлены перекрытие текста и выбор строк мышью.",
+          "Исправлен разбор r_texture_formats. Значение jpg больше не появляется в браузере как отдельная переменная."
+        ]
+      },
+      {
+        "title": "Запуск и аварийные отчёты",
+        "items": [
+          "Клиент больше не создаёт и не обновляет при обычной работе временный файл X-Q2_Session-*.txt.",
+          "При необработанном исключении или критической ошибке клиент пытается сохранить минидамп Windows рядом с X-Q2.exe или во временной папке. Сохраняется настройка sys_disablecrashdump. Автоматической отправки нет.",
+          "Обновлены сведения о компонентах FFmpeg и LiveKit в THIRD_PARTY_XQ2.txt. Файлы лицензий отдельного HDR-плагина в комплект не входят."
+        ]
+      }
+    ],
+    "en": [
+      {
+        "title": "Graphics and performance",
+        "items": [
+          "Vulkan renders models, outlines and projected shadows more efficiently by reusing vertices and unchanged poses. A fallback is available for graphics cards with limited memory.",
+          "Light checks on static map geometry and visibility tests for item icons are faster.",
+          "Bloom, sharpening and final compositing use fewer operations. With Bloom off, Vulkan skips the extra glow buffer write.",
+          "Vulkan reduces unnecessary waits between the CPU and GPU. Automatic frame scheduling responds to sustained load and is less likely to switch modes after short spikes. You can still select one or two frames in flight manually.",
+          "EGL with ANGLE and Direct3D 11 warms up map shaders during loading to reduce stalls when a surface first appears.",
+          "Vulkan can display the main menu while the optional Frame Warp module is being checked."
+        ]
+      },
+      {
+        "title": "Color format",
+        "items": [
+          "WGL and Vulkan now share Settings → Video → Display and resolution → Color format. Match desktop is the default. It selects RGB10A2 when the display is set to at least 10 bits per channel and the driver supports it. Otherwise it selects RGB8.",
+          "You can select 8 or 10 bits per channel manually. Both are SDR modes. The menu displays the active format. Both r_colorbits and gl_colorbits work."
+        ]
+      },
+      {
+        "title": "NVIDIA Reflex and diagnostics",
+        "items": [
+          "With Reflex enabled, Vulkan overlaps its wait with the previous frame’s GPU work when possible. On and On + Boost remain available on compatible systems.",
+          "The client adds experimental support for NVIDIA Reflex 2 Frame Warp. It can apply later mouse movement to the camera while keeping the weapon and interface separate. It is off by default. Neither test archive includes the optional Frame Warp module. Its controls stay disabled without the module. Standard Reflex works independently.",
+          "Vulkan diagnostics now report frames in flight for each run, CPU stage timing, presentation time, draw calls, geometry traffic and map shader workload where hardware counters are available.",
+          "A new metric measures the interval from the last input poll to GPU completion for the same frame, including when Reflex is off. This excludes the physical latency of the mouse and display."
+        ]
+      },
+      {
+        "title": "Interface and HUD",
+        "items": [
+          "Menus, the console, HUD, windows and overlays adapt to the available display area after a resolution change. Manual scale and position settings are preserved.",
+          "The interface layout settings now include Scale interface with resolution and Use current resolution as reference. Automatic scaling is on by default.",
+          "LagHax and Render positions now agree in the editor and in game. When prediction rows expand, the panels move apart if there is enough room. Positioning has also been adjusted for the performance indicator, the OpenTDM team HUD and demo timers.",
+          "Text labels created with draw move clear of HUD panels without overwriting their saved coordinates."
+        ]
+      },
+      {
+        "title": "Mod scoreboards",
+        "items": [
+          "The client recognizes tables by row structure and cell positions. It can handle reordered or renamed columns and separately positioned cells without requiring an exact header match.",
+          "Tables can have up to 16 columns. Known labels are translated and custom labels remain visible. Extended OpenFFA scoreboards show damage dealt and damage taken separately.",
+          "Spectators have a separate section. An empty player heading disappears when everyone is spectating. Your row stays highlighted with a rank or warmup tag.",
+          "Complex layouts keep server coordinates. Grouped lines get a contrasting background and shadow."
+        ]
+      },
+      {
+        "title": "CVar browser, console and settings transfer",
+        "items": [
+          "Updated variable and command descriptions include OpenTDM-X Beta 19 settings. Help reflects the active mod and available features. Search recognizes common r_* names and compatible gl_* names.",
+          "Obsolete and unavailable entries have been removed. Transfer skips retired settings and running old configs no longer recreates them. Copied cards omit private variable values.",
+          "The FAQ now contains 135 questions covering topics such as browser themes, animation, Reflex, Frame Warp, Anti-Lag 2, jump pads and screenshots. Fixed overlapping text and mouse selection in FAQ rows.",
+          "Corrected r_texture_formats parsing. The jpg option no longer appears as a separate variable."
+        ]
+      },
+      {
+        "title": "Startup and crash reports",
+        "items": [
+          "The client no longer creates or updates a temporary X-Q2_Session-*.txt during normal operation.",
+          "On an unhandled exception or fatal error, the client tries to save a Windows minidump alongside X-Q2.exe or in the temporary folder. The sys_disablecrashdump setting still applies. Nothing is sent automatically.",
+          "Updated FFmpeg and LiveKit notices in THIRD_PARTY_XQ2.txt. The package excludes license files for the separate HDR plugin."
+        ]
+      }
+    ]
+  },
+  "0.5-hf3": {
+    "date": "2026-12-30",
+    "ru": [
+      {
+        "title": "Меню модов и браузер серверов",
+        "items": [
+          "В OpenTDM, OpenTDM-X и OpenFFA интерактивное окно получило отдельную шапку «Меню мода» с названием мода. Под ней виден заголовок открытого раздела.",
+          "У пунктов меню появились объёмные кнопки, тени, значки и подсветка при наведении. Длинные списки прокручиваются, а фон остаётся читаемым даже при cl_menu_alpha 0. Окно открывается поверх HUD.",
+          "При переходе из q2servers в «Избранное» во время обновления запоздалые ответы больше не добавляют в избранное посторонние серверы. Серверы на одном IP с разными портами учитываются отдельно.",
+          "Автоматический поиск серверов в локальной сети запускается только на вкладке LAN."
+        ]
+      },
+      {
+        "title": "HUD арены",
+        "items": [
+          "В разделе «Настройки → HUD и прицел → HUD арены → Размеры и позиции» можно отдельно менять масштаб и положение здоровья, брони и полосы оружия. Чтобы перетащить панели мышью, выбери один из трёх профилей и открой «Передвинуть панели».",
+          "У интервала между здоровьем и бронёй и у ширины полосы оружия теперь отдельные ползунки. Крайнее левое положение сохраняет общую ширину HUD. Дальше можно выбрать множитель от 1 до 3 с шагом 0,05.",
+          "Добавлена панель «Оружие в руках и патроны» с собственными размером, прозрачностью и положением. По умолчанию она выключена. Если сервер не сообщает текущее оружие, панель показывает доступные данные о боеприпасах.",
+          "В режиме наблюдения подпись с именем игрока больше не перекрывает здоровье."
+        ]
+      },
+      {
+        "title": "Точность перестрелки",
+        "items": [
+          "Улучшена оценка попаданий из чейнгана и рейлгана. Если сервер R1Q2 или Q2PRO пропускает углы взгляда, клиент восстанавливает направление выстрела по подтверждённой команде игрока.",
+          "Клиент учитывает звуки ранения и сообщения сервера об убийстве. Это помогает засчитать смертельный рейл даже без эффекта крови, отличить чужое убийство и избежать двойного зачёта, когда события пришли в разных пакетах.",
+          "Клиент лучше отсекает ложные попадания по трупам, включая случаи, когда игрок погиб в приседе. Также учитываются копии тел и отделённые головы.",
+          "Знак ~ обозначает клиентскую оценку. Для чейнгана учитывается доля результативных залпов. В одном залпе бывает до трёх пуль, и даже по сумме урона нельзя точно установить, сколько из них попало. Правила начисления урона и фрагов на сервере не менялись."
+        ]
+      },
+      {
+        "title": "Графика и Vulkan",
+        "items": [
+          "В Vulkan заработали проекционные тени моделей на полу и движущихся платформах. У r_shadows четыре режима — 0 выключает тени, 1 даёт чёткий силуэт, 2 добавляет затухание с высотой, 3 добавляет к затуханию мягкие края. По умолчанию выбран режим 3.",
+          "r_shadows_light_occlusion 1 учитывает перекрытие света сверху. Это значение по умолчанию. При 0 тени видны и под сплошным перекрытием.",
+          "В WGL, EGL и Vulkan работают общие имена r_shadows, r_shadows_light_occlusion и r_picmip. Прежние gl_shadows, gl_shadows_light_occlusion и gl_picmip по-прежнему действуют. Консоль, поиск по меню, браузер CVar и X-Q2-Transfer учитывают оба варианта без дублирования настроек.",
+          "В Vulkan ускорена отрисовка непрозрачных поверхностей карты. Небо рисуется после геометрии, а для Bloom уменьшены промежуточные буферы и оптимизирована фильтрация.",
+          "Исправлена синхронизация Vulkan при повторном использовании изображений вывода, буферов глубины и Bloom.",
+          "Добавлена настройка «Кадры в работе (Vulkan)» — r_vk_frames_in_flight. В режиме 0 «Авто» клиент использует один кадр при активном Reflex, Anti-Lag или VSync и два в остальных случаях. Это режим по умолчанию.",
+          "Значение 1 сокращает очередь кадров. При 2 процессор и видеокарта могут работать параллельно, что может повысить FPS и задержку ввода. При нехватке видеопамяти клиент возвращается к одному кадру."
+        ]
+      },
+      {
+        "title": "Диагностика и версия",
+        "items": [
+          "В отчёте диагностики видны фактический режим экрана, активность тесселяции карты и состояние Reflex. Для Vulkan добавлены замеры времени отдельных этапов на видеокарте и вызовов драйвера.",
+          "Если окно потеряло фокус во время замера, клиент отбрасывает прерванный прогон и повторяет только его через секунду после возврата в игру. Через 10 секунд ожидания или после четвёртого прерывания тест останавливается с пояснением.",
+          "В свойствах X-Q2.exe в Windows отображаются версия beta 0.5 HF3 и номер 0.5.0.3."
+        ]
+      }
+    ],
+    "en": [
+      {
+        "title": "Mod menus and server browser",
+        "items": [
+          "Interactive windows in OpenTDM, OpenTDM-X and OpenFFA now have a dedicated “Mod menu” header with the mod name. The current page title appears below it.",
+          "Menu items now have raised buttons, shadows, icons and hover highlights. Long lists scroll, and the background stays legible even with cl_menu_alpha 0. The window appears above the HUD.",
+          "Switching from q2servers to Favorites during a refresh no longer lets late replies add unrelated servers to Favorites. Servers sharing an IP address but using different ports are tracked separately.",
+          "Automatic local server discovery now runs only on the LAN tab."
+        ]
+      },
+      {
+        "title": "Arena HUD",
+        "items": [
+          "Settings → HUD and aim → Arena HUD → Size and position now lets you scale and move health, armor and the weapon bar independently. To drag panels with the mouse, select one of the three profiles and open the HUD editor.",
+          "Separate sliders control the space between health and armor and the width of the weapon bar. Each slider can inherit the HUD setting or use a multiplier from 1 to 3 in steps of 0.05.",
+          "The new “Current weapon and ammo” panel has its own size, opacity and position controls. It is off by default. When current weapon information is missing, the panel shows available ammo data.",
+          "In spectator mode, the name of the player you follow no longer overlaps the health display."
+        ]
+      },
+      {
+        "title": "Combat accuracy",
+        "items": [
+          "The client now estimates chaingun and railgun hits more reliably. When an R1Q2 or Q2PRO server omits view angles, the client recovers the firing direction from the acknowledged player command.",
+          "The client uses pain sounds and server kill messages to identify lethal rail shots even without a blood effect, distinguish another player's kill and avoid counting a hit twice when events arrive in separate packets.",
+          "Improved filtering of shots at corpses, including players who died while crouching, body copies and severed heads.",
+          "The ~ symbol indicates a client estimate. Chaingun accuracy measures the share of bursts that hit. A burst can fire up to three bullets, and even a damage total cannot reliably tell how many connected. Server damage and scoring rules are unchanged."
+        ]
+      },
+      {
+        "title": "Graphics and Vulkan",
+        "items": [
+          "Vulkan now renders projected model shadows on floors and moving platforms. Set r_shadows to 0 for no shadows, 1 for a sharp silhouette, 2 for height-based fading or 3 for fading with soft edges. The default is 3.",
+          "The default r_shadows_light_occlusion 1 checks for blocked light from above. Set it to 0 to draw shadows under solid cover as well.",
+          "WGL, EGL and Vulkan share r_shadows, r_shadows_light_occlusion and r_picmip. The existing gl_shadows, gl_shadows_light_occlusion and gl_picmip names remain valid. The console, menu search, CVar browser and X-Q2-Transfer recognize both sets of names without duplicating settings.",
+          "Vulkan renders opaque map surfaces more efficiently. The sky is drawn after map geometry. Bloom uses smaller intermediate buffers and more efficient filtering.",
+          "Fixed Vulkan synchronization when reusing swapchain images, depth buffers and Bloom buffers.",
+          "Added “Frames in flight (Vulkan)” — r_vk_frames_in_flight. The default 0 (Auto) uses one frame when Reflex, Anti-Lag or VSync is active and two otherwise.",
+          "A value of 1 keeps the frame queue short. A value of 2 lets the CPU and GPU work in parallel, which can increase both FPS and input latency. The client falls back to one frame if video memory is insufficient."
+        ]
+      },
+      {
+        "title": "Diagnostics and version",
+        "items": [
+          "The diagnostic report shows the actual display mode, whether map tessellation is active and the status of Reflex. Vulkan reports also include GPU pass timings and time spent in driver calls.",
+          "If the window loses focus during a measurement, the client discards the interrupted run and retries only that run one second after focus returns. A message explains why the test stopped after 10 seconds of waiting or a fourth interruption.",
+          "The Windows properties of X-Q2.exe now display beta 0.5 HF3 and version number 0.5.0.3."
+        ]
+      }
+    ]
+  },
+  "0.5-hf2": {
+    "date": "2026-12-29",
+    "ru": [
+      {
+        "title": "Прицел и обводка",
+        "items": [
+          "Растровые прицелы, включая прицелы из пользовательских паков, сохраняют чёткий край при увеличении на Vulkan, WGL и EGL. Уменьшенные HD-прицелы сохраняют сглаживание.",
+          "В настройках обычного и зум-прицела появилась общая чёрная обводка шириной в один пиксель экрана. Непрозрачность по умолчанию 75%. Значение 0 отключает обводку. В консоли используется ch_pic_outline от 0 до 100.",
+          "При дробном масштабе HUD рисунок и маска реакции на цель привязаны к центру игровой области. Настройки обводки конструктора работают отдельно."
+        ]
+      },
+      {
+        "title": "Цвет оружия в руках",
+        "items": [
+          "В режиме «Модель+части» с включёнными «Чистыми цветами» оружие в руках соперника теперь точно передаёт выбранный цвет. При полной заливке рисунок скина исчезает, при частичной остаётся видна базовая модель. При выключенных «Чистых цветах» прежнее отображение сохранено.",
+          "На WGL и EGL шейдеры подсветки оружия подготавливаются заранее, в том числе при включении Bloom на загруженной карте."
+        ]
+      },
+      {
+        "title": "Редакторы OpenTDM-X",
+        "items": [
+          "В OpenTDM-X редакторы ротации карт и стиля бота для каждой карты открываются одним кликом по названию или значению строки. «Назад» возвращает на предыдущую страницу без повторного открытия редактора."
+        ]
+      }
+    ],
+    "en": [
+      {
+        "title": "Crosshairs and outlines",
+        "items": [
+          "Bitmap crosshairs, including custom crosshairs from packs, stay sharp when enlarged on Vulkan, WGL and EGL. HD crosshairs retain smoothing when scaled down.",
+          "The regular and zoom crosshair settings now share a black outline one screen pixel wide. Default opacity is 75%. Set it to 0 to disable the outline. The console variable ch_pic_outline accepts values from 0 to 100.",
+          "At fractional HUD scales, the bitmap and its target reaction mask now share the center of the game viewport. The crosshair designer keeps its own outline controls."
+        ]
+      },
+      {
+        "title": "Weapon colors",
+        "items": [
+          "In Model parts mode, Fullbright colors now applies the selected color to the weapon held by an opponent. Full opacity hides the original skin pattern. Partial opacity reveals the underlying model. Turning Fullbright colors off retains the previous textured look.",
+          "WGL and EGL now prepare weapon highlight shaders in advance, including when Bloom is enabled on a loaded map."
+        ]
+      },
+      {
+        "title": "OpenTDM-X editors",
+        "items": [
+          "In OpenTDM-X, click the label or value once to open Map rotation or Style per map. Back returns to the previous page without reopening the editor."
+        ]
+      }
+    ]
+  },
+  "0.5-hf1": {
+    "date": "2026-12-29",
+    "ru": [
+      {
+        "title": "Звук и плавность игры",
+        "items": [
+          "Устранены рывки, которые возникали раз в секунду при проверке устройства вывода звука. При обычной работе клиент получает уведомления Windows о смене аудиовыхода. Если Windows отклоняет подписку, остаётся резервная проверка.",
+          "Исправлено восстановление звука после быстрого переключения устройств. Настройки звука и выбранный вручную выход сохраняются."
+        ]
+      },
+      {
+        "title": "Vulkan и значки предметов",
+        "items": [
+          "Vulkan теперь учитывает gl_vertexlight 1 при отрисовке уровня, как WGL и EGL. Ускорена отрисовка непрозрачных поверхностей без дополнительных эффектов.",
+          "Устранены повторяемые рывки при первом появлении предметов в WGL, EGL и Vulkan. Если включены значки, клиент готовит их во время загрузки карты. Для оружия используются модели и скины из твоих паков.",
+          "Значки за пределами кадра больше не проходят сортировку и отрисовку подсветки. У края экрана учитывается размер значка вместе с ореолом.",
+          "В Vulkan сокращено число повторных запросов к драйверу, пока видеокарта заканчивает предыдущий кадр. Клиент продолжает обрабатывать ввод."
+        ]
+      },
+      {
+        "title": "Диагностика производительности",
+        "items": [
+          "В диагностике выбран непрерывный отрезок q2dm1-v2. В прежнем фрагменте записи отсутствовал кадр, из-за чего дёргалась камера. Сравнивай результаты только на одинаковом отрезке.",
+          "Диагностика фиксирует настройки после первого прогрева и проверяет их на всех трёх проходах. При прерывании в консоли указана причина, при изменении настройки видно её имя.",
+          "Диагностика производительности учитывает игровые настройки отображения оружия и скинов. Настройки обычного просмотра демо сохранены.",
+          "В TXT добавлены настройки значков, частиц и визуальных эффектов. Для каждого из трёх проходов выводятся до 12 самых длинных интервалов между кадрами с номером кадра демо и временем до рендера, внутри рендера и в Present. Расчёт 1% low и 0,1% low остался прежним."
+        ]
+      }
+    ],
+    "en": [
+      {
+        "title": "Audio and frame pacing",
+        "items": [
+          "Fixed recurring frame spikes caused by querying the default audio device every second. The client now follows Windows audio output notifications. Polling remains available if registration fails.",
+          "Fixed audio recovery after rapid output changes. Audio preferences and explicitly selected devices are preserved."
+        ]
+      },
+      {
+        "title": "Vulkan and item icons",
+        "items": [
+          "Vulkan now honors gl_vertexlight 1 for world geometry as WGL and EGL do. Optimized opaque surfaces without additional effects.",
+          "Fixed recurring stutters when pickups first appeared in WGL, EGL and Vulkan. With pickup icons enabled, the client prepares them while the map loads. Weapon icons still use the models and skins from your packs.",
+          "Off-screen pickup icons now skip sorting and highlight passes. Culling accounts for the icon and its halo at the edge of the screen.",
+          "Vulkan makes fewer repeat driver queries while the GPU finishes the previous frame. Input processing continues during this time."
+        ]
+      },
+      {
+        "title": "Performance diagnostics",
+        "items": [
+          "Diagnostics now use the continuous q2dm1-v2 segment. The previous recording segment had a missing frame that caused a camera jump. Compare only reports for the same segment.",
+          "Diagnostics capture settings after the first warm-up and verify them across all three passes. The console identifies the cause of an interrupted test and names any changed setting.",
+          "Performance diagnostics now use your in-game weapon and skin settings. Regular demo playback keeps its own settings.",
+          "The TXT report now includes pickup icon, particle and visual effect settings. Each of the three runs lists up to 12 of its longest frame intervals with demo frame numbers and times before rendering, during rendering and in Present. The 1% low and 0.1% low calculations are unchanged."
+        ]
+      }
+    ]
+  },
+  "0.5": {
+    "date": "2026-12-29",
+    "ru": [
+      {
+        "title": "Меню и интерфейс",
+        "items": [
+          "В «Настройки → Интерфейс → Анимация меню» добавлены пять переходов между страницами — «Проявление», «Скольжение», «Приближение», «Подъём» и «Пружина».",
+          "На главном экране и в подменю пункты плавно реагируют на курсор. На выбор доступны «Свечение», «Светящаяся линия» и «Блик». Если быстро вернуть курсор, подсветка продолжится с текущей яркости.",
+          "По умолчанию включены скольжение за 150 мс и светящаяся линия за 120 мс. Длительность перехода регулируется от 60 до 400 мс, подсветки — от 40 до 360 мс, сила эффектов — от 25 до 150%. Переходы и наведение можно отключать вместе или по отдельности.",
+          "Во время перехода можно нажать на строку там, где она сейчас видна. Наведение мышью сохраняет выбор с клавиатуры. Даже при максимальной силе эффектов строки остаются в пределах панели и не перекрывают кнопку «Назад» и соседние разделы.",
+          "Подсказки остаются на месте при смене страницы. Обновлены переходы в меню OpenTDM и настройках звука, исправлено отображение предпросмотра при затухании.",
+          "При открытии другой страницы, выпадающего списка или окна подтверждения перетаскивание завершается. Движение мыши больше не меняет значение оставленного ползунка.",
+          "Настройки анимации, кнопка диагностики и диалог запуска доступны на всех 11 языках клиента."
+        ]
+      },
+      {
+        "title": "Мышь и консоль",
+        "items": [
+          "Исправлена потеря накопленных движений Raw Input, когда игра повторно запрашивала уже активный захват мыши.",
+          "При возвращении в игру первый поворот больше не использует остаток предыдущего движения из фильтра. Исправлен выбор источника ввода до первого события мыши.",
+          "При свободном курсоре убраны лишние запросы координат Windows для каждого движения мыши без нажатых кнопок.",
+          "В русской раскладке клавиша «Ё» снова закрывает консоль даже при непустой строке ввода. В чате и текстовых полях меню букву «ё» можно вводить как обычно."
+        ]
+      },
+      {
+        "title": "Vulkan и текстуры",
+        "items": [
+          "В Vulkan заработал gl_picmip. Детализация текстур теперь регулируется тем же параметром, что в WGL и EGL. Исправлено применение значения при запуске и после перезагрузки ресурсов.",
+          "В Vulkan добавлена поддержка gl_downsample_skins. При значении 1 уменьшение текстур распространяется на скины моделей, при 0 скины сохраняют исходное разрешение. Размеры шрифтов, интерфейса, неба и спрайтов не меняются.",
+          "Исправлена фильтрация последней строки и последнего столбца прямоугольных текстур при уменьшении, в том числе когда одна из сторон уже равна одному пикселю.",
+          "Ускорена подготовка геометрии карты и моделей в Vulkan. Вершины записываются сразу в буфер отрисовки, без промежуточных копий.",
+          "Сокращено число полноэкранных операций. Когда изображение можно вывести напрямую, Vulkan пропускает промежуточный проход. Убраны лишняя очистка и смешивание цветов при полной перерисовке экрана. Прозрачность HUD сохранена.",
+          "Сокращено число повторных проверок окна, готовности видеокарты и NVIDIA Reflex при ожидании следующего кадра."
+        ]
+      },
+      {
+        "title": "Подсветка моделей и прицел",
+        "items": [
+          "В режиме подсветки 6 тело погибшего игрока сохраняет цвет после респавна и переноса тела в другой сетевой слот. При выборе палитры учитываются фактическая модель и скин, замены по нику и моду, а также запасная модель.",
+          "В режиме 7 на Vulkan исправлена раздельная окраска головы, туловища, рук и ног. Выбранная палитра частей тела применяется к моделям MD2 и MD5.",
+          "Исправлен цвет запасного прицела при отсутствии выбранной картинки. Для обычного прицела и зума клиент сначала ищет ch1, а при его отсутствии рисует крест с заданными цветом и масштабом. Выбранный номер прицела сохраняется."
+        ]
+      },
+      {
+        "title": "Конфиги, алиасы и профили модов",
+        "items": [
+          "Исправлена связка writeconfig и exec. После writeconfig gg сохранённый конфиг загружается командами exec gg и exec gg.cfg. Сначала проверяется папка активного мода, затем её подпапка configs, затем baseq2. При совпадении имён можно явно указать exec configs/gg.cfg.",
+          "В консоли автодополнение exec предлагает короткие имена и пути к файлам из configs. Файловые слоты профилей модов также распознают короткое имя конфига и имя с расширением .cfg.",
+          "По умолчанию writeconfig сохраняет привязки клавиш, локальные алиасы, архивируемые переменные, общие настройки клиента и настройки активного мода. Исправлено сохранение длинных команд, клавиши $ и парных алиасов на нажатие и отпускание, в том числе для двойного прыжка.",
+          "Обновлена справка по writeconfig. При cl_writeconfig_full 1 команда без дополнительных параметров работает как writeconfig -b -m -a. Явные флаги позволяют отдельно выбрать клавиши, алиасы и переменные.",
+          "В «Настройки → Конфиги → Профили модов» исправлены сохранение и загрузка снимков для BaseQ2, OpenTDM, OpenFFA и OpenTDM-X. Для каждого мода доступны четыре файловых слота и четыре снимка текущих настроек. Список слотов оформлен в стиле X-Q2.",
+          "Исправлено сохранение снимков настроек в профиле активного мода. Старые ссылки на снимки в профиле X-Q2 продолжают работать.",
+          "Лимит восстановления переменных при переключении профилей увеличен с 2048 до 4096. В больших конфигурациях теперь восстанавливаются и настройки в конце списка.",
+          "Временные команды сервера больше не подменяют собственные привязки, алиасы и cl_beginmapcmd игрока при сохранении конфигурации и возврате из профиля."
+        ]
+      },
+      {
+        "title": "Общие игровые ресурсы и X-Q2-Transfer",
+        "items": [
+          "X-Q2 может использовать паки, карты, модели, текстуры, звуки, прицелы и другие ресурсы из существующей установки Quake II или Q2PRO-X. Держать вторую копию игровых данных больше не обязательно.",
+          "Общая папка подключается только для чтения игровых ресурсов. X-Q2 не запускает из неё конфиги и DLL. Настройки, записанные демо и скриншоты X-Q2 остаются в собственном профиле.",
+          "Исправлен порядок поиска ресурсов. У активного мода приоритет над baseq2, в том числе когда в обеих папках есть одноимённые паки. Если нужного файла в моде нет, клиент ищет его в baseq2.",
+          "В X-Q2-Transfer.exe по умолчанию выбран режим общей папки. Импорт настроек, клавиш и избранного из Q2PRO-X включается отдельно. Можно подключить или сменить папку ресурсов, сохранив текущие настройки X-Q2.",
+          "Для отдельной установки можно скопировать только базовые PAK или все поддерживаемые ресурсы игры и модов. Утилита добавляет недостающие файлы. При подключении общей папки ранее скопированные паки сохраняются.",
+          "При импорте настроек из Q2PRO-X переносятся файловые слоты профилей модов, снимки, поддерживаемые алиасы и выбор профиля по умолчанию для каждого мода."
+        ]
+      },
+      {
+        "title": "Диагностика производительности",
+        "items": [
+          "В «Настройки → Видео → Экран и разрешение» под выбором видеобэкенда добавлена «Диагностика производительности». Доступна на WGL, EGL и Vulkan.",
+          "В комплект включён фрагмент матча на q2dm1. Клиент трижды воспроизводит один и тот же участок. Каждый проход включает 3 секунды прогрева и 10 секунд замера. Общее время — около 40 секунд плюс загрузка.",
+          "Проверка идёт в реальном времени с текущими настройками игрока, ограничителями FPS и синхронизацией. Отдельный профиль просмотра демо не применяется. Классический timedemo остаётся доступен для замера максимальной скорости.",
+          "Перед стартом открывается окно подтверждения. Во время теста видны номер прохода и прогресс. Esc останавливает проверку. Запуск из активного матча или во время просмотра другой демки заблокирован.",
+          "В отчёт записываются средний FPS за три прохода, результат каждого прохода, 1% low и 0,1% low, время кадра, процентили p50, p95, p99 и p99,9, максимальная пауза и число интервалов дольше 16,67, 33,33 и 50 мс.",
+          "Отдельно измеряются время подготовки кадра на CPU, работа GPU, время вывода кадра и загрузка основного потока и процесса. Учитываются успешные кадры, пропущенные попытки и ошибки вывода. При отсутствии надёжного замера выводится n/a.",
+          "Отчёт содержит модель процессора и видеокарты, сведения о Windows и драйвере, объём и использование памяти, разрешение, частоту экрана, режим окна, настройки графики, ограничители кадров и фактическое состояние NVIDIA Reflex и AMD Anti-Lag.",
+          "Для Vulkan дополнительно записываются режим вывода, число изображений в цепочке вывода, объём локальной памяти видеокарты, время ожидания готовности кадра, получения изображения, отправки команд и работы Reflex.",
+          "После проверки клиент возвращается в меню и открывает TXT-отчёт в Блокноте. Для каждого запуска в профиле X-Q2 сохраняется отдельный файл. Данные никуда не отправляются."
+        ]
+      }
+    ],
+    "en": [
+      {
+        "title": "Menus and interface",
+        "items": [
+          "Settings → Interface → Menu animations offers five page transitions — Fade in, Slide, Zoom in, Rise and Spring.",
+          "Home screen and submenu items now respond smoothly to the pointer. Choose Soft glow, Glowing line or Light sweep. Moving back over an item resumes the highlight at its current brightness.",
+          "The defaults are Slide at 150 ms and Glowing line at 120 ms. Page transitions range from 60 to 400 ms, highlights from 40 to 360 ms and effect intensity from 25 to 150%. Turn transitions and hover effects off together or separately.",
+          "Click moving items where they appear on screen. Hovering preserves keyboard selection. Even at maximum intensity, animated rows stay inside their panel and clear the Back button and adjacent categories.",
+          "Hints stay in place during transitions. OpenTDM and sound settings now share the same transitions. Fixed preview rendering during fades.",
+          "Opening a page, dropdown or confirmation dialog ends the current drag. Moving the pointer no longer changes a slider on the previous screen.",
+          "Animation settings, the diagnostics button and its confirmation dialog are available in all 11 client languages."
+        ]
+      },
+      {
+        "title": "Mouse and console",
+        "items": [
+          "Fixed lost Raw Input movement when the game requested mouse capture while it already held the mouse.",
+          "The first turn after returning to the game no longer includes a stale movement sample from the mouse filter. Fixed input source selection before the first mouse event.",
+          "Removed redundant Windows cursor position queries when moving a free pointer without pressing a button.",
+          "On the Russian keyboard layout, the Ё key closes the console even with text on the command line. The letter ё remains available in chat and menu text fields."
+        ]
+      },
+      {
+        "title": "Vulkan and textures",
+        "items": [
+          "Fixed gl_picmip in Vulkan. WGL, EGL and Vulkan now share the same texture detail setting. The value applies on startup and when resources are reloaded.",
+          "Vulkan now supports gl_downsample_skins. With a value of 1, texture reduction also applies to model skins. A value of 0 keeps skins at their original resolution. Fonts, interface graphics, skies and sprites keep their original dimensions.",
+          "Fixed filtering of the last row and column when reducing rectangular textures, including textures with one side already down to a single pixel.",
+          "Optimized map and model geometry in Vulkan. Vertices go straight into the rendering buffer without intermediate copies.",
+          "Vulkan now skips an intermediate pass when the scene can be presented directly. Full-screen passes that replace all previous pixels avoid redundant clearing and blending. HUD transparency is preserved.",
+          "Reduced redundant window, GPU readiness and NVIDIA Reflex checks while waiting for the next frame."
+        ]
+      },
+      {
+        "title": "Model highlighting and crosshairs",
+        "items": [
+          "In highlighting mode 6, a body retains its color when the player respawns and the body moves to another network slot. Palette selection follows the rendered model and skin, including player name and mod overrides and fallback models.",
+          "Fixed separate head, torso, arm and leg colors in Vulkan mode 7. The selected body part palette now works on MD2 and MD5 models.",
+          "Fixed fallback crosshair colors when a selected image is missing. Both normal and zoom sights try ch1 first, then draw a cross using the selected color and scale. The original crosshair number is preserved."
+        ]
+      },
+      {
+        "title": "Configs, aliases and mod profiles",
+        "items": [
+          "Fixed the writeconfig and exec workflow. After writeconfig gg, both exec gg and exec gg.cfg load the file. The client searches the active mod folder, its configs subfolder and then baseq2. Use exec configs/gg.cfg to resolve a name conflict.",
+          "Console completion for exec now suggests short names and paths to exported configs. Mod profile file slots also recognize short names and names ending in .cfg.",
+          "By default, writeconfig saves key bindings, local aliases, archived variables, global settings and settings for the active mod. Fixed saving long commands, the $ key and paired press and release aliases, including double jump scripts.",
+          "Updated writeconfig help. With cl_writeconfig_full 1, the command without flags is equivalent to writeconfig -b -m -a. Explicit flags select bindings, aliases and variables separately.",
+          "Fixed saving and loading snapshots in Settings → Configs → Mod profiles for BaseQ2, OpenTDM, OpenFFA and OpenTDM-X. Each mod has four file slots and four current settings snapshots. The slot list now uses the X-Q2 panel design.",
+          "Fixed where snapshots are saved for the active mod. Existing snapshot references in X-Q2 profiles still work.",
+          "Increased the profile restore limit from 2,048 to 4,096 variables. Settings at the end of large profiles are now restored.",
+          "Temporary server commands no longer replace the player's own bindings, aliases and cl_beginmapcmd when saving a configuration or restoring a profile."
+        ]
+      },
+      {
+        "title": "Shared game data and X-Q2-Transfer",
+        "items": [
+          "X-Q2 can read packs, maps, models, textures, sounds, crosshairs and other assets from an existing Quake II or Q2PRO-X installation. A second copy of the game data is optional.",
+          "Shared assets are read-only. X-Q2 does not execute configs or load DLLs from the shared folder. X-Q2 keeps settings, recorded demos and screenshots in its own profile.",
+          "Fixed asset search order. The active mod takes priority over baseq2 even when both folders contain packs with the same name. Missing assets fall back to baseq2.",
+          "X-Q2-Transfer.exe now defaults to sharing game files in place. Importing settings, key bindings and favorites from Q2PRO-X is a separate option. Connecting or switching data folders can preserve your current X-Q2 settings.",
+          "For a separate installation, copy only the base packs or all supported game and mod assets. The tool adds missing files. Enabling sharing leaves previously copied packs in place.",
+          "Importing settings from Q2PRO-X now transfers mod profile file slots, snapshots, supported aliases and the default selection for each mod."
+        ]
+      },
+      {
+        "title": "Performance diagnostics",
+        "items": [
+          "Open Settings → Video → Display and resolution to find Performance diagnostics below the video backend selector. It works with WGL, EGL and Vulkan.",
+          "The client includes a match clip on q2dm1. It replays the same segment three times. Each pass has a three-second warm-up and a ten-second sample. Allow about 40 seconds plus loading time.",
+          "The test runs in real time using the player's settings, FPS caps and synchronization. It skips the separate demo viewing profile. The classic timedemo command remains available for maximum throughput tests.",
+          "A confirmation dialog appears before the test. The pass number and progress are displayed while it runs. Press Esc to stop. The test is unavailable during an active match or another demo.",
+          "The report includes the mean FPS over three passes, individual results, 1% and 0.1% lows, frame time, p50, p95, p99 and p99.9, the longest interval and counts of intervals above 16.67, 33.33 and 50 ms.",
+          "The client measures CPU render time, GPU time, time spent presenting and CPU use by the main thread and process separately. It counts successful presents, skipped attempts and failed presents. Unavailable readings are marked n/a.",
+          "The report includes CPU and GPU models, Windows and driver details, memory capacity and use, resolution, refresh rate, window mode, graphics settings, frame limits and the effective NVIDIA Reflex and AMD Anti-Lag modes.",
+          "Vulkan reports also include presentation mode, swapchain image count, local GPU memory size, fence and image acquisition timings, command submission and Reflex timing.",
+          "The client returns to the menu and opens the TXT report in Notepad. Each run creates a separate file in your X-Q2 profile. Nothing is sent."
+        ]
+      }
+    ]
+  },
+  "0.4": {
+    "date": "2026-12-28",
+    "ru": [
+      {
+        "title": "Настройки и браузеры",
+        "items": [
+          "В «Настройки → Браузеры» собраны серверы, CVar, демо, статистика игры, шрифты и цвета. Старые закладки на раздел CVar ведут в новый раздел.",
+          "В «Настройки → Дополнительно» перенесены расширенные параметры, справка и диагностика, скрипты и переводчик.",
+          "У страниц настроек появились единая шапка с путём, значки у ссылок и выделение выбранной строки. Длинные списки прокручиваются колёсиком, стрелками и клавишами Page Up и Page Down.",
+          "В «Браузеры → Тема и цвета» можно выбрать оформление X-Q2, цвета из темы меню, свою палитру из 18 цветов или классику. Выбор сохраняется в пресетах оформления. Старые пресеты сохраняют текущую палитру браузеров.",
+          "В браузерах серверов, CVar, демо, статистики и в переводчике обновлены кнопки. У включённых фильтров появилась галочка, у активной вкладки осталось подчёркивание. Настройки открываются по кнопке с шестерёнкой.",
+          "На вкладках и кнопках браузеров появились значки. Окно «Бог сети» теперь следует теме браузеров. Шестерёнка открывает настройки, а у выбранных переключателей видна галочка."
+        ]
+      },
+      {
+        "title": "Пресеты и темы оформления",
+        "items": [
+          "На главном экране и в меню игры снова доступны «Пресеты». Внутри собраны темы оформления, освещение, видимость и цветовое оформление.",
+          "В «Пресеты → Темы оформления» можно выбрать одну из 100 тем, разбитых на 10 категорий. Все названия переведены на 11 языков. Образцы цветов помогают выбрать тему, галочка отмечает активную. Пункт «X-Q2 по умолчанию» возвращает исходные цвета.",
+          "Исправлена загрузка пяти заводских наборов видимости, в которых остался старый параметр одиночной игры."
+        ]
+      },
+      {
+        "title": "Цитаты и журнал операции",
+        "items": [
+          "На главном экране под кнопками появляются цитаты, факты о Quake II, приказы с карт и записи журнала операции. Все 500 записей доступны на 11 языках. У каждой записи есть парные кавычки в цвете темы. В журнале 80 авторских зарисовок от лица морпеха. Порядок случайный, прогресс сохраняется между запусками.",
+          "В «Настройки → Интерфейс → Логотип и эффекты» можно выключить показ, изменить интервал с 30 секунд на любое значение от 5 до 300 с шагом в 5 секунд или выбрать один из 20 эффектов, случайную смену или показ без анимации."
+        ]
+      },
+      {
+        "title": "Таблица счёта",
+        "items": [
+          "В таблице счёта OpenTDM, OpenTDM-X и OpenFFA команды, зрители и твоя строка выделены цветом. Заголовок, счёт и подпись сервера собраны на общей панели с тенью. Таблица читается даже при прозрачном меню."
+        ]
+      },
+      {
+        "title": "Языки, чат и перевод",
+        "items": [
+          "Нажми на Землю у логотипа, чтобы выбрать Auto или один из 11 языков интерфейса. Добавлены итальянский, испанский, турецкий и два варианта португальского для Португалии и Бразилии. Выбор применяется к меню, подсказкам, браузерам и консоли.",
+          "В консоли, общем и командном чате можно проверить транслит до отправки. Китайский текст преобразуется в пиньинь без тонов через системную ICU Windows. Переключатель «Предлагать транслит» находится в «Настройки → Дополнительно → Переводчик».",
+          "Команды /en /ru /sr /pl /de /zh /it /es /pt /br /tr задают язык перевода. Исходный язык определяется автоматически. /pl 早上好 готовит польский текст, /de -team Спасибо готовит немецкий для команды. Перед отправкой проверь черновик и нажми Enter. Поздний ответ сохраняет новый ввод.",
+          "Входящие сообщения переводятся на язык интерфейса. Новые направления требуют обновлённого сервиса перевода. Если он не отвечает, исходное сообщение остаётся доступным для правки.",
+          "Обновлены подписи и подсказки. В комплект сборки входят оба шрифта Iskra. Если этих файлов нет, для кириллицы в браузерах используется резервный шрифт."
+        ]
+      }
+    ],
+    "en": [
+      {
+        "title": "Settings and browsers",
+        "items": [
+          "Settings → Browsers brings together servers, CVars, demos, game statistics, fonts and colors. Existing bookmarks for the CVar section open the new category.",
+          "Settings → Advanced now contains advanced options, help and diagnostics, scripts and translation settings.",
+          "Settings pages share a header with a navigation path, icons for links and a highlighted selection. Scroll long lists with the mouse wheel, arrow keys, Page Up or Page Down.",
+          "Browsers → Theme and colors offers X-Q2, Menu theme, Custom colors with 18 adjustable colors, and Classic. Appearance presets save the selection. Older presets preserve your current browser palette.",
+          "The server, CVar, demo and statistics browsers and the translator now use raised buttons. Enabled filters have a check mark, the active tab is underlined, and the gear opens settings for that window.",
+          "Browser buttons and tabs now have icons. Network God follows the browser theme, with a settings gear and check marks for active switches."
+        ]
+      },
+      {
+        "title": "Presets and interface themes",
+        "items": [
+          "Presets is back on the home screen and in the in-game menu. It includes interface themes, lighting, visibility and color schemes.",
+          "Open Presets → Interface themes to choose from 100 themes in 10 categories. All names are available in 11 languages. Color swatches preview each theme and a check mark identifies the current choice. Select X-Q2 default to restore the original colors.",
+          "Fixed loading of all five factory visibility presets containing a retired single-player setting."
+        ]
+      },
+      {
+        "title": "Quotes and mission journal",
+        "items": [
+          "The home screen cycles through 500 Quake II facts, quotes, map orders and mission journal entries in all 11 languages. Theme-colored quotation marks frame every entry. The 80 original journal entries tell the story from a marine’s perspective. It remembers your place in the shuffled list between sessions.",
+          "In Settings → Interface → Logo and effects, turn the text off, change the 30-second interval in five-second steps from 5 to 300 seconds, or pick one of 20 transitions. Random effects and no animation are also available."
+        ]
+      },
+      {
+        "title": "Scoreboard",
+        "items": [
+          "OpenTDM, OpenTDM-X and OpenFFA scoreboards now highlight teams, spectators and your own row. The heading, score and server footer share a shadowed panel that stays readable with a transparent menu."
+        ]
+      },
+      {
+        "title": "Languages, chat and translation",
+        "items": [
+          "Click the Earth by the logo to choose Auto or one of 11 interface languages. Italian, Spanish, Turkish, European Portuguese and Brazilian Portuguese are new. The selection applies to menus, hints, browsers and the console.",
+          "Preview transliteration in the console, public chat and team chat before sending. Chinese uses tone-free pinyin through Windows ICU. Find Preview transliteration under Settings → Advanced → Translator settings.",
+          "Use /en /ru /sr /pl /de /zh /it /es /pt /br /tr to select the translation target. The service detects the source language. Try /pl 早上好 for Polish or /de -team Thank you for a German team message. Edit the draft and press Enter to send. A late reply preserves any new input.",
+          "Incoming chat is translated into the interface language. The new targets need the updated translation service. If the service is unavailable, you can still edit your original message.",
+          "Updated labels and hints. Builds include both Iskra fonts. If these files are missing, browsers use a fallback font for Cyrillic text."
+        ]
+      }
+    ]
+  },
+  "0.3-hf1": {
+    "date": "2026-12-27",
+    "ru": [
+      {
+        "title": "HUD OpenTDM и значки оружия",
+        "items": [
+          "На серверах OpenTDM с новой разметкой HUD панель X-Q2 больше не пропадает при входе в игру, переподключении и переключении weaponhud. При включённой замене HUD серверная колонка оружия не дублирует нижнюю панель.",
+          "Исправлено отображение времени матча и боезапаса. После отключения weaponhud клиент перестаёт использовать старые показания серверной колонки. Сохраняются счёт команд и доступ к таблице результатов.",
+          "В Vulkan исправлено затемнение значков оружия на панели X-Q2. Цвет силуэта больше не зависит от яркости текстуры модели."
+        ]
+      },
+      {
+        "title": "Просмотр и анализ демо",
+        "items": [
+          "При просмотре и анализе демо OpenTDM игрок с патронами для дробовика больше не считается наблюдателем. Исправлены выбор игрока для наблюдения в MVD и учёт его участия в матче."
+        ]
+      }
+    ],
+    "en": [
+      {
+        "title": "OpenTDM HUD and weapon icons",
+        "items": [
+          "The X-Q2 HUD now stays visible when joining a match, reconnecting or toggling weaponhud on OpenTDM servers with the newer HUD layout. With HUD replacement enabled, the server weapon column no longer duplicates the X-Q2 weapon bar.",
+          "Fixed the match clock and ammo counts. X-Q2 stops reading stale ammo counters when the server weapon column is disabled. Team scores and the scoreboard remain available.",
+          "Fixed dark weapon icons on the X-Q2 HUD in Vulkan. The colour of each silhouette is now independent of the model texture’s brightness."
+        ]
+      },
+      {
+        "title": "Demo playback and analysis",
+        "items": [
+          "OpenTDM demo playback and analysis no longer mistake players carrying shotgun shells for spectators. This fixes MVD follow selection and match participation tracking."
+        ]
+      }
+    ]
+  },
+  "0.3": {
+    "date": "2026-12-27",
+    "ru": [
+      {
+        "title": "Перенос настроек",
+        "items": [
+          "Исправлена ошибка X-Q2-Transfer.exe при переносе настроек из BASEQ2. Регистр букв в названиях папок, конфигов, файлов привязок клавиш и сохранённых профилей модов больше не влияет на перенос. Переименовывать их не нужно.",
+          "В мастере переноса появились подсказки для других клиентов Quake II. Игровые файлы можно скопировать без настроек Q2PRO-X."
+        ]
+      },
+      {
+        "title": "Языки, перевод и ввод текста",
+        "items": [
+          "Добавлены сербский, польский, немецкий и упрощённый китайский языки. На главном экране вращающаяся Земля у цифры 2 открывает список из Auto и шести языков. Выбор применяется сразу и сохраняется после перезапуска.",
+          "Переведены подписи браузеров, встроенные меню OpenTDM-X, вкладки и кнопки консоли. Поиск по меню понимает названия на новых языках. Сообщения о частоте сервера и вывод команды protocol_info теперь учитывают выбранный язык.",
+          "Улучшены ввод, выделение и копирование текста в консоли, чате, меню, переводчике и поиске браузеров. Исправлены AltGr, ввод через IME, перемещение курсора и удаление символов. При чтении значений без кавычек в CFG сохраняются кириллица, диакритика и иероглифы.",
+          "Для дополнительных символов в WGL, EGL и Vulkan используются шрифты Windows. Если подходящего китайского шрифта нет, клиент объясняет это в списке языков и использует английский текст.",
+          "Восстановлена совместимость переводчика с сервисом Q2PRO-X."
+        ]
+      },
+      {
+        "title": "Оформление интерфейса",
+        "items": [
+          "Из-за логотипа на Землю и кнопки меню падают динамические световые лучи. Их можно отключить отдельно от молний в «Настройки → Интерфейс → Логотип и эффекты».",
+          "Обновлено оформление браузеров серверов, демо и переменных, консоли, переводчика и окна «Бог сети». Появились тени и подложки у таймеров предметов, индикаторов Laghax и элементов draw."
+        ]
+      },
+      {
+        "title": "Браузер серверов",
+        "items": [
+          "В браузере серверов появились флаги стран. Страна определяется локально по IPv4 и IPv6, результат сохраняется в памяти до выхода из игры. Флаги можно отключить в браузере или в его настройках.",
+          "При каждом открытии браузера активна кнопка «Подключиться». Enter нажимает выбранную кнопку, Tab и Shift+Tab меняют выбор. Пробел обновляет только выбранный сервер, а в поле поиска вводит пробел. Исправлена обработка быстрых кликов по списку."
+        ]
+      },
+      {
+        "title": "Таймеры, физика и предсказание",
+        "items": [
+          "Таймеры предметов вынесены из OpenTDM-X в отдельный раздел «Тренировка → Таймеры предметов». Там собраны настройки для игры и просмотра демо, панели и звуковых оповещений.",
+          "В «Настройки → Физика и предсказание» собраны выбор физики движения, fixedmove и предсказание действий игрока и оружия. Сохранённые ссылки в избранном открывают перенесённые страницы."
+        ]
+      }
+    ],
+    "en": [
+      {
+        "title": "Settings transfer",
+        "items": [
+          "Fixed X-Q2-Transfer.exe rejecting profiles in BASEQ2. Capitalization of folder names, configuration files, key binding files and saved mod profiles no longer affects the import. No renaming is needed.",
+          "The transfer tool now explains how to copy game files from other Quake II clients without importing Q2PRO-X settings."
+        ]
+      },
+      {
+        "title": "Languages, translation and text input",
+        "items": [
+          "Added Serbian, Polish, German and Simplified Chinese. Click the rotating Earth next to the 2 on the home screen to choose Auto or one of six languages. Changes apply immediately and persist across restarts.",
+          "Localized browser labels, built-in OpenTDM-X menus, console tabs and buttons. Menu search recognizes the new languages. Fixed the language used for server rate messages and protocol_info output.",
+          "Improved text entry, selection and copying in the console, chat, menus, translator and browser searches. Fixed AltGr, IME input, cursor navigation and character deletion. Unquoted CFG values now retain Cyrillic text, accents and Chinese characters.",
+          "WGL, EGL and Vulkan use Windows fonts for additional characters. If a suitable Chinese font is unavailable, the language list explains the issue and the client falls back to English.",
+          "Restored compatibility with the Q2PRO-X translation service."
+        ]
+      },
+      {
+        "title": "Interface design",
+        "items": [
+          "Animated light shafts fan out from behind the logo across the Earth and the menu. Toggle God rays independently of Lightning under Settings → Interface → Logo and effects.",
+          "Updated the server, demo and cvar browsers, console, translator and Network God panel. Added shadows and backgrounds to item timers, Laghax indicators and draw elements."
+        ]
+      },
+      {
+        "title": "Server browser",
+        "items": [
+          "Added optional country flags to the server browser. IPv4 and IPv6 lookups run locally and results are cached until the client exits. Toggle the flags in the browser or its settings.",
+          "The server browser focuses Connect whenever it opens. Enter activates the selected button. Tab and Shift+Tab move focus. Space refreshes just the selected server or types a space in the search field. Fixed handling of rapid clicks in the server list."
+        ]
+      },
+      {
+        "title": "Timers, physics and prediction",
+        "items": [
+          "Moved item timers out of OpenTDM-X to Training → Item timers. This section covers live games, demo playback, the timer panel and sound alerts.",
+          "Settings → Physics and prediction brings together movement physics, fixedmove, player prediction and weapon prediction. Existing favorites still open the relocated pages."
+        ]
+      }
+    ]
+  },
+  "0.2-hf1": {
+    "date": "2026-12-27",
+    "ru": [
+      {
+        "title": "Яркость игроков и предметов",
+        "items": [
+          "В EGL, WGL и Vulkan снова можно менять яркость тел отдельно от яркости живых игроков. Параметр gl_modulate_group_player_corpses действует и во время анимации смерти, и на оставшиеся на карте тела.",
+          "Восстановлены отдельные настройки яркости живых игроков, оружия на карте, брони, аптечек, боеприпасов и бонусов."
+        ]
+      },
+      {
+        "title": "Профили и свечение в Vulkan",
+        "items": [
+          "При переносе настроек и запуске демо значения яркости групп моделей из локальных файлов больше не переопределяют глобальные настройки, даже если скрипт запуска содержит wait.",
+          "В Vulkan значения выше 100% теперь усиливают яркость даже на полностью освещённых моделях. Коэффициент группы также применяется к свечению скинов с отдельной картой свечения."
+        ]
+      }
+    ],
+    "en": [
+      {
+        "title": "Player and item brightness",
+        "items": [
+          "On EGL, WGL and Vulkan, you can adjust the brightness of player corpses independently of living players again. The gl_modulate_group_player_corpses setting applies both during the death animation and to bodies left on the map.",
+          "Restored separate brightness controls for living players, weapon pickups, armor, health, ammo and power-ups."
+        ]
+      },
+      {
+        "title": "Profiles and glow in Vulkan",
+        "items": [
+          "Local profile files no longer override global model brightness settings during import or demo playback, even when the launch script uses wait.",
+          "On Vulkan, values above 100% now brighten even fully lit models. The group setting also scales the glow of skins with a separate glow map."
+        ]
+      }
+    ]
+  },
+  "0.2": {
+    "date": "2026-12-26",
+    "ru": [
+      {
+        "title": "Установка и перенос настроек",
+        "items": [
+          "Первая бета для тестировщиков работает в Windows x64. У X-Q2 отдельный профиль, так что можно продолжать играть и в Q2PRO-X.",
+          "Перед переносом мастер показывает, какие настройки, привязки клавиш, избранные серверы, карты и ресурсы он скопирует из Q2PRO-X."
+        ]
+      },
+      {
+        "title": "Изображение и задержка",
+        "items": [
+          "WGL, EGL и Vulkan используют общие регуляторы изображения. В Vulkan на совместимых видеокартах можно включить NVIDIA Reflex или AMD Anti-Lag 2 и вывести на экран задержку рендера.",
+          "Силу визуального упрощения можно выбирать по типам поверхностей. Например, приглушить текстуры стен и сохранить рисунок на джампаде."
+        ]
+      },
+      {
+        "title": "Меню и тренировки",
+        "items": [
+          "Меню запоминает открытый раздел до выхода из игры. Esc и правая кнопка мыши возвращают на уровень выше.",
+          "В комплект входит OpenTDM-X Beta 19 для локальных матчей с ботами."
+        ]
+      }
+    ],
+    "en": [
+      {
+        "title": "Installation and settings transfer",
+        "items": [
+          "The first build for testers runs on 64-bit Windows. X-Q2 keeps its own profile so you can keep playing Q2PRO-X.",
+          "The transfer wizard previews the settings, key bindings, favorite servers, maps and assets it will copy from Q2PRO-X."
+        ]
+      },
+      {
+        "title": "Graphics and latency",
+        "items": [
+          "WGL, EGL and Vulkan share the same picture controls. With a compatible GPU, you can enable NVIDIA Reflex or AMD Anti-Lag 2 in Vulkan and display render latency on screen.",
+          "Adjust visual simplification by surface type. You can tone down wall textures while keeping the original jump pad markings."
+        ]
+      },
+      {
+        "title": "Menus and practice",
+        "items": [
+          "The menu remembers the last section you visited during a session. Press Esc or right-click to go back one level.",
+          "OpenTDM-X Beta 19 is included for local matches against bots."
+        ]
+      }
+    ]
+  }
+}

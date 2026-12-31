@@ -97,7 +97,7 @@ module.exports = function introduce(c) {
   c.release.sectionTitle.ru = 'Установить Q2PRO-X';
   c.release.sectionSummary.ru = 'Windows x64 · Нужны игровые данные оригинального Quake II';
   c.release.sectionBody.ru = ['В архиве находятся клиент, боты OpenTDM-X и руководства. Его можно распаковать как поверх обычного Quake II, так и поверх уже установленного Q2PRO-X.'];
-  c.release.quickStartTitle.ru = 'Как запустить';
+  c.release.quickStartTitle.ru = 'Как запустить в Windows';
   c.release.quickStartSummary.ru = 'После распаковки можно сразу выбрать сервер, кампанию или игру с ботами.';
   c.release.quickStartSteps.ru = [
     {title: '1. Найди папку Quake II', text: 'В ней должен быть каталог baseq2 с игровыми данными. Если у тебя уже есть свои конфиги, сохрани их копию перед обновлением.'},
