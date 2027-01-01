@@ -6,6 +6,8 @@ const fs = require('node:fs');
 const path = require('node:path');
 const preview = require('../tools/preview-clients.cjs');
 const dir = path.join(__dirname, '../media/x-q2');
+const notes = require('../x-q2/beta-notes.json');
+const docVersion = '?v='+encodeURIComponent(Object.keys(notes)[0]);
 const ids = ['install','transfer','servers','chat','interface','video','visibility','controls','network','hud','bots','routes','timers','demos','analysis'];
 
 let server;
@@ -38,8 +40,25 @@ for (const lang of ['ru','en']) {
     assert.equal((page.match(/class="docx"/g)||[]).length, ids.length);
     for(const id of ids) {
       assert.ok(page.includes('href="/x-q2/guides/'+lang+'/'+id+'"'));
-      assert.ok(page.includes('href="/q2pro-x/media/x-q2/docs/'+lang+'/X-Q2_'+id+'_'+lang.toUpperCase()+'.docx"'));
+      assert.ok(page.includes('href="/q2pro-x/media/x-q2/docs/'+lang+'/X-Q2_'+id+'_'+lang.toUpperCase()+'.docx'+docVersion+'"'));
     }
+    assert.match(page, /343 /);
+    const pitch = page.match(/<p class="pitch">([^<]+)<\/p>/)[1];
+    const meta = page.match(/<meta name="description" content="([^"]+)"/)[1];
+    assert.doesNotMatch(pitch + meta, /автотрикс|automatic trick/i);
+    const tricks = page.split('id="tricks"')[1].split('</section>')[0];
+    const rule = tricks.match(/<aside><strong>([^<]+)<\/strong><\/aside>/)[1];
+    assert.match(rule, lang==='ru' ? /только там, где они разрешены/ : /only where permitted/);
+    assert.match(rule, lang==='ru' ? /автоматические таймеры предметов/ : /automatic item timers/);
+    assert.ok(tricks.indexOf(rule) < tricks.indexOf('<p>'));
+    assert.equal(tricks.match(/<h2[^>]*>([^<]+)<\/h2>/)[1],lang==='ru'?'Тренировка прыжков':'Jump practice');
+    const scope = tricks.indexOf(lang==='ru'?'343 маршрута на 18 картах':'343 routes across 18 maps');
+    const example = lang==='ru'?'Пример на q2rdm2':'Example on q2rdm2';
+    assert.ok(scope > tricks.indexOf(rule) && tricks.indexOf(example) > scope);
+    assert.ok(tricks.includes('<strong>'+example+'</strong>'));
+    assert.match(tricks, lang==='ru' ? /Повторным нажатием.*прервать/ : /Press it again to cancel/);
+    assert.ok(page.includes('q2rdm2:3') && page.includes('tricks.cfg'));
+    assert.doesNotMatch(page,/В архивы beta 0\.6|beta 0\.6 packages do not include/i);
     const [,photos] = page.match(/id="photos">([^<]+)<\/script>/);
     const keys = JSON.parse(photos).map(([name])=>name);
     assert.equal(new Set(keys).size,keys.length);
@@ -54,6 +73,9 @@ for (const lang of ['ru','en']) {
     assert.doesNotMatch(gallery,/<(?:figure|section|article) [^>]*hidden|class="more"|id="choose-feature"/);
     for(const localized of ['home','hud','combat','demo','globe','console','pick','mod','teams','score','bots','latency','network']) {
       assert.ok(keys.includes(localized+'-'+lang));
+    }
+    for (const key of ['config-map-'+lang,'timer-dock','rdm2-bridge','rdm2-mega','rdm2-rail']) {
+      assert.ok(keys.includes(key),key);
     }
     for(const key of keys) {
       for(const size of ['','-sm']) {
@@ -73,11 +95,15 @@ for (const lang of ['ru','en']) {
       const embedded = await (await read(url+'?preview=1','text/html')).text();
       assert.equal(full.match(/<main>.*<\/main>/s)[0],embedded.match(/<main>.*<\/main>/s)[0]);
       assert.doesNotMatch(embedded,/<nav>|undefined/);
+      if (id==='routes') assert.ok(full.includes('q2rdm2:3') && full.includes('tricks.cfg') && full.includes('xq2_trick'));
+      if (id==='transfer') assert.ok(full.includes(lang==='ru'?'Карта конфигов':'Config map'));
       const name = 'X-Q2_'+id+'_'+lang.toUpperCase()+'.docx';
-      const link = '/q2pro-x/media/x-q2/docs/'+lang+'/'+name;
+      const link = '/q2pro-x/media/x-q2/docs/'+lang+'/'+name+docVersion;
       assert.ok(full.includes('download href="'+link+'"'));
+      const direct = await read(link.split('?')[0],'wordprocessingml.document');
       const doc = await read(link,'wordprocessingml.document');
       const bytes = Buffer.from(await doc.arrayBuffer());
+      assert.ok(bytes.equals(Buffer.from(await direct.arrayBuffer())));
       assert.equal(bytes.readUInt32LE(0),0x04034b50);
       assert.ok(bytes.equals(fs.readFileSync(path.join(dir,'docs',lang,name))));
     }
@@ -113,11 +139,9 @@ test('theme cookie follows the reader across both products and guide previews',a
   }
 });
 
-const notes = require('../x-q2/beta-notes.json');
-
 test('only releases for testers appear in the X-Q2 history and both languages agree',()=>{
   const keys = Object.keys(notes);
-  assert.deepEqual(keys.slice(keys.indexOf('0.6')),['0.6','0.5-hf3','0.5-hf2','0.5-hf1','0.5','0.4','0.3-hf1','0.3','0.2-hf1','0.2']);
+  assert.deepEqual(keys.slice(keys.indexOf('0.8')),['0.8','0.7','0.6','0.5-hf3','0.5-hf2','0.5-hf1','0.5','0.4','0.3-hf1','0.3','0.2-hf1','0.2']);
   for (const [i,key] of keys.entries()){
     const entry = notes[key];
     assert.match(entry.date,/^\d{4}-\d\d-\d\d$/);
@@ -144,6 +168,33 @@ for (const lang of ['ru','en']) {
     assert.doesNotMatch(html,/O:\\Claude2|C:\\Users|undefined\.jpg|d="undefined"/);
     const rows = [...html.matchAll(/<article class="release" id="([^"]+)"[^>]*>([\s\S]+?)<\/article>/g)];
     assert.deepEqual(rows.map(m=>m[1]),Object.keys(notes).map(key=>'beta-'+key.replaceAll('.','-')));
+    assert.ok(rows[0][2].includes('loading="eager"'));
+    assert.ok(rows.slice(1).every(row=>row[2].includes('loading="lazy"')));
+    const current08 = rows.find(row=>row[1]==='beta-0-8')[2];
+    assert.match(current08,/2027-01-01/);
+    assert.ok(current08.includes('href="#beta-0-7"'));
+    assert.equal((current08.match(/<li>/g)||[]).length,29);
+    assert.equal((current08.match(/<section class="note-section">/g)||[]).length,7);
+    assert.match(current08,/cl_trick_messages/);
+    assert.match(current08,/cl_menu_alpha/);
+    assert.doesNotMatch(current08,/\bF7\b/);
+    for(const shot of ['neon-home','gears','neon','renderers','sights']){
+      assert.ok(current08.includes('/'+shot+'-'+lang+'.jpg'),shot);
+    }
+    const current07 = rows.find(row=>row[1]==='beta-0-7')[2];
+    assert.match(current07,/2026-12-31/);
+    assert.match(current07,/sv_trickses_enabled/);
+    const rule = current07.match(/<aside class="caveat">([^<]+)<\/aside>/)[1];
+    assert.match(rule,lang==='ru' ? /для каждой функции.*отдельно/i : /each feature separately/i);
+    const changes = notes['0.7'][lang].find(section=>section.title.includes('343 '));
+    assert.match(changes.items[0],/sv_trickses_enabled/);
+    assert.match(changes.items[0],lang==='ru' ? /независимо от автоматических таймеров/ : /independently of automatic item timers/);
+    assert.match(current07,/343 /);
+    assert.ok(current07.includes('config-map-'+lang+'-sm.jpg'));
+    for (const shot of ['config-map-'+lang,'timer-dock','rdm2-bridge','rdm2-mega','rdm2-rail']) {
+      assert.ok(current07.includes('/'+shot+'.jpg'),shot);
+    }
+    assert.equal((current07.match(/<li>/g)||[]).length,18);
     for (const [i,[,id,article]] of rows.entries()){
       assert.ok(html.includes('href="#'+id+'"'));
       const record = Object.values(notes)[i];

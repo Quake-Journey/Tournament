@@ -3,7 +3,7 @@
     "id": "video",
     "ru": {
       "title": "Видео, Reflex и задержка",
-      "summary": "Сравни три видеобэкенда на одном фрагменте q2dm1 и посмотри, как очередь кадров влияет на отклик.",
+      "summary": "Сравни три видеобэкенда на q2dm1 и проверь, как очередь кадров, Reflex и Frame Warp влияют на отклик.",
       "sections": [
         {
           "heading": "Подготовь одинаковые условия",
@@ -14,14 +14,14 @@
           ]
         },
         {
-          "heading": "Сравни результаты на q2dm1",
+          "heading": "Сравни рендеры на q2dm1",
           "steps": [
-            "Отключись от сервера или останови демо. В разделе «Экран и разрешение» открой «Диагностика производительности» и нажми «Да».",
-            "Оставь окно игры активным примерно на 40 секунд плюс время загрузки. Клиент выполнит три прохода с прогревом. Esc прерывает тест.",
-            "Сохрани открывшийся отчёт TXT. Смени только видеобэкенд и повтори тест. Проверь, что в обоих отчётах указан отрезок q2dm1-v2.",
-            "Сравни FPS и самые длинные интервалы между кадрами. На совпадающих кадрах демо посмотри, где выросло время — «До рендера», «Рендер» или Present."
+            "Отключись от сервера или останови демо. В разделе «Экран и разрешение» нажми «Сравнить Vulkan, WGL и EGL» и подтверди запуск.",
+            "Оставь игру на переднем плане примерно на 6 минут плюс время загрузки. На каждом из трёх рендеров клиент проиграет три сцены по три раза. При смене рендера окно откроется заново.",
+            "В конце клиент вернёт исходный рендер и откроет отчёт TXT. Для каждой сцены сравни средний FPS, просадки и время работы CPU и GPU.",
+            "Для быстрой проверки текущего рендера выбери «Диагностика производительности» и нажми «Да». Три прохода одной сцены с прогревом займут около 40 секунд плюс загрузка."
           ],
-          "tip": "В таблице интервалов время указано в микросекундах. Значение n/a означает, что достоверного замера нет."
+          "tip": "Esc прерывает любой из тестов. Если в отчёте стоит n/a, для этого показателя нет достоверного замера."
         },
         {
           "heading": "Проверь Reflex и очередь кадров",
@@ -32,7 +32,7 @@
             "Проверь «Вкл + Boost» отдельно. Этот режим повышает энергопотребление. После каждого переключения дождись нового замера.",
             "Оставь Reflex в режиме «Вкл» или «Вкл + Boost». Если доступен пункт «NVIDIA Reflex 2 Frame Warp», включи его и сравни отклик при поворотах камеры. FPS может снизиться."
           ],
-          "tip": "Экспериментальный Frame Warp уточняет поворот камеры по последнему движению мыши перед выводом кадра. По умолчанию он выключен. Для активации нужен отдельный модуль. Его нет ни в одном из двух архивов beta 0.6. Обычный Reflex работает без него."
+          "tip": "Frame Warp уточняет поворот камеры перед выводом кадра. При первой установке он выключен. Полный архив и обновление Beta 0.8 содержат папку framewarp с файлами X-Q2-FrameWarp.dll и nvngx_latewarp.dll. Распакуй её рядом с X-Q2.exe. Обычный Reflex работает и без неё."
         },
         {
           "heading": "Прочитай показатели во время игры",
@@ -48,7 +48,7 @@
     },
     "en": {
       "title": "Video, Reflex and latency",
-      "summary": "Compare three video backends on the same q2dm1 sequence and see how the frame queue affects responsiveness.",
+      "summary": "Compare three graphics backends on q2dm1 and see how frame queue depth, Reflex and Frame Warp affect responsiveness.",
       "sections": [
         {
           "heading": "Keep the test conditions consistent",
@@ -59,14 +59,14 @@
           ]
         },
         {
-          "heading": "Compare results on q2dm1",
+          "heading": "Compare renderers on q2dm1",
           "steps": [
-            "Disconnect from the server or stop demo playback. Under Display and resolution, open Performance diagnostics and select Yes.",
-            "Keep the game in the foreground for about 40 seconds plus loading time. Each of the three passes includes a warm-up. Esc stops the test.",
-            "Keep the TXT report that opens. Change only the video backend and repeat. Check that both reports list the q2dm1-v2 segment.",
-            "Compare FPS and the longest frame intervals. For matching demo frames, check which column increased most — Before render, Render or Present."
+            "Disconnect from the server or stop demo playback. Under Display and resolution, select Compare Vulkan, WGL and EGL and confirm.",
+            "Keep the game in the foreground for about six minutes plus loading time. Each of the three renderers repeats all three scenes three times. The window reopens when the renderer changes.",
+            "X-Q2 restores your original renderer and opens a TXT report. For each scene, compare average FPS, lows and CPU and GPU times.",
+            "For a quick check of the current renderer, select Performance diagnostics and confirm with Yes. Three passes through one scene, including warm-ups, take about 40 seconds plus loading time."
           ],
-          "tip": "The interval table uses microseconds. An n/a entry means a reliable sample was unavailable."
+          "tip": "Press Esc to cancel either test. An n/a entry in the report means a reliable sample was unavailable."
         },
         {
           "heading": "Test Reflex and the frame queue",
@@ -77,7 +77,7 @@
             "Test On + Boost separately. It increases power use. Wait for a fresh measurement after each mode change.",
             "Keep Reflex set to On or On + Boost. If NVIDIA Reflex 2 Frame Warp is available, enable it and compare how the camera responds to turns. FPS may drop."
           ],
-          "tip": "Experimental Frame Warp uses the latest mouse movement to adjust the camera angle before display. It is off by default. The control stays disabled without a separate module. Neither beta 0.6 package includes it. Standard Reflex works without it."
+          "tip": "Frame Warp adjusts the camera angle just before display. It is off on a fresh install. Both the full Beta 0.8 package and the update include X-Q2-FrameWarp.dll and nvngx_latewarp.dll in the framewarp folder. Extract that folder next to X-Q2.exe. Standard Reflex works without it."
         },
         {
           "heading": "Read the in-game measurements",

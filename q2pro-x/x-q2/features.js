@@ -2,8 +2,24 @@
 
 // Each chapter is in reading order. Its first capture accompanies the story,
 // the others are visible below it and in the same keyboard-navigable viewer.
+// Gameplay captures without text are shared by both languages.
+const shared = new Set(['rdm2-bridge','rdm2-mega','rdm2-rail','timer-dock']);
+function photoKey(key, lang) {
+  return shared.has(key) ? key : key+'-'+lang;
+}
+
 module.exports = function features(t) {
   return [
+    {
+      id:'configs', label:t('Карта конфигов','Config map'), guide:'transfer',
+      title:t('Откуда взялся этот таймер?','Where did that timer come from?'),
+      text:t('Набери cl_timer в поиске по карте конфигов. Сразу увидишь команду draw, её координаты и цвет, а справа — файл и номер строки. Даже если один конфиг запускает другой.',
+        'Search the config map for cl_timer. You’ll see the draw command, its coordinates and color, plus the source file and line number, even when one config loads another.'),
+      detail:t('Переключайся между общими настройками и текущим модом. Меняй бинды, алиасы и переменные прямо в игре. Перед записью X-Q2 делает копию файла, из которой можно вернуть одну настройку, сохранив остальные правки.',
+        'Switch between global and mod settings. Edit bindings, aliases and variables in game. X-Q2 backs up the file before saving, so you can restore one setting and keep your other edits.'),
+      link:t('Найти, изменить и восстановить настройку','Find, edit and restore a setting'),
+      pictures:[['config-map',t('Поиск cl_timer и источник строки draw','Finding cl_timer and the source of a draw entry')]],
+    },
     {
       id:'languages', label:t('11 языков','11 languages'), guide:'interface',
       title:t('Выбери язык на глобусе','Pick a language on the globe'),
@@ -15,7 +31,7 @@ module.exports = function features(t) {
       pictures:[
         ['globe',t('Глобус и выбор языка в главном меню','Globe and language picker in the main menu')],
         ['home',t('Главное меню','Home screen'),t('Лучами света, молниями и плавностью переходов можно управлять отдельно.','Tune light rays, lightning and menu transitions independently.')],
-        ['themes',t('100 тем оформления','100 interface themes'),t('Выбери палитру для всего интерфейса. Цвета меню и браузеров меняются вместе.','Pick a palette for the whole interface. Menus and browsers change together.')],
+        ['neon',t('130 тем оформления','130 interface themes'),t('В 30 темах цвета логотипа, меню и браузеров плавно меняются. Если ты задал браузеру свои цвета, они сохранятся.','In 30 themes, colours shift smoothly across the logo, menus and browsers. Browsers with custom colours keep them.')],
         ['browsers',t('Браузеры в одном стиле','Consistent browsers'),t('Настройки браузеров серверов, демо и консольных переменных собраны в одном разделе.','Server, demo and console variable browser settings live in one place.')],
       ],
     },
@@ -64,10 +80,10 @@ module.exports = function features(t) {
       title:t('NVIDIA Reflex и Reflex 2 в Vulkan','NVIDIA Reflex and Reflex 2 in Vulkan'),
       text:t('Включи индикатор задержки рендера и сравни Reflex с режимом Reflex + Boost. Экспериментальный Reflex 2 Frame Warp уточняет поворот камеры по последнему движению мыши перед выводом кадра.',
         'Turn on the render latency indicator and compare Reflex with Reflex + Boost. Experimental Reflex 2 Frame Warp adjusts the camera angle using the latest mouse movement just before display.'),
-      detail:t('Запусти диагностику в Vulkan, WGL и EGL по очереди. В каждом режиме X-Q2 трижды проиграет одинаковый отрезок матча на q2dm1 и сохранит отчёт о частоте кадров и просадках.',
-        'Run diagnostics in Vulkan, WGL and EGL in turn. Each time, X-Q2 plays the same q2dm1 sequence three times and saves a report on frame rates and lows.'),
-      note:t('Нужны совместимые видеокарта и драйвер. Для Frame Warp дополнительно требуются включённый Reflex и отдельный модуль. В архивы beta 0.6 модуль не входит.',
-        'Requires a compatible GPU and driver. Frame Warp also needs Reflex enabled and a separate module. The beta 0.6 packages do not include that module.'),
+      detail:t('Нажми «Сравнить Vulkan, WGL и EGL». X-Q2 трижды проверит три отрезка матча на q2dm1 в каждом рендере. В одном отчёте ты увидишь частоту кадров и просадки по итогам 27 замеров.',
+        'Select “Compare Vulkan, WGL and EGL”. X-Q2 runs three sections of a q2dm1 match three times on each renderer. A single report shows frame rates and lows across all 27 passes.'),
+      note:t('С Beta 0.7 обе библиотеки Frame Warp входят в полный комплект и обновление. На совместимой видеокарте с подходящим драйвером включи Reflex или Reflex + Boost, затем Frame Warp.',
+        'Since Beta 0.7, both the full package and the update include the two Frame Warp libraries. With a supported GPU and driver, enable Reflex or Reflex + Boost, then Frame Warp.'),
       link:t('Сравнить рендеры и задержку','Compare renderers and latency'),
       pictures:[
         ['latency',t('Reflex и Reflex 2 Frame Warp включены в Vulkan','Reflex and Reflex 2 Frame Warp enabled in Vulkan')],
@@ -94,13 +110,31 @@ module.exports = function features(t) {
       title:t('Успей к броне первым','Get to the armor first'),
       text:t('Разметь маршрут на локальной карте и пройди его на время. На каждой контрольной точке увидишь отрыв от личного рекорда. Так проще найти прыжок, на котором теряешь скорость.',
         'Set checkpoints on a local map and run against the clock. Each split shows how far ahead of or behind your personal best you are. Find the jump that costs you speed.'),
-      detail:t('Потом сыграй с ботами OpenTDM-X и проверь, работает ли маршрут под огнём. Там, где сервер разрешает таймеры, следи за возвращением брони и усилений.',
-        'Then try the route under fire against OpenTDM-X bots. Where the server allows timers, track armor and powerup respawns.'),
+      detail:t('Потом сыграй с ботами OpenTDM-X и проверь, работает ли маршрут под огнём. Автоматические таймеры брони и усилений в сети работают только там, где они разрешены.',
+        'Then try the route under fire against OpenTDM-X bots. Automatic timers for armor and powerups work online only where permitted.'),
       link:t('Поставить контрольные точки','Set checkpoints'),
       pictures:[
         ['routes',t('Маршруты и контрольные точки','Routes and checkpoints')],
-        ['timers',t('Живые таймеры','Live item timers'),t('Собери одну панель или разнеси классы предметов по экрану.','Keep items together or place each item class separately.')],
+        ['timer-dock',t('Таймеры под оружием','Timers below the weapon bar'),t('Ряды центрируются под оружием. Если места мало, нижние панели поднимаются. Появление LagHax больше не сдвигает таймеры.','Rows stay centered below the weapon bar. The lower HUD moves up to make room. Timers stay put when LagHax appears.')],
+        ['timers',t('Живые таймеры','Live item timers'),t('Автозапуск при подборе требует разрешения для этого сервера. Вручную таймеры можно запускать везде.','Starting timers on pickup requires permission for that server. You can start timers manually anywhere.')],
         ['surface',t('Рисунок джампада всегда на виду','Keep jump pads visible'),t('Сохрани разметку площадки, даже если упрощаешь остальные поверхности.','Preserve jump pad markings even when you simplify the rest of the map.')],
+      ],
+    },
+    {
+      id:'tricks', label:t('Автотриксы','Automatic tricks'), guide:'routes',
+      title:t('Тренировка прыжков','Jump practice'),
+      rule:t('В сети автотриксы доступны только там, где они разрешены. Сервер может разрешить автоматические таймеры предметов и при этом запретить автотриксы.',
+        'Online, automatic tricks are available only where permitted. A server can allow automatic item timers and still disable automatic tricks.'),
+      text:t('Для тренировки доступны 343 маршрута на 18 картах. Назначь клавишу «Ближайший трикс» в разделе «Движение». Ненужные маршруты можно отключить в tricks.cfg.',
+        'Practise 343 routes across 18 maps. Bind the Nearest trick key under Movement. You can disable individual routes in tricks.cfg.'),
+      example:t('Пример на q2rdm2','Example on q2rdm2'),
+      detail:t('В локальной игре подойди к северному мостику и нажми назначенную клавишу. По твоей команде X-Q2 воспроизведёт связку из четырёх прыжков через мегу к рейлу. Повторным нажатием её можно прервать.',
+        'In a local game, approach the north bridge and press your assigned key to start a sequence of four jumps via Mega Health to the Railgun. Press it again to cancel.'),
+      link:t('Назначить клавишу и настроить tricks.cfg','Set a key and edit tricks.cfg'),
+      pictures:[
+        ['rdm2-bridge',t('q2rdm2 · Разбег по северному мостику','q2rdm2 · The run along the north bridge')],
+        ['rdm2-mega',t('Прыжок к мегаздоровью','The jump to Mega Health'),t('С площадки у меги сразу отталкиваемся для последнего прыжка.','The Mega Health platform is the takeoff point for the final jump.')],
+        ['rdm2-rail',t('Финиш у рейлгана','Reaching the Railgun'),t('После приземления остаётся сделать несколько шагов до оружия.','The weapon is a few steps past the landing spot.')],
       ],
     },
     {
@@ -115,3 +149,4 @@ module.exports = function features(t) {
     },
   ];
 };
+module.exports.photoKey = photoKey;

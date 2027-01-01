@@ -73,9 +73,27 @@
   {
     "id": "routes",
     "ru": {
-      "title": "Маршруты и личные рекорды",
-      "summary": "Разметь путь между двумя предметами и сравни время на отсечках, чтобы найти участок, где теряешь скорость.",
+      "title": "Автотриксы и личные рекорды",
+      "summary": "В сети автотриксы, как и автоматические таймеры предметов, доступны только там, где они разрешены для конкретного сервера. Для каждой функции нужно отдельное разрешение. Для тренировки доступны 343 маршрута на 18 картах.",
       "sections": [
+        {
+          "heading": "Пример на q2rdm2 · через мегу к рейлу",
+          "steps": [
+            "Открой «Настройки → Управление → Клавиши и бинды → Движение → Ближайший трикс». Назначь свободную клавишу. Если J свободна, подойдёт и команда bind j \"xq2_trick\".",
+            "Проверь, что включено предсказание движения (cl_predict 1). В локальной игре встань на северном мостике перед мегой. С места на самой площадке меги этот маршрут не запускается.",
+            "Нажми назначенную клавишу, чтобы начать серию из четырёх прыжков через мегу к рейлу. Если стоишь у края, сначала сделаешь шаг назад для разгона. Нажми ещё раз, чтобы отменить трикс. Набранная скорость сохранится."
+          ],
+          "tip": "В локальной игре автотриксы разрешены. В сети приоритет у настройки сервера sv_trickses_enabled. Если сервер её не сообщает, X-Q2 проверит разрешение на q2pro-x.com. Если видишь сообщение о проверке, подожди пару секунд и снова нажми клавишу."
+        },
+        {
+          "heading": "Оставь только северный заход к рейлу",
+          "steps": [
+            "После первого запуска открой в папке X-Q2 файл x-q2-profile\\baseq2\\x-q2\\tricks.cfg в текстовом редакторе.",
+            "Найди q2rdm2. Число после двоеточия обозначает маршрут. Меняй только цифру после пробела. Для северного захода оставь q2rdm2:3 1, для южного укажи q2rdm2:0 0.",
+            "Сохрани файл в UTF-8 и перезайди на карту. Для возврата южного захода укажи q2rdm2:0 1. Команда exec tricks.cfg не нужна."
+          ],
+          "tip": "В tricks.cfg ты выбираешь маршруты для всех модов. Файл не даёт разрешения на автотриксы. По умолчанию выбраны все маршруты. Чтобы отключить маршрут, которого нет в файле, добавь строку с 0. При повторах 0 имеет приоритет."
+        },
         {
           "heading": "Подготовь локальную карту",
           "steps": [
@@ -106,9 +124,27 @@
       ]
     },
     "en": {
-      "title": "Route practice and personal bests",
-      "summary": "Mark a path between two items and compare split times to find where you lose speed.",
+      "title": "Automatic tricks and personal bests",
+      "summary": "Online, automatic tricks and automatic item timers are available only on servers where they are allowed. Each feature needs separate permission. You can practice 343 routes across 18 maps.",
       "sections": [
+        {
+          "heading": "Example on q2rdm2 · via Mega Health to the Railgun",
+          "steps": [
+            "Open Settings → Controls → Keys and binds → Movement → Nearest trick. Assign an unused key. If J is free, you can also enter bind j \"xq2_trick\" in the console.",
+            "Check that movement prediction is on (cl_predict 1). In a local game, stand on the north bridge facing Mega Health. This route cannot start from a standstill on the Mega Health platform.",
+            "Press your assigned key to start a sequence of four jumps via Mega Health to the Railgun. If you start near the edge, you’ll first step back for a running start. Press again to cancel the trick and keep your momentum."
+          ],
+          "tip": "Local games allow automatic tricks. Online, the server’s sv_trickses_enabled setting takes priority. If the server omits it, X-Q2 checks q2pro-x.com for permission. If the check is pending, wait a couple of seconds and press the key again."
+        },
+        {
+          "heading": "Keep the north approach and disable the south",
+          "steps": [
+            "After the first launch, open x-q2-profile\\baseq2\\x-q2\\tricks.cfg under your X-Q2 folder in a text editor.",
+            "Find q2rdm2. The number after the colon identifies the route. Change only the digit after the space. Keep q2rdm2:3 1 for the north approach and set q2rdm2:0 0 for the south approach.",
+            "Save as UTF-8 and rejoin the map. To restore the south approach, set q2rdm2:0 1. You do not need to run exec tricks.cfg."
+          ],
+          "tip": "Use tricks.cfg to choose routes for all mods. The file cannot grant permission to use automatic tricks. All routes are selected by default. To disable a route missing from the file, add an entry with 0. For duplicate entries, 0 takes priority."
+        },
         {
           "heading": "Start a local map",
           "steps": [
@@ -143,7 +179,7 @@
     "id": "timers",
     "ru": {
       "title": "Таймеры предметов в матче",
-      "summary": "Следи за возрождением брони, оружия и усилений. Запускай отсчёт вручную или при своём подборе, если сервер разрешает.",
+      "summary": "Ручные таймеры предметов работают на любом сервере. Автостарт при подборе доступен только с разрешения для этого сервера. Разрешение на автотриксы действует отдельно.",
       "sections": [
         {
           "heading": "Включи панель и выбери предметы",
@@ -178,15 +214,15 @@
           "steps": [
             "Открой «Панель таймеров». Для одной полосы отключи «Разделить по классам» и задай общие X и Y. Значение −1 включает автоматическое размещение по этой оси.",
             "Для четырёх панелей включи разделение и задай X и Y отдельно для брони, усилений, оружия и прочих предметов. Общие координаты при этом не действуют.",
-            "В beta 0.6, если сохранённая позиция мешает двигать общую панель, открой «Настройки» → «HUD и прицел» → «HUD арены» → «Размеры и позиции». Выбери «Передвинуть панели...» или отключи «Расположение панелей HUD» для всех панелей. Профили сохранятся.",
-            "В beta 0.7, если общие X и Y заблокированы профилем, нажми «Изменить...» → «Вернуть X и Y для таймеров». Остальные панели останутся на месте."
-          ]
+            "Если X и Y недоступны, проверь номер профиля над ползунками. Выбери «Изменить...» → «Вернуть X и Y для таймеров». Остальные панели останутся на месте."
+          ],
+          "tip": "В автоматическом режиме ряды выравниваются по центру под панелью оружия. Если она скрыта, ориентиром служит центр экрана. При пересечении с HUD таймеры временно смещаются без изменения сохранённых координат. LagHax ряды не сдвигает."
         }
       ]
     },
     "en": {
       "title": "Live item timers",
-      "summary": "Track armor, weapons and powerups. Start countdowns manually or on your own pickups when the server allows it.",
+      "summary": "Manual item timers work on any server. Automatic starts on pickup require permission for that server. Permission for automatic tricks is separate.",
       "sections": [
         {
           "heading": "Show the strip and pick an item",
@@ -221,9 +257,9 @@
           "steps": [
             "Open Timer panel. For one strip, turn off Split by class and set the shared X and Y coordinates. Use −1 for automatic placement on either axis.",
             "For four strips, enable Split by class. Set X and Y separately for Armor, Powerups, Weapons and Other. The shared coordinates have no effect in this mode.",
-            "In beta 0.6, if a saved position overrides the shared coordinates, open Settings → HUD and aim → Arena HUD → Size and position. Choose Move widgets... or set HUD panel positions to Off for all panels. Your profiles stay saved.",
-            "In beta 0.7, if a profile locks the shared X and Y controls, select Change position... → Use X and Y for timers. Other panels stay in place."
-          ]
+            "If X and Y are locked, check the profile number above the sliders. Select Change position... → Use X and Y for timers. Other panels stay in place."
+          ],
+          "tip": "Automatic rows are centered under the weapon bar or on the screen if the bar is hidden. Timers move temporarily to avoid overlapping the HUD. Saved coordinates stay intact. Showing or hiding LagHax leaves the rows in place."
         }
       ]
     }

@@ -71,8 +71,8 @@ function page(lang, mode) {
   const t = tr(lang);
   const tagline = t('Клиент для Quake II', 'Quake II client');
   const title = 'X-Q2 — ' + tagline;
-  const description = t('X-Q2 для Quake II. Перевод в консоли на 11 языков, новый HUD и меню модов, Vulkan с NVIDIA Reflex и Reflex 2. Закрытая бета для подписчиков QuakeJourney на Boosty.',
-    'X-Q2 for Quake II. Translate chat in 11 languages, explore the new HUD and mod menus, and try Vulkan with NVIDIA Reflex and Reflex 2. Closed beta for QuakeJourney subscribers on Boosty.');
+  const description = t('X-Q2 для Quake II. Настраиваемый HUD, карта конфигов, перевод чата, 11 языков интерфейса и Vulkan с NVIDIA Reflex и Reflex 2. Закрытая бета для подписчиков Boosty.',
+    'X-Q2 for Quake II. Customizable HUD, config map, chat translation, 11 interface languages and Vulkan with NVIDIA Reflex and Reflex 2. Closed beta for Boosty subscribers.');
   const call = `<a class="action" href="${boosty}" target="_blank" rel="noopener noreferrer">${t('Перейти на Boosty','Visit Boosty')}${icon('external')}</a>`;
   const close = `<button type="button" class="square" data-close aria-label="${t('Закрыть','Close')}">${icon('close')}</button>`;
   const arrows = action => ['left','right'].map((side,i)=>`<button class="square" type="button" data-${action}="${i*2-1}" aria-label="${i ? t('Следующий кадр','Next screenshot') : t('Предыдущий кадр','Previous screenshot')}">${icon(side)}</button>`).join('');
@@ -81,13 +81,14 @@ function page(lang, mode) {
   ];
   const looks = [['blueprint',t('Чертёж','Blueprint')],['contours',t('Карандаш','Pencil')],['hatch',t('Топография','Contours')]];
   const list = features(t);
-  const screens = list.flatMap(chapter => chapter.pictures.map(([key,label])=>[key+'-'+lang,label]));
+  const screens = list.flatMap(chapter => chapter.pictures.map(([key,label])=>[features.photoKey(key,lang),label]));
   const styles = [['classic',t('Исходные текстуры','Original textures')], ...looks];
   const allShots = [...shots, ...screens, ...styles];
   function photo(key,label,size='(max-width: 800px) 100vw, 800px') {
     const src = media+key+'-sm.jpg';
+    const width = key==='config-map-en' ? 1280 : 1920;
     const fallback = `<img loading="lazy" alt="${esc(label)}" width="1920" height="1080" src="${src}">`;
-    return `<img decoding="async" width="1920" height="1080" alt="${esc(label)}" data-src="${src}" data-srcset="${src} 800w, ${media}${key}.jpg 1920w" sizes="${size}"><noscript>${fallback}</noscript>`;
+    return `<img decoding="async" width="1920" height="1080" alt="${esc(label)}" data-src="${src}" data-srcset="${src} 800w, ${media}${key}.jpg ${width}w" sizes="${size}"><noscript>${fallback}</noscript>`;
   }
   const zoom = (key,label,inside) => `<a class="zoom" href="${media}${key}.jpg" data-shot="${key}" aria-label="${t('Увеличить','Enlarge')} · ${esc(label)}">${inside}<span class="expand">${icon('expand')}</span></a>`;
   const examples = [
@@ -108,16 +109,17 @@ function page(lang, mode) {
     return `<figure>${zoom(key,label,photo(key,label,wide?'(max-width: 760px) 100vw, 660px':'(max-width: 700px) 100vw, 440px'))}
       <figcaption>${esc(label)}${caption ? `<p>${esc(caption)}</p>`:''}</figcaption></figure>`;
   }
-  function chapter({id,label,title,text,detail,link,guide,pictures,note}) {
+  function chapter({id,label,title,text,detail,example,link,guide,pictures,note,rule}) {
     const [[name,alt], ...others] = pictures;
-    const sub = others.map(([key,...rest])=>[key+'-'+lang,...rest]);
-    const lead = name+'-'+lang;
+    const sub = others.map(([key,...rest])=>[features.photoKey(key,lang),...rest]);
+    const lead = features.photoKey(name,lang);
     return `<section class="chapter" id="${id}" aria-labelledby="heading-${id}"><div class="wrap">
       <div class="feature">
         <div class="copy">
           <div class="eyebrow">${label}</div><h2 id="heading-${id}">${title}</h2>
+          ${rule ? `<aside><strong>${esc(rule)}</strong></aside>`: ''}
           <p>${text}</p>${id==='chat' ? sample : ''}
-          <p>${detail}</p>${note?`<aside>${note}</aside>`:''}
+          <p>${example ? `<strong>${esc(example)}</strong><br>` : ''}${detail}</p>${note?`<aside>${note}</aside>`:''}
           ${guideLink(lang,guide,link)}
         </div>
         <div class="showcase">${zoom(lead,alt,photo(lead,alt,'(max-width: 930px) 100vw, 56vw'))}
@@ -129,7 +131,7 @@ function page(lang, mode) {
   const specs = [
     ['gpu','Vulkan · WGL · EGL',t('Reflex и Reflex 2 в Vulkan','Reflex and Reflex 2 in Vulkan'),'video'],
     ['cross','OpenTDM-X',t('Тренировки с ботами','Bot practice'),'bots'],
-    ['layout',t('100 тем','100 themes'),t('Меню и браузеры','Menus and browsers'),'interface'],
+    ['layout',t('130 тем','130 themes'),t('Меню и браузеры','Menus and browsers'),'interface'],
     ['world',t('11 языков','11 languages'),t('Меню и перевод чата','Menus and chat translation'),'chat'],
   ];
   const questions = [
@@ -142,6 +144,12 @@ function page(lang, mode) {
     [t('Можно оставить Q2PRO-X и свои паки?','Can I keep Q2PRO-X and my packs?'),
      t('Да. X-Q2-Transfer.exe подключит существующую папку игры или скопирует ресурсы по твоему выбору. Можно перенести настройки, бинды и избранные серверы. X-Q2 хранит свой профиль отдельно.',
        'Yes. Use X-Q2-Transfer.exe to share your existing game folder or copy its resources. You can import settings, key bindings and favorite servers. X-Q2 keeps its own profile.'),'transfer'],
+    [t('На каких серверах доступны автотриксы и автоматические таймеры?', 'Where can I use automatic tricks and automatic item timers?'),
+     t('Для каждой функции нужно отдельное разрешение на этом сервере. Например, сервер может разрешить автоматические таймеры предметов и запретить автотриксы. Если разрешения на трикс нет, клавиша его не запустит. В локальной игре можно тренироваться сразу.',
+       'Each feature needs its own permission for the server you’re playing on. A server may allow automatic item timers but disable automatic tricks. Without permission, pressing the key won’t start a trick. You can practise in a local game at any time.'),'routes'],
+    [t('Как отключить один автотрикс?', 'How do I disable a single trick?'),
+     t('В файле x-q2-profile/baseq2/x-q2/tricks.cfg замени, например, q2rdm2:3 1 на q2rdm2:3 0. Сохрани файл в UTF-8 и перезайди на карту. Это отключит северный заход через мегу. Личные настройки позволяют исключить маршруты, но не дают разрешения играть с автотриксами в сети.',
+       'In x-q2-profile/baseq2/x-q2/tricks.cfg, change q2rdm2:3 1 to q2rdm2:3 0, for example. Save as UTF-8 and rejoin the map. This disables the north route via Mega Health. Your file can exclude routes but cannot grant permission to use automatic tricks online.'),'routes'],
     [t('Как разобраться с рывками в сетевой игре?', 'How do I troubleshoot stutter online?'),
      t('Открой «Бог сети» в режиме диагностики и посмотри, что происходило в момент рывка. В режиме «С подтверждением» можно проверить рекомендации по одной. Для сглаживания коррекций от сервера попробуй адаптивный режим LAGHAX.',
        'Open Network God in diagnostic mode and check what happened when you felt the hitch. Try its suggestions one at a time with confirmation enabled. Adaptive LAGHAX can smooth out position corrections from the server.'),'network'],
@@ -172,8 +180,8 @@ ${header(lang,theme)}
       <div class="identity"><i></i> Windows x64 <span>/</span> by ly</div>
       <h1><img src="${media}wordmark.png" alt="X-Q2"></h1>
       <p class="tagline">${tagline}</p>
-      <p class="pitch">${t('Новый HUD и меню модов, перевод чата прямо в консоли и Vulkan с поддержкой NVIDIA Reflex и Reflex 2.',
-        'A new HUD and mod menus, chat translation right in the console, and Vulkan with NVIDIA Reflex and Reflex 2 support.')}</p>
+      <p class="pitch">${t('Настрой HUD под себя, найди нужную настройку в конфигах и общайся в чате на своём языке. В Vulkan доступны NVIDIA Reflex и Reflex 2.',
+        'Customize your HUD, find settings in your configs and chat in your own language. Vulkan supports NVIDIA Reflex and Reflex 2.')}</p>
       <p class="access"><i aria-hidden="true"></i><span class="status-text">${t('Текущий статус:', 'Current status:')} <strong>${t('Закрытая бета для подписчиков Boosty','Closed beta for Boosty subscribers')}</strong></span></p>
       <div class="buttons">${changes.link(lang)}${call}<a class="action alt" href="#features">${t('Возможности','Explore features')}${icon('arrow')}</a></div>
     </div>

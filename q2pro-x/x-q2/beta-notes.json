@@ -1,4 +1,232 @@
 {
+  "0.8": {
+    "date": "2027-01-01",
+    "ru": [
+      {
+        "title": "Оформление и меню",
+        "items": [
+          "В «Пресеты → Темы оформления» добавлены 30 анимированных тем в группах «Градиенты · Небо», «Градиенты · Вода» и «Градиенты · Неон». Теперь доступны 130 тем и стандартное оформление X-Q2. В образцах видны все цвета градиента. Цвета плавно меняются на логотипе, в меню и в браузерах, использующих тему меню. Собственные цвета браузеров сохраняются.",
+          "В «Настройки → Интерфейс → Логотип и эффекты» появилась «Пульсация логотипа». При затухании букв под ними слегка проступают металлический каркас и 12 пар вращающихся шестерён. Вместе со свечением меняются тени глобуса и кнопок. Цикл длится 16,8 секунды. Эффект работает с любой темой и по умолчанию выключен.",
+          "В дереве меню дочерние страницы раскрываются сразу под своим разделом. Например, «Синхронизация и фильтрация» находится под «Видео». Это работает и в главном меню, и в меню по Esc во время игры.",
+          "Прозрачность фона меню (cl_menu_alpha) действует только на загруженной карте и при просмотре демо. При 0 фон полностью прозрачный, при 1 — непрозрачный. После отключения от сервера возвращается оформление выбранной темы."
+        ]
+      },
+      {
+        "title": "Видео и диагностика",
+        "items": [
+          "Рядом с выбором рендера появилась кнопка «Сравнить Vulkan, WGL и EGL». Клиент проверяет три отрезка одной записи q2dm1 по три раза на каждом рендере. Всего 27 замеров, около шести минут плюс загрузка. Затем возвращаются исходный рендер и меню. Быстрый тест текущего рендера сохранён.",
+          "В одном TXT-отчёте собраны средний FPS, 1% low, 0,1% low, 99-й процентиль времени кадра и время обработки кадра на CPU и GPU, а также время вывода. При достаточном количестве данных клиент указывает вероятную причину ограничения FPS.",
+          "Диагностика точнее отражает формат цвета, частоту экрана, Frame Warp, режим фильтрации, чёткость текстур, яркость, прозрачность и ограничение размера значков предметов.",
+          "Список частот обновления учитывает выбранное разрешение. Просмотр других режимов не сбрасывает сохранённую частоту. В меню унифицировано название «Как на рабочем столе».",
+          "В Vulkan анизотропия работает и с билинейной фильтрацией. Режимы с точечным увеличением сохраняют чёткие края пикселей. В разделе «Синхронизация и фильтрация» можно изменить чёткость дальних текстур на всех трёх рендерах. Диапазон от −1 до +1, исходная детализация при 0. Настройка действует при линейном смешивании mip-уровней.",
+          "У значков предметов появились яркость от 0,25 до 2 и ограничение размера вблизи. Длинную сторону значка можно ограничить в процентах от высоты экрана с сохранением пропорций. Значение 0 снимает ограничение.",
+          "В Vulkan сокращены расчёты динамического освещения для неподвижных поверхностей, до которых свет не доходит."
+        ]
+      },
+      {
+        "title": "Прицелы, HUD и чат",
+        "items": [
+          "Библиотека прицелов хранит до 16 именованных наборов. В каждом сохраняются обычный и зум-прицел, цвета и контуры. Для предпросмотра доступны пять вариантов фона. Команда crosshair_next переключает наборы по кругу, crosshair_load имя выбирает набор по названию.",
+          "В FFA и дуэлях можно включить «Разницу во фрагах». HUD показывает отрыв или отставание от лучшего соперника, когда таблица сервера позволяет однозначно определить счёт.",
+          "Исправлено размещение HUD, когда часть групп таймеров расставлена вручную, а часть автоматически. Панели оружия и статуса учитывают занятое место, строки draw обходят видимые группы по отдельности. Заданные координаты сохраняются.",
+          "Можно настроить ширину чата и скрывать повторные сообщения вместе с их звуковыми уведомлениями на выбранный интервал. В консоли сохраняется полная история."
+        ]
+      },
+      {
+        "title": "Серверы и сеть",
+        "items": [
+          "В «Избранном» появилась кнопка «Ждать игрока». После двух подтверждений, что сервер пуст, клиент уведомит о появлении первого игрока. Если сервер не различает людей и ботов, появится уведомление об активности. Наблюдение работает для одного сервера до 30 минут. Та же кнопка отменяет ожидание. Для подключения нужно нажать «Войти».",
+          "Если при прямом подключении сервер запрашивает пароль, открывается окно со скрытым вводом. Пароль из этого окна используется для текущего подключения и не записывается в конфиг.",
+          "При смене направления, прыжке и приседании клиент может раньше отправить готовую команду, если позволяет лимит пакетов. Параметр cl_early_move включён по умолчанию и действует при группировке команд в протоколе 36 с заданным лимитом пакетов. Лимит и шаг физики сохранены.",
+          "Плавность переходов Jitter Shield теперь рассчитывается по прошедшему времени и меньше зависит от FPS."
+        ]
+      },
+      {
+        "title": "Тренировка прыжков",
+        "items": [
+          "Сглажены повороты камеры, движение и подъём на уступы во время автотриксов, в том числе при выходе из воды на q2dm1. Траектории и физика сохранены. Повторное нажатие сразу возвращает управление.",
+          "Под пунктом «Ближайший трикс» появился переключатель «Сообщения автотриксов». При cl_trick_messages 0 скрываются статусы и причины отказа. По умолчанию сообщения включены. В сети автотриксы по-прежнему работают только там, где разрешены. Разрешение на таймеры выдаётся отдельно."
+        ]
+      },
+      {
+        "title": "Настройки, перенос и демо",
+        "items": [
+          "Подсказка параметра показывает источник его значения при запуске, если клиент смог его определить. Наведи курсор на параметр и нажми F4, чтобы открыть соответствующую запись в карте конфигов.",
+          "Карта конфигов останавливает восстановление, если после внешней правки строка сместилась и найдено несколько подходящих записей. Это защищает соседние настройки от случайной замены.",
+          "X-Q2-Transfer повторно проверяет соответствие клиента перед записью настроек. Если после предпросмотра EXE заменили, перенос останавливается. Поддерживается перенос бинда crosshair_next.",
+          "В браузере демо к группировке по годам и месяцам добавлены дни. Дата берётся из времени последнего изменения файла. Новые дни идут сверху, внутри дня сохраняется выбранная сортировка. Теперь можно раскрыть больше 256 групп, исправлено освобождение памяти при закрытии клиента.",
+          "Встроенная запись диагностики q2dm1 больше не попадает в список пользовательских демо. Своя запись с тем же именем в папке demos остаётся доступной."
+        ]
+      },
+      {
+        "title": "Звук",
+        "items": [
+          "Громкость собственных прыжков, приземлений, звуков боли и выстрелов регулируется отдельно. Исходная громкость соответствует значению 50.",
+          "Голос соперника можно выбрать независимо от модели. Доступны голос модели, мужской, женский и киборг. Меняются игровые звуки прыжков, боли и смерти. Голосовой чат остаётся прежним.",
+          "Добавлен отдельный сигнал фрага с предпрослушиванием. Он срабатывает, когда клиент распознаёт сообщение сервера о твоём фраге. По умолчанию сигнал выключен."
+        ]
+      }
+    ],
+    "en": [
+      {
+        "title": "Appearance and menus",
+        "items": [
+          "Presets → Interface themes now includes 30 animated themes in the Sky, Water and Neon groups. There are 130 themes plus the X-Q2 default. Swatches show all the gradient colours. The logo, menus and browsers that follow the menu theme change colour smoothly. Browsers with custom colours keep them.",
+          "Settings → Interface → Logo and effects now includes Logo pulse. As the lettering fades, a metal frame with 12 pairs of turning gears shows faintly through it. The shadows beneath the globe and buttons change with the glow. The 16.8-second cycle works with any theme and is off by default.",
+          "The menu tree expands each section directly below its parent. For example, Sync and filtering appears under Video. This applies to both the main menu and the in-game Esc menu.",
+          "Menu background opacity (cl_menu_alpha) applies only on a loaded map or during demo playback. At 0 the background is fully transparent. At 1 it is opaque. Disconnecting restores the selected theme’s background."
+        ]
+      },
+      {
+        "title": "Video and diagnostics",
+        "items": [
+          "Compare Vulkan, WGL and EGL is next to the renderer selector. X-Q2 tests three sections of the same q2dm1 recording three times each on every renderer, for a total of 27 passes. Allow about six minutes plus loading time. X-Q2 then restores the original renderer and menu. The quick test of the current renderer remains available.",
+          "A single text report compares average FPS, 1% and 0.1% lows, 99th-percentile frame time, CPU and GPU times and time spent presenting frames. When enough data is available, the report suggests what may be limiting frame rate.",
+          "Diagnostics now account for the colour format, refresh rate, Frame Warp, texture filtering and sharpness, and pickup icon brightness, opacity and size limit.",
+          "The refresh rate list follows the selected resolution. Browsing other modes preserves the saved rate. The option to match the desktop now has a consistent label throughout the menus.",
+          "Vulkan supports anisotropy with bilinear filtering. Nearest magnification preserves sharp pixel edges. In Sync and filtering, adjust distant texture sharpness from −1 to +1 on all three renderers. Zero keeps the original detail. This control applies to filters that blend between mip levels.",
+          "Pickup icons have brightness and maximum size controls. Brightness ranges from 0.25 to 2. Limit the longest side of nearby icons to a percentage of screen height while keeping their proportions. Set the limit to 0 to remove it.",
+          "Vulkan skips unnecessary dynamic lighting calculations on static surfaces beyond the lights’ reach."
+        ]
+      },
+      {
+        "title": "Crosshairs, HUD and chat",
+        "items": [
+          "The crosshair library stores up to 16 named presets. Each saves both regular and zoom crosshairs, including colours and outlines. Five preview backgrounds are available. Use crosshair_next to cycle through presets or crosshair_load name to select one.",
+          "In FFA and duels, Frag difference shows your lead or deficit against the best opponent when the server scoreboard clearly identifies the scores.",
+          "Fixed HUD placement when some timer groups use manual positions and others use automatic placement. Weapon and status bars adjust to the space occupied by timers. Custom draw lines avoid visible groups individually. Saved coordinates are preserved.",
+          "Adjust chat width and suppress repeated messages and their notification sounds for a chosen interval. The console keeps the complete history."
+        ]
+      },
+      {
+        "title": "Servers and networking",
+        "items": [
+          "In Favorites, click Watch activity. After two replies confirm the server is empty, X-Q2 alerts you when the first player joins. Servers that do not distinguish people from bots get a general activity notice. Watch one server for up to 30 minutes. Use the same button to stop watching. Click Join to connect.",
+          "Direct connections now show a masked password prompt when the server requests a password. The prompt uses it for the current connection and keeps it out of the config.",
+          "X-Q2 can send a ready command sooner when you change direction, jump or crouch and the packet budget allows. The cl_early_move option is on by default and works with protocol 36, command batching and a configured packet limit. The limit and physics step are unchanged.",
+          "Jitter Shield transitions now use elapsed time to stay more consistent across frame rates."
+        ]
+      },
+      {
+        "title": "Jump practice",
+        "items": [
+          "Camera turns, movement and step-ups are smoother during automatic tricks, including the jumps out of the water on q2dm1. Routes and physics are unchanged. Press the key again to take control immediately.",
+          "The Auto-trick messages switch is below Nearest trick. Set cl_trick_messages to 0 to hide status messages and explanations when a trick cannot run. Messages are on by default. Online tricks remain available only where permitted. Item timers have separate permissions."
+        ]
+      },
+      {
+        "title": "Settings, transfer and demos",
+        "items": [
+          "Setting hints now show the source of a startup value when available. Hover over the setting and press F4 to open its entry in the config map.",
+          "If an external edit moves a line and leaves multiple matching entries, the config map stops the restore to protect neighbouring settings.",
+          "X-Q2-Transfer checks the client again before writing settings. If the executable changed after the preview, the import stops. The tool also supports importing a crosshair_next binding.",
+          "The demo browser now groups recordings by day within each year and month, using file modification dates. Recent days come first. The selected sort order applies within each day. The browser can expand more than 256 groups and releases its view data on shutdown.",
+          "The built-in q2dm1 diagnostics clip is hidden from the demo library. Personal recordings with the same name in the demos folder remain visible."
+        ]
+      },
+      {
+        "title": "Sound",
+        "items": [
+          "Adjust the volume of your own jumps, landings, pain sounds and gunshots separately. A value of 50 preserves the original volume.",
+          "Choose an opponent’s voice independently of the visible player model. Options include the model voice, male, female and cyborg. This affects jump, pain and death sounds and leaves voice chat unchanged.",
+          "A separate frag sound is available with a preview. It plays when X-Q2 recognises your frag in a server message and is off by default."
+        ]
+      }
+    ]
+  },
+  "0.7": {
+    "date": "2026-12-31",
+    "ru": [
+      {
+        "title": "Карта конфигов",
+        "items": [
+          "В «Настройки → Конфиги → Карта конфигов» можно посмотреть общие настройки и параметры текущего мода. Поиск и фильтры по категориям и файлам помогают найти переменную, бинд, алиас или строку draw.",
+          "Видны текущее значение, источник и место сохранения. Для настроек, прочитанных из файла, показываются имя файла и номер строки. Учитываются вложенные вызовы exec. Значения по умолчанию и изменения в памяти отмечены отдельно.",
+          "Теперь можно прямо в игре переназначить клавишу, изменить алиас, переместить строку draw, поменять её цвет или убрать с экрана. Например, по запросу cl_timer можно найти строку, выводящую таймер, и посмотреть, из какого конфига она пришла.",
+          "Перед перезаписью файла клиент создаёт резервную копию. Копию можно сделать и вручную. Восстановление по дате возвращает выбранную настройку, сохраняя последующие изменения других строк. При конфликте с внешней правкой клиент предлагает обновить список. Сложные скрипты защищены от неоднозначной замены."
+        ]
+      },
+      {
+        "title": "Живые таймеры и HUD",
+        "items": [
+          "В сетевой игре таймеры запускаются при подборе предметов только там, где это разрешено. При автоматическом расположении таймеры выстраиваются по центру под оружием. Если оружие скрыто, ориентиром служит центр экрана. При увеличении таймеров или добавлении рядов нижние панели поднимаются, освобождая место.",
+          "Ручное расположение сохраняется. При пересечении с основным HUD клиент временно смещает таймеры, сохраняя исходные координаты. Появление и скрытие LagHax больше не сдвигают ряды.",
+          "Если координаты задаёт профиль HUD, над недоступными X и Y видны номер профиля, причина блокировки и переход в редактор. Можно вернуть управление ползункам только для таймеров. При разделении по классам доступны четыре независимых позиции. Для ленты фрагов и индикатора задержки тоже показано, откуда берутся координаты.",
+          "Таймеры и LagHax оформлены в стиле аренного HUD. Обновлены подложки, цифры и силуэты оружия. Сохранены цвета предметов, предупреждения и пользовательские шрифты."
+        ]
+      },
+      {
+        "title": "Автотриксы · 343 маршрута на 18 картах",
+        "items": [
+          "В сети автотриксы работают только при наличии разрешения для конкретного сервера. Сервер задаёт его через sv_trickses_enabled независимо от автоматических таймеров предметов. Если сервер не сообщил решение, X-Q2 проверяет подписанный ответ сайта. В локальной игре можно тренироваться сразу.",
+          "Чтобы запустить один трикс, подойди к началу маршрута и нажми «Ближайший трикс». X-Q2 воспроизведёт связку движений с учётом карты, твоей позиции и скорости. Чтобы прервать её, нажми клавишу ещё раз, открой меню или переключись на другое окно.",
+          "Камера плавно поворачивается в начале манёвра. Клиент проверяет траекторию с учётом физики сервера, контролирует прохождение и дожидается подтверждения приземления. Отдельные маршруты требуют скорости на входе, движения в воде или определённого положения лифта.",
+          "На ztn2dm3 доступны два варианта прыжка со ступенек у ракетницы на площадку перед чейнганом. На q2dm3 можно запрыгнуть с восточной кнопки трубы к меге или с западной к выходу. На q2rdm2 доступны короткий заход на рейл с юга и связка из четырёх прыжков с северного мостика через мегу.",
+          "Все движения встроены в клиент. Для каждого есть отдельный переключатель и описание в tricks.cfg. Настройки общие для всех модов. X-Q2-Transfer сохраняет прямую привязку клавиши к xq2_trick при переносе."
+        ]
+      },
+      {
+        "title": "Движение и интерфейс",
+        "items": [
+          "Исправлено дрожание картинки при поездке на лифте, в том числе на q2dm1 и ztn2dm3. Камера согласует предсказанное положение игрока с движением платформы. Исправление действует и при выключенном визуальном упрощении.",
+          "После перехода по ссылке в другое меню Esc или правая кнопка мыши возвращают к исходному пункту с прежней прокруткой. Например, из «Строки draw и таймеры» можно вернуться прямо в «Живые таймеры».",
+          "Убрано двоение букв в названиях пресетов освещения и видимости, личных заголовках и цитатах. Длинные названия и области нажатия остаются в пределах своей колонки даже при увеличенном шрифте.",
+          "Простые текстовые приветствия серверов теперь оформлены в теме интерфейса мода. Заголовок и ссылки выделены. Для сложной серверной разметки сохранён штатный вывод."
+        ]
+      },
+      {
+        "title": "NVIDIA Reflex 2 Frame Warp",
+        "items": [
+          "В полный комплект и обновление входят обе библиотеки Frame Warp. Отдельная загрузка не требуется. На совместимом оборудовании выбери Vulkan, включи NVIDIA Reflex или Reflex с Boost, затем включи Frame Warp. При первой установке Frame Warp по умолчанию выключен."
+        ]
+      }
+    ],
+    "en": [
+      {
+        "title": "Config map",
+        "items": [
+          "Open Settings → Configs → Config map to inspect global settings and the current mod. Search or filter by category and file to find console variables, key bindings, aliases and draw entries.",
+          "See the current value, its source and where changes will be saved. If a setting came from a file, X-Q2 shows the file and line number. It tracks nested exec calls and distinguishes defaults from changes made in memory.",
+          "Reassign a key, change an alias, move a draw label, change its colour or hide it directly in the game. For example, search for cl_timer to find the draw command behind a timer and see which file it came from.",
+          "X-Q2 backs up a file before overwriting it. You can also create a backup manually. Pick a date to restore just the selected setting and keep later edits to other entries. If another program changed the file, refresh the list before saving. Complex scripts are protected from ambiguous replacements."
+        ]
+      },
+      {
+        "title": "Live item timers and HUD",
+        "items": [
+          "Online, starting timers on item pickup requires permission for that server. With automatic placement, timer rows are centred under the weapon bar. If it is hidden, the rows use the screen centre. Larger timers and extra rows move the lower panels up to make room.",
+          "Manual positions are preserved. When a timer overlaps the main HUD, X-Q2 moves it temporarily without changing its saved coordinates. Timer rows stay put when the LagHax indicator appears or disappears.",
+          "If a HUD profile controls the position, the disabled X and Y sliders show the profile number, an explanation and a link to the editor. You can restore slider control for the timers alone. Splitting timers by class gives you four independent positions. The frag feed and latency indicator also show which profile controls their coordinates.",
+          "Item timers and LagHax follow the Arena HUD theme. Updated backgrounds, numbers and weapon silhouettes preserve item colours, warning signals and custom fonts."
+        ]
+      },
+      {
+        "title": "Automatic tricks · 343 routes across 18 maps",
+        "items": [
+          "Online, automatic tricks require permission for the current server. The server can allow or deny them via sv_trickses_enabled independently of automatic item timers. If the server gives no decision, X-Q2 checks the website’s signed response. Local games allow practice right away.",
+          "You choose when to start. Approach a route and press your Nearest trick key. X-Q2 uses your position and speed to play back one matching movement sequence on that map. Press again, open the menu or switch windows to cancel.",
+          "The camera turns smoothly into the manoeuvre. X-Q2 checks the trajectory against server physics, tracks progress and waits for the server to confirm the landing. Some routes need a specific entry speed, an underwater approach or a lift in the right position.",
+          "On ztn2dm3, two jumps lead from the stairs by the Rocket Launcher to the platform in front of the Chaingun. On q2dm3, jump from the east pipe button to Mega Health or from the west button towards the exit. On q2rdm2, reach the Railgun via the short south approach or four jumps from the north bridge via Mega Health.",
+          "The routes are built into X-Q2. Each has a switch and a description in tricks.cfg. All mods share your choices. X-Q2-Transfer preserves direct key bindings for xq2_trick when importing settings."
+        ]
+      },
+      {
+        "title": "Movement and interface",
+        "items": [
+          "Fixed view jitter while riding lifts, including on q2dm1 and ztn2dm3. The camera now accounts for the moving platform when predicting the player’s height. This also applies with visual simplification turned off.",
+          "After following a menu link, Esc or right-click returns to the original selection and scroll position. For example, you can return directly to live timers from the draw and timer settings.",
+          "Fixed doubled lettering in lighting and visibility preset names, custom headings and quotes. Long names and their click targets stay within their columns at larger font sizes.",
+          "Simple text greetings from servers use the mod UI theme, with a distinct heading and highlighted links. Complex layouts keep their original formatting."
+        ]
+      },
+      {
+        "title": "NVIDIA Reflex 2 Frame Warp",
+        "items": [
+          "Both the full download and the update include the two Frame Warp libraries. No separate download is needed. On supported hardware, select Vulkan and enable NVIDIA Reflex or Reflex with Boost, then enable Frame Warp. Frame Warp is off by default on a fresh install."
+        ]
+      }
+    ]
+  },
   "0.6": {
     "date": "2026-12-30",
     "ru": [

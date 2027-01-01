@@ -5,7 +5,9 @@ const icon = require('./icons');
 const sets = [require('./guides/start.json'), require('./guides/match.json'), require('./guides/practice.json')];
 const topics = new Map(sets.flat().map(entry => [entry.id, entry]));
 const href = (lang, id) => '/x-q2/guides/' + lang + '/' + id;
-const file = (lang, id) => `/q2pro-x/media/x-q2/docs/${lang}/X-Q2_${id}_${lang.toUpperCase()}.docx`;
+// The media route caches documents for an hour. Each beta gets fresh links.
+const guideVersion = encodeURIComponent(Object.keys(require('./beta-notes.json'))[0]);
+const file = (lang, id) => `/q2pro-x/media/x-q2/docs/${lang}/X-Q2_${id}_${lang.toUpperCase()}.docx?v=${guideVersion}`;
 const tr = lang => (ru,en) => lang === 'ru' ? ru : en;
 
 function guideLink(lang, id, label) {

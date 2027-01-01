@@ -3,6 +3,7 @@
 const {esc} = require('../render');
 const {tr,guideLink} = require('./library');
 const icon = require('./icons');
+const features = require('./features');
 const notes = require('./beta-notes.json');
 const versions = Object.keys(notes); // newest first, including hotfixes released on the same day
 const version = id => 'Beta ' + id.replace('-hf',' HF');
@@ -11,12 +12,22 @@ const url = lang => '/x-q2?view=changes&lang=' + lang;
 
 // These screenshots illustrate the features in the current client, not historical builds.
 const highlights = {
+  '0.8': ['neon-home','video',
+    ['30 новых тем и сравнение рендеров','30 new themes and a renderer benchmark'],
+    ['Выбери градиент для меню и включи пульсацию логотипа. Когда буквы гаснут, под ними видны шестерни. А в настройках видео теперь можно сравнить Vulkan, WGL и EGL на трёх отрезках одного матча на q2dm1.',
+     'Choose a gradient for your menus and turn on the pulsing logo. As the letters fade, gears appear beneath them. In Video settings, compare Vulkan, WGL and EGL on three sections of the same q2dm1 match.']],
+  '0.7': ['config-map','transfer',
+    ['Карта конфигов и обновлённый HUD','Config map and HUD updates'],
+    ['Найди нужную настройку, узнай, какой файл её задаёт, и измени значение прямо в игре. Панель таймеров теперь помещается под оружием и сохраняет своё место при появлении LagHax.',
+     'Find a setting, see which file defines it and edit it in game. The timer panel now fits below the weapon bar and stays in place when LagHax appears.'],
+    ['В сети автотриксы и автоматические таймеры предметов доступны только там, где они разрешены. Для каждой функции разрешение проверяется отдельно.',
+     'Online, automatic tricks and automatic item timers work only where permitted. X-Q2 checks permission for each feature separately on every server.']],
   '0.6': ['latency','video',
     ['Ускоренный Vulkan и адаптивный HUD','Faster Vulkan rendering and a HUD that scales'],
     ['При смене разрешения HUD и оверлеи подстраиваются под экран. В Vulkan ускорили отрисовку и добавили замер от ввода до завершения кадра на GPU.',
      'The HUD and overlays adapt to your resolution. Vulkan draws models more efficiently and measures the time from the last input poll to GPU completion.'],
-    ['Экспериментальный Reflex 2 требует отдельного модуля Frame Warp. В сборку он не входит.',
-     'Experimental Reflex 2 requires a separate Frame Warp module. It is not bundled.']],
+    ['В Beta 0.6 модуль Frame Warp поставлялся отдельно. С Beta 0.7 он входит в оба архива.',
+     'Frame Warp was separate in Beta 0.6. Both packages include it starting with Beta 0.7.']],
   '0.5-hf3': ['arena-hud','hud',
     ['Здоровье, броня и оружие по отдельности','Independent health, armor and weapon panels'],
     ['Каждую панель теперь можно расположить и растянуть по-своему. В Vulkan появились тени моделей, а в статистике перестрелки знак ~ отмечает клиентскую оценку.',
@@ -57,6 +68,8 @@ const highlights = {
 
 // Extra frames are loaded only when selected.
 const moreShots = {
+  '0.8':['gears','neon','renderers','sights'],
+  '0.7':['timer-dock','rdm2-bridge','rdm2-mega','rdm2-rail'],
   '0.6':['score','laghax'],
   '0.5-hf3':['mod','server'],
   '0.5-hf2':['pick'],
@@ -69,14 +82,14 @@ const moreShots = {
 function gallery(id, image, labels, lang, t) {
   const keys = [image,...(moreShots[id] || [])];
   const media = '/q2pro-x/media/x-q2/';
-  const path = key => media + (labels.has(key) ? key+'-'+lang : key);
+  const path = key => media + (labels.has(key) ? features.photoKey(key,lang) : key);
   const scene = {bridge:t('На мосту','Bridge'),plasma:t('В коридоре','Hallway'),arena:t('Во дворе','Courtyard')};
   const label = key => esc(labels.get(key) || scene[key]);
   const alt = label(image);
   const expand = t('Увеличить','Enlarge');
   return `<figure>
     <a class="release-shot" href="${path(image)}.jpg" aria-label="${expand} · ${alt}" data-expand="${expand}">
-      <img src="${path(image)}-sm.jpg" width="800" height="${labels.has(image)?450:338}" alt="${alt}" loading="lazy" decoding="async">
+      <img src="${path(image)}-sm.jpg" width="800" height="${labels.has(image)?450:338}" alt="${alt}" loading="${id===versions[0]?'eager':'lazy'}" decoding="async">
       <span class="expand">${icon('expand')}</span>
     </a>
     <figcaption><span aria-live="polite">${alt}</span>${keys.length>1 ? `<span class="frames">${keys.map((key,i)=>
@@ -92,7 +105,12 @@ function link(lang) {
 function render(lang) {
   const t = tr(lang);
   const date = new Intl.DateTimeFormat(t('ru-RU','en-GB'),{day:'numeric', month:'long',year:'numeric',timeZone:'UTC'});
-  const labels = new Map(require('./features')(t).flatMap(chapter=>chapter.pictures));
+  const labels = new Map(features(t).flatMap(chapter=>chapter.pictures));
+  labels.set('neon-home',t('Пульсация логотипа · Свечение','Logo pulse · Full glow'));
+  labels.set('gears',t('Пульсация логотипа · Механизм под буквами','Logo pulse · Gears beneath the letters'));
+  labels.set('renderers',t('Сравнение Vulkan, WGL и EGL','Compare Vulkan, WGL and EGL'));
+  labels.set('sights',t('Библиотека прицелов','Crosshair library'));
+  labels.set('themes',t('100 тем оформления','100 interface themes'));
   const name = t('История изменений','Release notes');
   const current = versions[0];
   const select = versions.slice(1).map(id => `<option value="${anchor(id)}">${version(id)}</option>`).join('');

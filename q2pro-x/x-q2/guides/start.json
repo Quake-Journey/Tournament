@@ -36,10 +36,10 @@
         {
           "heading": "Обнови установленный X-Q2",
           "steps": [
-            "Уточни в описании выпуска, подходит ли архив update для установленной версии. Если твоя версия не указана, проверь инструкцию к полному архиву.",
+            "Чтобы перейти на Beta 0.8 с версии 0.4, 0.5 (включая HF1, HF2 и HF3), 0.6 или 0.7, скачай только архив update.",
             "Закрой X-Q2 и X-Q2-Transfer. Сохрани копии папки x-q2-profile и файла alsoft.ini.",
             "Для поддерживаемой версии распакуй содержимое update прямо в папку с X-Q2.exe и разреши замену файлов.",
-            "Запусти клиент и проверь новую версию, ник и звук. Повторный импорт из старой игры не требуется."
+            "Запусти клиент. Проверь надпись «X-Q2 beta 0.8 by ly, 2027-01-01» внизу главного экрана, ник и звук. Повторный импорт не нужен."
           ],
           "tip": "Если версии X-Q2.exe и X-Q2-Transfer.exe различаются, извлеки оба файла из одного комплекта."
         }
@@ -80,10 +80,10 @@
         {
           "heading": "Update an existing installation",
           "steps": [
-            "Check whether the release notes list your installed version as eligible for the update archive. If it is missing, check the full package instructions.",
+            "To upgrade to Beta 0.8 from 0.4, 0.5 (including HF1, HF2 and HF3), 0.6 or 0.7, download only the update archive.",
             "Close X-Q2 and X-Q2-Transfer. Back up the x-q2-profile folder and alsoft.ini.",
             "For a supported version, extract the contents of the update archive directly into the folder containing X-Q2.exe. Allow files to be replaced.",
-            "Launch the client and check the new version, player name and sound. You can skip importing your old settings again."
+            "Launch the client. Check for “X-Q2 beta 0.8 by ly, 2027-01-01” at the bottom of the home screen. Check your name and audio. No import is needed."
           ],
           "tip": "If X-Q2.exe and X-Q2-Transfer.exe have different versions, extract both files from the same package."
         }
@@ -94,7 +94,7 @@
     "id": "transfer",
     "ru": {
       "title": "Перенос настроек и профили модов",
-      "summary": "Выбери, где хранить игровые ресурсы, перенеси настройки Q2PRO-X и сохрани отдельные наборы клавиш для разных модов.",
+      "summary": "Перенеси настройки Q2PRO-X и сохрани профиль мода. Карта конфигов поможет найти источник настройки и вернуть прежнее значение.",
       "sections": [
         {
           "heading": "Выбери общую папку или отдельную копию",
@@ -116,6 +116,16 @@
             "Запусти X-Q2 и проверь ник, клавиши и «Играть → Серверы → Избранные серверы». Пароли введи заново."
           ],
           "tip": "Мастер пропускает произвольные скрипты, сторонние DLL, демо и пароли. Сохрани исходные файлы."
+        },
+        {
+          "heading": "Найди лишний таймер в карте конфигов",
+          "steps": [
+            "Открой «Настройки → Конфиги → Карта конфигов». Выбери текущий мод или общие настройки. Введи cl_timer в поиске и выбери строку draw.",
+            "Справа проверь значение, файл и номер строки, а также место сохранения. Нажми «Создать копию», затем «Изменить».",
+            "Чтобы переместить надпись, задай координаты и цвет, например 350 -80 yellow. Чтобы скрыть её, очисти поле. Нажми «Сохранить».",
+            "Для отмены выбери «Восстановить», дату копии и проверь значение. Подтверди возврат только этой настройки. Остальные изменения сохранятся."
+          ],
+          "tip": "Если файл изменился в другом редакторе, нажми F5 и проверь строку заново. Перед перезаписью файла X-Q2 сам создаёт копию."
         },
         {
           "heading": "Сохрани снимок перед изменением настроек",
@@ -141,7 +151,7 @@
     },
     "en": {
       "title": "Transfer settings and manage mod profiles",
-      "summary": "Choose where to keep game assets, import Q2PRO-X settings and save different key layouts for each mod.",
+      "summary": "Import Q2PRO-X settings and save a mod profile. Use the Config map to trace a setting to its source and restore a previous value.",
       "sections": [
         {
           "heading": "Share game files or copy them",
@@ -163,6 +173,16 @@
             "Launch X-Q2 and check your name, keys and Play → Servers → Favorite servers. Enter your passwords again."
           ],
           "tip": "The tool skips custom scripts, third-party DLLs, demos and passwords. Keep your original files."
+        },
+        {
+          "heading": "Trace an extra timer in the Config map",
+          "steps": [
+            "Open Settings → Configs → Config map. Choose the current mod or global settings. Search for cl_timer and select the draw entry.",
+            "Check the value, source file, line number and save location on the right. Select Back up file, then Edit.",
+            "To move the label, enter coordinates and a color such as 350 -80 yellow. To hide it, clear the field. Select Save.",
+            "To undo the change, open Backups, choose a date and check the previous value. Select Restore to revert only this setting. Other changes stay intact."
+          ],
+          "tip": "If another editor changed the file, press F5 and check the entry again. X-Q2 automatically backs up the file before overwriting it."
         },
         {
           "heading": "Take a snapshot before changing settings",
@@ -393,8 +413,9 @@
           "heading": "Выбери тему меню и браузеров",
           "steps": [
             "На главном экране открой «Пресеты → Темы оформления».",
-            "Выбери категорию, например «Полярное небо» или «Ночной город», затем одну из тем. Всего доступно 100 тем.",
-            "Проверь цвета в меню и в списке серверов. Чтобы вернуть исходную палитру, выбери «X-Q2 по умолчанию» на странице тем."
+            "Выбери одну из 130 тем. У 100 тем цвета постоянны, у 30 плавно меняются на логотипе, в меню и браузерах.",
+            "Попробуй темы из разделов «Градиенты · Небо», «Градиенты · Вода» и «Градиенты · Неон». Вернуть исходные цвета можно кнопкой «X-Q2 по умолчанию».",
+            "Чтобы буквы плавно гасли и открывали механизм с шестернями, включи «Настройки → Интерфейс → Логотип и эффекты → Пульсация логотипа». Этот эффект работает с любой темой."
           ]
         },
         {
@@ -435,8 +456,9 @@
           "heading": "Choose a theme for menus and browsers",
           "steps": [
             "On the home screen, open Presets → Interface themes.",
-            "Select a category such as Polar skies or Night city, then pick a theme. There are 100 themes in total.",
-            "Check the colors in the menu and the server browser. To restore the original palette, select X-Q2 default on the themes page."
+            "Choose from 130 themes. The 100 static themes use fixed colors. The 30 gradient themes cycle through colors on the logo, menus and browsers.",
+            "Try Gradients · Sky, Gradients · Water or Gradients · Neon. Select X-Q2 default to restore the original colors.",
+            "To make the letters fade and reveal moving gears, enable Logo pulse under Settings → Interface → Logo and effects. It works with any theme."
           ]
         },
         {

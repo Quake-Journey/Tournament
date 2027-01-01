@@ -100,8 +100,8 @@
   .release-lead,.note-section li,.note-section h3{break-inside:avoid}
 }
 
-.release figcaption{display:flex;align-items:center;justify-content:space-between;gap:12px}
-.release figcaption>span:first-child{min-width:0}
+.release figcaption{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px}
+.release figcaption>span:first-child{flex:1 1 11em;min-width:0}
 .frames{display:flex;gap:5px}
 .frames a{display:grid;place-items:center;min-width:34px;min-height:34px;border-radius:6px;border:1px solid var(--qpx-border-strong);font-weight:700;color:var(--qpx-text)}
 .frames a[aria-current="true"],.history .frames a[aria-current="true"]:hover{color:#1d1007;background:#ffb45c}
